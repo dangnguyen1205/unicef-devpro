@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Consultation_Type_2__c</fullName>
+    <description>This is the Consultation Type 2 of the TM Inbound consultation type.</description>
+    <label>Consultation Type 2</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Consultation_Type_1__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Request to Cancel Donation</fullName>
+                <default>false</default>
+                <label>Request to Cancel Donation</label>
+            </value>
+            <value>
+                <fullName>Donation Inquiry</fullName>
+                <default>false</default>
+                <label>Donation Inquiry</label>
+            </value>
+            <value>
+                <fullName>Donor Recognition Inquiry</fullName>
+                <default>false</default>
+                <label>Donor Recognition Inquiry</label>
+            </value>
+            <value>
+                <fullName>Donation Payment Info</fullName>
+                <default>false</default>
+                <label>Donation Payment Info</label>
+            </value>
+            <value>
+                <fullName>Personal Information</fullName>
+                <default>false</default>
+                <label>Personal Information</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Fundraising HQ</fullName>
+                <default>false</default>
+                <label>Fundraising HQ</label>
+            </value>
+            <value>
+                <fullName>CSR Division</fullName>
+                <default>false</default>
+                <label>CSR Division</label>
+            </value>
+            <value>
+                <fullName>Planning Division</fullName>
+                <default>false</default>
+                <label>Planning Division</label>
+            </value>
+            <value>
+                <fullName>Child Rights Division → Child Rights Office</fullName>
+                <default>false</default>
+                <label>Child Rights Division → Child Rights Office</label>
+            </value>
+            <value>
+                <fullName>Communication Division → Communication Office</fullName>
+                <default>false</default>
+                <label>Communication Division → Communication Office</label>
+            </value>
+            <value>
+                <fullName>L&amp;D Center</fullName>
+                <default>false</default>
+                <label>L&amp;D Center</label>
+            </value>
+            <value>
+                <fullName>Office of the Secretary General</fullName>
+                <default>false</default>
+                <label>Office of the Secretary General</label>
+            </value>
+            <value>
+                <fullName>Regional Support Center</fullName>
+                <default>false</default>
+                <label>Regional Support Center</label>
+            </value>
+            <value>
+                <fullName>Administrative Office</fullName>
+                <default>false</default>
+                <label>Administrative Office</label>
+            </value>
+            <value>
+                <fullName>Donation Receipt</fullName>
+                <default>false</default>
+                <label>Donation Receipt</label>
+            </value>
+            <value>
+                <fullName>Other Certificates/Docs</fullName>
+                <default>false</default>
+                <label>Other Certificates/Docs</label>
+            </value>
+            <value>
+                <fullName>Participation Inquiry</fullName>
+                <default>false</default>
+                <label>Participation Inquiry</label>
+            </value>
+            <value>
+                <fullName>Delivery Inquiry</fullName>
+                <default>false</default>
+                <label>Delivery Inquiry</label>
+            </value>
+            <value>
+                <fullName>Other Org Donor</fullName>
+                <default>false</default>
+                <label>Other Org Donor</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Donation-related Complaints</fullName>
+                <default>false</default>
+                <label>Donation-related Complaints</label>
+            </value>
+            <value>
+                <fullName>Complaints by Channel</fullName>
+                <default>false</default>
+                <label>Complaints by Channel</label>
+            </value>
+            <value>
+                <fullName>Organization-related Complaints</fullName>
+                <default>false</default>
+                <label>Organization-related Complaints</label>
+            </value>
+            <value>
+                <fullName>Fraud Issues</fullName>
+                <default>false</default>
+                <label>Fraud Issues</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Donation-related</controllingFieldValue>
+            <valueName>Request to Cancel Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation-related</controllingFieldValue>
+            <valueName>Donation Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation-related</controllingFieldValue>
+            <valueName>Donor Recognition Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information-related</controllingFieldValue>
+            <valueName>Donation Payment Info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information-related</controllingFieldValue>
+            <valueName>Personal Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information-related</controllingFieldValue>
+            <valueName>Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Fundraising HQ</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>CSR Division</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Planning Division</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Child Rights Division → Child Rights Office</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Communication Division → Communication Office</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>L&amp;D Center</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Office of the Secretary General</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Regional Support Center</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Department Connection</controllingFieldValue>
+            <valueName>Administrative Office</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document/Certificate Dispatch</controllingFieldValue>
+            <valueName>Donation Receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document/Certificate Dispatch</controllingFieldValue>
+            <valueName>Other Certificates/Docs</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reward Inquiry</controllingFieldValue>
+            <valueName>Participation Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Reward Inquiry</controllingFieldValue>
+            <valueName>Delivery Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other Org Donor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaint</controllingFieldValue>
+            <valueName>Donation-related Complaints</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaint</controllingFieldValue>
+            <valueName>Complaints by Channel</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaint</controllingFieldValue>
+            <valueName>Organization-related Complaints</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaint</controllingFieldValue>
+            <valueName>Fraud Issues</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

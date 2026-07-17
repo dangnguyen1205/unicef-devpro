@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_First_Issuerance_DT__c</fullName>
+    <description>The First issuance date of the certificate application is stored. This field cannot be modified by the user. | US072
+증명서 발급신청의 최초 발행일시가 저장됩니다. 해당 필드는 사용자가 수정할 수 없습니다. | US072</description>
+    <label>First Issuerance Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

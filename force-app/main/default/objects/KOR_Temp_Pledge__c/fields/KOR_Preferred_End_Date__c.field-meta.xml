@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Preferred_End_Date__c</fullName>
+    <description>F2F를 통해 후원 신청 시 약정 종료를 희망하는 경우 희망 약정 종료일을 관리한다. | US044
+Manage the desired end date when applying for sponsorship through F2F. | US044</description>
+    <label>Preferred End Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

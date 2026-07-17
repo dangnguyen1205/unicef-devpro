@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Card_Expiry__c</fullName>
+    <description>If your payment method is &apos;Card&apos;, enter the card expiration date in yyyymm format. | US019
+결제방식이 &apos;신용카드&apos;인 경우 카드의 만료연월을 yyyymm 형식으로 입력합니다. | US019</description>
+    <externalId>false</externalId>
+    <inlineHelpText>yyyymm</inlineHelpText>
+    <label>Card Expiry (yyyymm)</label>
+    <length>6</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

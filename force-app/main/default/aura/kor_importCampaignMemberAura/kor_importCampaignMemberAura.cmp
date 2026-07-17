@@ -1,0 +1,9 @@
+<aura:component implements="lightning:isUrlAddressable,flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride">
+
+    <aura:attribute name="recordId" type="String" default="" />
+
+    <c:kor_importCampaignMember
+        recordId="{!v.recordId}"
+        onclosequickaction="{!c.closeQuickAction}"
+    ></c:kor_importCampaignMember>
+</aura:component>

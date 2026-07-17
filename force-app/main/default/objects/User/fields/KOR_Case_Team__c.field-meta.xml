@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Case_Team__c</fullName>
+    <description>Select a team for the user based on the department the agent belongs to</description>
+    <label>Case Team</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>TM Outbound</fullName>
+                <default>false</default>
+                <label>TM Outbound</label>
+            </value>
+            <value>
+                <fullName>TM Inbound</fullName>
+                <default>false</default>
+                <label>TM Inbound</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

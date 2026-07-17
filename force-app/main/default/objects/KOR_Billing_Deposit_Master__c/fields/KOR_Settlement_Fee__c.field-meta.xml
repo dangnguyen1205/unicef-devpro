@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Settlement_Fee__c</fullName>
+    <description>Saves the settlement fee of the payment. | US042
+해당 결제의 정산 수수료를 저장합니다. | US042</description>
+    <label>Settlement Fee</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

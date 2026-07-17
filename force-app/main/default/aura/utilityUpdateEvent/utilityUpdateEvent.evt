@@ -1,0 +1,16 @@
+<!--************************************************************************************
+ * File Name   		: 
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-14
+ * Tester	  		: 
+ * Description 		: 
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-14        sj.Kang            Create
+ * **********************************************************************************-->
+
+<aura:event type="APPLICATION" description="utilityUpdateEvent">
+    <aura:attribute name="message" type="String"/>
+</aura:event>

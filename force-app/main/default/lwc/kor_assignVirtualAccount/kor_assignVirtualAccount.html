@@ -1,0 +1,82 @@
+<template>
+    <div class="slds-is-relative">
+        <lightning-quick-action-panel header={commonLabels.lbAssignVAHeader}>
+            <!-- BODY -->
+            <div class="slds-p-around_xx-small" style="max-height: 60vh;">
+                <div class="slds-grid slds-wrap slds-grid_vertical-align-end slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-combobox
+                            name="bankcode"
+                            label="Bank Code"
+                            placeholder={commonLabels.lbSelectBankCode}
+                            options={bankCodeOptions}
+                            onchange={handleBankCodeChange}
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <!-- assign button -->
+                        <lightning-button
+                            variant="brand"
+                            label={commonLabels.lbAssign}
+                            onclick={handleAssignVirtualAccount}
+                            disabled={disableAssignButton}
+                        ></lightning-button>
+                    </div>
+                </div>
+
+                <!-- assinged VA table -->
+                <div class="slds-page-header slds-m-top_large">
+                    <div class="slds-page-header__row">
+                        <div class="slds-page-header__col-title">
+                            <div class="slds-media">
+                                <div class="slds-media__figure">
+                                    <lightning-icon icon-name="utility:card_details" alternative-text="Approved" title="Approved" size="small"></lightning-icon>
+                                </div>
+                                <div class="slds-media__body">
+                                    <div class="slds-page-header__name">
+                                        <div class="slds-page-header__name-title">
+                                            <h1>
+                                                <span class="slds-page-header__title slds-truncate"
+                                                    title="Rohde Corp - 80,000 Widgets">{commonLabels.lbAssignedVA}</span>
+                                            </h1>
+                                        </div>
+                                    </div>
+                                    <p class="slds-page-header__name-meta">{assignedVirtualAccounts.length} item(s)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-boder">
+                    <lightning-datatable
+                        key-field="Id"
+                        data={assignedVirtualAccounts}
+                        columns={columns}
+                        hide-checkbox-column
+                        column-widths-mode="auto"
+                        show-row-number-column
+                    ></lightning-datatable>
+                </div>
+            </div>
+            <!-- FOOTER -->
+            <div slot="footer">
+                <div class="slds-m-top_large">
+                    <!-- cancel button -->
+                    <lightning-button
+                        variant="neutral"
+                        label={commonLabels.lbCancel}
+                        onclick={handleCancel}
+                    ></lightning-button>
+                </div>
+            </div>
+        </lightning-quick-action-panel>
+
+        <!-- spinner -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </div>
+</template>

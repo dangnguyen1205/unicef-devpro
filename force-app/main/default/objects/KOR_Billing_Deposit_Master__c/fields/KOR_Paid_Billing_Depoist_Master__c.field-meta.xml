@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Paid_Billing_Depoist_Master__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>카드일 경우 취소/환불 요청 시, 결제된 BDM 을 입력
+When requesting cancellation/refund by card, enter the BDM paid</description>
+    <label>Paid Billing Deposit Master</label>
+    <referenceTo>KOR_Billing_Deposit_Master__c</referenceTo>
+    <relationshipLabel>청구-입금 마스터</relationshipLabel>
+    <relationshipName>KOR_Paid_Billing_Depoist_Master</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

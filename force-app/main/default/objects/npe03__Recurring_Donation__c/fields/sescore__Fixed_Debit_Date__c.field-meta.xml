@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Fixed_Debit_Date__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Date that idenfies a Fixed Debit date for the Pledge. This date can be defined or requested by supporter or is the office business rule. Eg if Fixed Date is 25th, then debits will only be sent to the payment processor each month on the 25th. Can be left blank. | 79336</description>
+    <label>Fixed Debit Date</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

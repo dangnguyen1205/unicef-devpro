@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Interface_Flag__c</fullName>
+    <description>Indicates where the interface is used. | KS-566
+인터페이스 사용처 위치 를 나타냅니다.  | KS-566</description>
+    <label>Interface Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Inside</fullName>
+                <default>false</default>
+                <label>Inside</label>
+            </value>
+            <value>
+                <fullName>Outside</fullName>
+                <default>false</default>
+                <label>Outside</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

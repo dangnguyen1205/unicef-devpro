@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__SES_CORE_Pledge_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>npsp__Status__c</fields>
+    <fields>npe03__Amount__c</fields>
+    <fields>CurrencyIsoCode</fields>
+    <fields>npsp__InstallmentFrequency__c</fields>
+    <fields>npe03__Installment_Period__c</fields>
+    <fields>npsp__PaymentMethod__c</fields>
+    <label>SES CORE Pledge Compact Layout</label>
+</CompactLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Suppress_Mandate_Sync__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>This value is copied down to the Donation and Payment via NPSP mappings, so that that processes that run off those updates know that the mandate has already been synched from the pledge | 87947</description>
+    <label>Suppress Mandate Sync</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

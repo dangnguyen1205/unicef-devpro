@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Deceased__c</fullName>
+    <description>Field to determine if the donor is dead (True if Death Date in Contact is a null value) | US006
+후원자가 사망했는지의 여부를 확인하기 위한 필드 (Contact의 Death Date가 Null값이면 True) | US006</description>
+    <formula>NOT(ISBLANK( npsp__Primary_Contact__r.KOR_Death_Date__c ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Deceased</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

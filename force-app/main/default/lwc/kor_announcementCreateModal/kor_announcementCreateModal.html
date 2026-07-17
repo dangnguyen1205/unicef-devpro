@@ -1,0 +1,86 @@
+<template>
+    <lightning-record-edit-form
+                    object-api-name={objectApiName}
+                    record-type-id={selectedRecordTypeId}
+                    onsuccess={handleSuccess}
+                    onerror={handleError}
+                    lwc:ref="announcementForm"
+                >
+    <!-- MODAL HEADER -->
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+
+    <!-- MODAL BODY -->
+    <lightning-modal-body>
+        <div class="slds-p-around_medium">
+            <!-- Input Screen -->
+            <template lwc:if={showInputScreen}>
+                <div class="slds-section slds-is-open">
+                    <div class="slds-section__content">
+                        <div class="slds-grid slds-gutters_large">
+                            <!-- field -->
+                            <div class="slds-col slds-has-flexi-truncate">
+                                <lightning-input-field field-name={fields.NAME_FIELD.fieldApiName} required> </lightning-input-field>
+                            </div>
+                            <!-- field -->
+                            <div class="slds-col slds-has-flexi-truncate">
+                                <lightning-input-field field-name={fields.IMPORTANT_FIELD.fieldApiName}> </lightning-input-field>
+                            </div>
+                        </div>
+                        <div class="slds-grid slds-gutters_large">
+                            <!-- field -->
+                            <div class="slds-col slds-has-flexi-truncate">
+                                <lightning-input-field field-name={fields.CONTENT_FIELD.fieldApiName}> </lightning-input-field>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Selecte Record Type Screen -->
+            <template lwc:else>
+                <!-- Record Type Radio Group -->
+                <div class="slds-form-element__control">
+                    <template iterator:option={recordTypeOptions}>
+                        <span key={option.value.value} class="slds-radio">
+                            <input type="radio" id={option.value.value} value={option.value.value} name="default" onchange={handleRecordTypeChange}/>
+                            <label class="slds-radio__label" for={option.value.value}>
+                                <span class="slds-radio_faux"></span>
+                                <span class="slds-form-element__label">{option.value.label}</span>
+                                <p class="description">{option.value.description}</p>
+                            </label>
+                        </span>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-modal-body>
+
+    <!-- MODAL FOOTER -->
+    <lightning-modal-footer>
+        <div class="slds-align_absolute-center">
+            <!-- cancel button -->
+            <lightning-button
+                label={customLabels.kor_ann_lbCancel}
+                onclick={handleCancel}
+            ></lightning-button>
+            <!-- next button -->
+            <lightning-button
+                label={customLabels.kor_ann_lbNext}
+                variant="brand"
+                class="slds-m-left_xx-small"
+                onclick={handleNext}
+                lwc:if={showNextButton}
+                disabled={isDisabledNexButton}
+            ></lightning-button>
+            <!-- save button -->
+            <lightning-button
+                label={customLabels.kor_ann_lbSave}
+                variant="brand"
+                class="slds-m-left_xx-small"
+                type="submit"
+                lwc:if={showInputScreen}
+            ></lightning-button>
+        </div>
+    </lightning-modal-footer>
+    </lightning-record-edit-form>
+</template>

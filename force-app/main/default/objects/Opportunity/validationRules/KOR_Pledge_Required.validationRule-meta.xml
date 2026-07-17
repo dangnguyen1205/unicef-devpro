@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Pledge_Required</fullName>
+    <active>false</active>
+    <description>If you select an item with &apos;Sponsorship Type&apos; as Pledge, you must enter Pledge.
+&apos;후원종류&apos;가 Pledge인 항목을 선택한 경우, Pledge를 필수로 입력해주세요.</description>
+    <errorConditionFormula>AND( ISPICKVAL(KOR_Sponsorship_Type__r.KOR_Pledge_Oneoff__c, &quot;Pledge&quot;), ISBLANK( npe03__Recurring_Donation__c ))</errorConditionFormula>
+    <errorDisplayField>npe03__Recurring_Donation__c</errorDisplayField>
+    <errorMessage>If you select an item with &apos;Sponsorship Type&apos; as Pledge, you must enter Pledge.</errorMessage>
+</ValidationRule>

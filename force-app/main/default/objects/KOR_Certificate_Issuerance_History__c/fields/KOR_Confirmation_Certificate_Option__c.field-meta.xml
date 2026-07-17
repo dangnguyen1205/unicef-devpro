@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Confirmation_Certificate_Option__c</fullName>
+    <description>If the document type is a sponsorship confirmation or English certificate, manage whether the address, sponsorship period, sponsorship type, and sponsorship amount are displayed in the printed PDF. | US072
+문서유형이 후원 확인서이거나 영문 증명서인 경우, 주소, 후원기간, 후원종류, 후원금액을 출력된 PDF에 표시할지 여부를 관리합니다. | US072</description>
+    <label>Confirmation/Certificate Option</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Address</fullName>
+                <default>false</default>
+                <label>Address</label>
+            </value>
+            <value>
+                <fullName>Period</fullName>
+                <default>false</default>
+                <label>Period</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Type</fullName>
+                <default>false</default>
+                <label>Sponsorship Type</label>
+            </value>
+            <value>
+                <fullName>Amount</fullName>
+                <default>false</default>
+                <label>Amount</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

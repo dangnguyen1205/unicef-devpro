@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Year_End_Additional_Giro__c</fullName>
+    <description>Manage consent from year-end additional giro | US054
+연말추가 지로 수신 동의 관리 | US054</description>
+    <label>Year-End Additional Giro</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Additional_Consent</valueSetName>
+    </valueSet>
+</CustomField>

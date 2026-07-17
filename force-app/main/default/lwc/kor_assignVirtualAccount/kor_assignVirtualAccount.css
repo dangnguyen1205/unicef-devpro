@@ -1,0 +1,5 @@
+.table-boder {
+    border-radius: 0.25rem;
+    border: var(--lwc-borderWidthThin,1px) solid var(--slds-g-color-border-base-1, rgb(201, 201, 201));
+    height: 300px;
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "522dce80-49e8-42d1-a4c6-c3ebb106ba18",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "View_Order_List",
+  "id" : "c0a06c61-ba86-4511-a328-8ad18e6d8cf9",
+  "label" : "View Orders",
+  "routeType" : "order-list",
+  "type" : "route",
+  "urlPrefix" : "order-list"
+}

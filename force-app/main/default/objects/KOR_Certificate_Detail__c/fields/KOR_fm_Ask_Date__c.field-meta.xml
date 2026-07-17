@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Ask_Date__c</fullName>
+    <description>Display the &apos;Close Date&apos; of the donation included in the certificate issuance application period. | US072
+증명서 발급신청 기간에 포함되는 후원금의 &apos;원청구일&apos;을 표시합니다. | US072</description>
+    <formula>KOR_Donation__r.CloseDate</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Ask Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

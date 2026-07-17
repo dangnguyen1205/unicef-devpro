@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Bank_Card_Holder_Name</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND( TEXT( KOR_Ownership_Type__c ) = &apos;Self&apos;,
+								 NOT( ISBLANK( TEXT(KOR_Ownership_Type__c) )),
+								 TEXT( sescore__Payment_Method__c ) = &apos;CMS&apos;
+								),
+			  KOR_Bank_Card_Holder_Name__c !=  sescore__Contact__r.LastName,
+			 FALSE)</errorConditionFormula>
+    <errorDisplayField>KOR_Bank_Card_Holder_Name__c</errorDisplayField>
+    <errorMessage>If the payment method is CMS and the Ownership Type is Self, the Contact Name and the Bank Account / Card Holder Name must be the same.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Call_Purpose__c</fullName>
+    <description>Field for managing the purpose of calls when receiving sponsorship application calls or consultation calls from Temp Pledge | US054
+Temp Pledge에서 후원신청 전화나 상담업무 전화 왔을 때 통화 목적 관리하는 필드 | US054</description>
+    <label>Call Purpose</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pledge Donation Inquiry</fullName>
+                <default>false</default>
+                <label>Pledge Donation Inquiry</label>
+            </value>
+            <value>
+                <fullName>One-Off Donation Inquiry</fullName>
+                <default>false</default>
+                <label>One-Off Donation Inquiry</label>
+            </value>
+            <value>
+                <fullName>ARS Inquiry</fullName>
+                <default>false</default>
+                <label>ARS Inquiry</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Method Inquiry</fullName>
+                <default>false</default>
+                <label>Sponsorship Method Inquiry</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Amount Inquiry</fullName>
+                <default>false</default>
+                <label>Sponsorship Amount Inquiry</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Period Inquiry</fullName>
+                <default>false</default>
+                <label>Sponsorship Period Inquiry</label>
+            </value>
+            <value>
+                <fullName>UNICEF Group Inquiry</fullName>
+                <default>false</default>
+                <label>UNICEF Group Inquiry</label>
+            </value>
+            <value>
+                <fullName>Campaign(Reward) Inquiry</fullName>
+                <default>false</default>
+                <label>Campaign(Reward) Inquiry</label>
+            </value>
+            <value>
+                <fullName>Other Sponsorship Inquiry</fullName>
+                <default>false</default>
+                <label>Other Sponsorship Inquiry</label>
+            </value>
+            <value>
+                <fullName>Headquarters Transfer Related Inquiry</fullName>
+                <default>false</default>
+                <label>Headquarters Transfer Related Inquiry</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Consultation Unavailable</fullName>
+                <default>false</default>
+                <label>Sponsorship Consultation Unavailable</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

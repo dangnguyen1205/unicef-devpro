@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Total_CancelRefund_Amount__c</fullName>
+    <description>The Cancel/Refund total amount for the Payment is stored. | US033
+해당 Payment에 대한 취소/환불 총 금액을 저장합니다. | US033</description>
+    <label>Total Cancel/Refund Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

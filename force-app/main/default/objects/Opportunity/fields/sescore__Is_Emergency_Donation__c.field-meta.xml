@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Is_Emergency_Donation__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Check if the Campaign tagged is Emergency or not | 86381</description>
+    <formula>IF((TEXT(Campaign.sescore__Fund_Earmarking__c)  = &apos;OE&apos;), True, False)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Ticked when the donation is for an emergency campaign</inlineHelpText>
+    <label>Is Emergency Donation</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

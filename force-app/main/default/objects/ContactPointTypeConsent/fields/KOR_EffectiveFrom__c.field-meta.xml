@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_EffectiveFrom__c</fullName>
+    <description>standard Effective From 필드 사용 시 CPTC 관련 제어할 수 없는 부분이 있어 Custom Field로 사용</description>
+    <label>Effective From</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>DateTime</type>
+</CustomField>

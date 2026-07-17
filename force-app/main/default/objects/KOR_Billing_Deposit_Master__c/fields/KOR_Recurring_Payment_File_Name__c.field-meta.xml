@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Recurring_Payment_File_Name__c</fullName>
+    <description>정기결제 처리용으로 생성된 파일의 이름을 저장합니다.
+Stores the file name generated for recurring payment processing.</description>
+    <externalId>false</externalId>
+    <label>Recurring Payment File Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

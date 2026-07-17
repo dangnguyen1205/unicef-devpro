@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ACS_Outcome__c</fullName>
+    <description>ACS 진행 후 결과 | KS-283
+Outcome After ACS Execution | KS-283</description>
+    <externalId>false</externalId>
+    <label>ACS Outcome</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

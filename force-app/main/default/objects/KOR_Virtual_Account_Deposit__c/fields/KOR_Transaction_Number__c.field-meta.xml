@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Transaction_Number__c</fullName>
+    <description>KCP 거래번호로, 주문 데이터와 매핑되는 고유 값입니다.
+KCP transaction number, a unique value mapped with the order data.</description>
+    <externalId>false</externalId>
+    <label>Transaction Number</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

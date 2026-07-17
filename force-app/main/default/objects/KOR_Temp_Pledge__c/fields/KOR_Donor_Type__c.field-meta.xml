@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Donor_Type__c</fullName>
+    <description>Classification of Types of Sponsors (Individuals/Sole proprietors/Corporations/Other Organizations/Clubs and Fan Cafes/Hospitals/Foundations/Religious Organizations/Schools/Government) | US001
+임시 Pledge 후원신청 시 후원자의 유형 분류 (개인/개인사업자/기업/기타단체/동호회 및 팬카페/병원/재단/종교단체/학교/Goverment) | US054</description>
+    <label>Donor Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Donor_Type</valueSetName>
+    </valueSet>
+</CustomField>

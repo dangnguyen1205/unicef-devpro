@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Refund_VA_Bank_Acocunt__c</fullName>
+    <description>가상계좌 환불 받을 계좌번호를 기입합니다.
+Please enter the account number to receive the virtual account refund.</description>
+    <externalId>false</externalId>
+    <label>Refund VA Bank Acocunt</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

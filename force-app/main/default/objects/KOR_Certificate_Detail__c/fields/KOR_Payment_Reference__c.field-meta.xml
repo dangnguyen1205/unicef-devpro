@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Payment_Reference__c</fullName>
+    <description>Save the &apos;Payment Reference&apos; of the donation included in the certificate issuance application period. | US072
+증명서 발급신청 기간에 포함되는 후원금의 &apos;주문번호&apos;를 저장합니다. | US072
+미사용 시 삭제 예정</description>
+    <externalId>false</externalId>
+    <label>Payment Reference</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

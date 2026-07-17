@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reservation_Call</fullName>
+    <columns>NAME</columns>
+    <columns>KOR_Call_Type__c</columns>
+    <columns>KOR_Registration_Date__c</columns>
+    <columns>KOR_Status__c</columns>
+    <columns>KOR_Received_By__c</columns>
+    <columns>KOR_Reservation_Date__c</columns>
+    <columns>KOR_Completed_By__c</columns>
+    <columns>KOR_Completion_Date_Time__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>KOR_DRTV_Outbound_Call_Management__c.KOR_Reservation_Call</value>
+    </filters>
+    <label>예약호</label>
+</ListView>

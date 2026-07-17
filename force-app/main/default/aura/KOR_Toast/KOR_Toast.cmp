@@ -1,0 +1,26 @@
+<!--
+ - Created by Tony on 2025-06-05.
+ -->
+
+<aura:component description="toast">
+    <aura:attribute name="timeout" type="Integer" default="3500" />
+    <aura:attribute name="content" type="Object" />
+    <aura:attribute name="typeClass" type="String" />
+    <aura:attribute name="isThemeReverse" type="Boolean" default="true" />
+    <aura:handler name="change" value="{!v.content}" action="{!c.messageUpdated}" />
+    <div class="slds-notify-container slds-fall-into-ground">
+        <div
+                class="{!'slds-notify slds-notify--alert ' + v.typeClass + (v.isThemeReverse ? ' slds-theme--inverse-text' : '')}"
+                role="alert">
+            <span class="slds-assistive-text">Info</span>
+            <button class="slds-button slds-notify__close" onclick="{!c.closebuttonOnclicked}">
+                <c:KOR_SVG xlinkHref="/resource/slds/assets/icons/action-sprite/svg/symbols.svg#close"
+                       class="slds-button__icon slds-button--icon-inverse" />
+                <span class="slds-assistive-text">Close</span>
+            </button>
+            <div class="slds-notify__content">
+                <h2 class="slds-text-body--small">{!v.content.message}</h2>
+            </div>
+        </div>
+    </div>
+</aura:component>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_KCP_Approval_Number__c</fullName>
+    <description>If the payment method for Payment is &apos;Card&apos;, KCP&apos;s Card Company Approval Number is stored. | US024
+Payment의 결제수단이 &apos;신용카드&apos;인 경우, KCP의 카드사 승인번호를 정보 저장합니다. | US024</description>
+    <externalId>false</externalId>
+    <inlineHelpText>NHN KCP - 승인번호(app_no) (KCP 승인번호가 아닌 KCP의 기관 승인번호임)</inlineHelpText>
+    <label>KCP Approval Number</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,46 @@
+.form-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+th {
+    background-color: var(--slds-g-color-neutral-base-90, #E5E5E5);
+}
+
+.group-color, .total {
+    /* background-color: #CCFFFF; */
+    background-color: var(--slds-g-color-neutral-base-95, #F3F3F3)
+}
+
+.point {
+    cursor: pointer;
+}
+
+.point:hover {
+    background-color: var(--slds-g-color-palette-neutral-95, #F3F3F3)
+}
+
+
+.point-input {
+    color: var(--slds-g-link-color, #0B5CAB);
+}
+
+.accordions {
+    --slds-c-accordion-summary-color-background: var(--slds-g-color-neutral-base-80, #C9C9C9);
+}
+
+.korean-text {
+    word-break: keep-all;
+    line-break: loose;
+    overflow-wrap: break-word;
+}
+/*
+.comment {
+    --slds-c-textarea-sizing-min-height: 100%;
+} */

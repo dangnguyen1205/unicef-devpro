@@ -1,0 +1,72 @@
+{
+  "appPageId" : "a95a3de1-ee73-4b8b-934f-0e002957759e",
+  "componentName" : "siteforce:sldsTwoCol84SidebarFeaturedLayout",
+  "dataProviders" : [ ],
+  "id" : "98c79853-f8de-4745-8a1a-72472305f9b8",
+  "label" : "Home",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:kor_depositDetailMapping",
+      "id" : "1fd6f56b-9f0e-4c85-8a24-7eb5d42f8046",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f2cc4424-f6a8-4af8-9d8a-d14f722b29fe",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "21374f89-45b6-4e1b-9c3e-260f38e415d1",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "id" : "f3faf0fb-4db1-4276-acc5-3278f3bf3af1",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "display" : "LEVELS_POINTS",
+        "excludeInternalUsers" : false,
+        "knowledgeLabel" : "Knows about",
+        "numberOfUsers" : 5,
+        "showContextUser" : false,
+        "showTooltip" : false,
+        "showUserRank" : false,
+        "title" : "Leaderboard",
+        "tooltipText" : "Earn points and climb to new levels when you contribute in the experience!"
+      },
+      "componentName" : "forceCommunity:reputationLeaderboard42",
+      "id" : "5dfe86ae-3b35-4675-ab24-5b286086d9e8",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5f73021f-e4f5-4097-bfd4-2fdb3e901db9",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "e4fe0382-570a-4ad1-b3c6-a914a2d4a167",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "b917ce3b-88e5-4f98-854f-1a6a0a51f183",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3b6e7729-2d27-435b-961d-7ecffbf2dccf",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

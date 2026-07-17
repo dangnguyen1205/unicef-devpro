@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Reason_for_refusal__c</fullName>
+    <description>TM Outbound를 통한 상담원의 확인 전화 시 고객의 거절 사유 (중단)
+Customer’s refusal reason (cancellation) during confirmation call by agent via TM Outbound</description>
+    <label>Reason For Refusal (Suspension)</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Financial burden</fullName>
+                <default>false</default>
+                <label>Financial burden</label>
+            </value>
+            <value>
+                <fullName>Complaint – Unpaid/Upgrade request</fullName>
+                <default>false</default>
+                <label>Complaint – Unpaid/Upgrade request</label>
+            </value>
+            <value>
+                <fullName>Donating to another organization</fullName>
+                <default>false</default>
+                <label>Donating to another organization</label>
+            </value>
+            <value>
+                <fullName>Voluntary participation</fullName>
+                <default>false</default>
+                <label>Voluntary participation</label>
+            </value>
+            <value>
+                <fullName>No reason given / Refusal to state reason</fullName>
+                <default>false</default>
+                <label>No reason given / Refusal to state reason</label>
+            </value>
+            <value>
+                <fullName>Does not see the necessity</fullName>
+                <default>false</default>
+                <label>Does not see the necessity</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

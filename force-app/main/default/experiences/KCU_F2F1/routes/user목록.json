@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "c75b91c9-64f2-4e86-8d7d-024aa795151a",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "list_005",
+  "id" : "b3804f07-faf8-4c59-95c1-81f1d054cce7",
+  "label" : "User 목록",
+  "routeType" : "list-005",
+  "type" : "route",
+  "urlPrefix" : "profile"
+}

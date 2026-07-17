@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__External_Pledge_Reference_Id__c</fullName>
+    <deprecated>false</deprecated>
+    <description>ID number issued by external system | 77190</description>
+    <externalId>true</externalId>
+    <inlineHelpText>ID number issued by external system</inlineHelpText>
+    <label>External Pledge Reference Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

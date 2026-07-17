@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Processing_Task__c</fullName>
+    <description>Enter the processing tasks for incoming calls, and choose counseling tasks for simple counseling | US051
+인입된 콜에 대한 처리 업무를 입력하며, 단순 상담일 경우 상담업무 선택 | US051</description>
+    <label>Processing Task</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pledge</fullName>
+                <default>false</default>
+                <label>Pledge</label>
+            </value>
+            <value>
+                <fullName>One-Off</fullName>
+                <default>false</default>
+                <label>One-Off</label>
+            </value>
+            <value>
+                <fullName>Counseling Work</fullName>
+                <default>false</default>
+                <label>Counseling Work</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

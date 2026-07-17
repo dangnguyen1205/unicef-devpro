@@ -1,0 +1,15 @@
+<apex:page name="KOR_Excel_Upload_Ceritificate_PA" standardController="KOR_Certificate_Issuerance_History__c" extensions="KOR_UTIL_ExcelUpload" recordSetVar="certificateHistories">
+    <apex:includeLightning />
+
+    <div id="lwcContainer"></div>
+
+    <script>
+        // // 이동할 페이지 정보 세팅
+        const param = {'sObjName' : 'KOR_Certificate_Issuerance_History__c'};
+        
+        $Lightning.use("c:KOR_Certificate_Upload_App", function() {
+            $Lightning.createComponent('c:kOR_Excel_Upload', param, "lwcContainer");
+        });
+
+    </script>
+</apex:page>

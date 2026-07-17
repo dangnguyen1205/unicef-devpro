@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ACS_DonorID__c</fullName>
+    <description>ACS 연동 DonorID | KS-283
+DonorID linked via ACS | KS-283</description>
+    <externalId>false</externalId>
+    <label>ACS DonorID</label>
+    <length>50</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

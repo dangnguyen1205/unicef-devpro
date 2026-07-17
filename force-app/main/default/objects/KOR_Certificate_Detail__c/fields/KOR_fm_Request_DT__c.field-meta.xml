@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Request_DT__c</fullName>
+    <description>Displays the &apos;Request Date&apos; of the requested certificate. | US072
+요청한 증명서의 &apos;요청일시&apos;를 표시합니다. | US072</description>
+    <formula>KOR_Certificate_Issuerance_History__r.KOR_Request_DT__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Request Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

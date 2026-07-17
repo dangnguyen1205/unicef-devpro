@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_One_Line_of_Memos__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Controls whether the contents entered in the memo are printed in one line. If checked, the memo must be entered up to 50 characters. | US072
+메모에 입력된 내용을 한줄로 출력할지 여부를 관리합니다. 체크할 경우 메모를 50자 까지만 입력해야 합니다. | US072</description>
+    <label>Is One Line of Memos</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

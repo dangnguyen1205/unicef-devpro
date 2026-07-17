@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_F2F</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>KOR_F2F_Temp_Pledge_Compact_Layout</compactLayoutAssignment>
+    <label>F2F</label>
+    <picklistValues>
+        <picklist>KOR_Amount__c</picklist>
+        <values>
+            <fullName>%E2%82%A9100%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%E2%82%A920%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%E2%82%A930%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>%E2%82%A950%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Appreciation_Certificate_Plaque__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Bank_Transfer_Account__c</picklist>
+        <values>
+            <fullName>국민은행 343-25-0003-316</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>농협 355-0023-5078-33</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>신한은행 140-009-903764</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>외환은행 631000397535</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>우리은행 124-04-107761</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>우체국%28전용계좌%29 010777-01-000384</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>하나은행 272-810016-46404</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Call_Outcome__c</picklist>
+        <values>
+            <fullName>Call Failed %28Outcall%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultation Ended%28Consultation Unavailable%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultation Ended%28Inquiry%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consultation Ended%28Other%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hang Up During Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Immediate Hang Up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Message to Phone Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-Off Donation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Number Verbal Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pledge Donation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request for Record Confirmation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsorship on hold</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Call_Purpose__c</picklist>
+        <values>
+            <fullName>ARS Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Campaign%28Reward%29 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Headquarters Transfer Related Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-Off Donation Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Sponsorship Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pledge Donation Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsorship Amount Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsorship Consultation Unavailable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsorship Method Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sponsorship Period Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNICEF Group Inquiry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Call_Type__c</picklist>
+        <values>
+            <fullName>Callback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Callback Retry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Failed Call Retry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound Retry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserved Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reserved Call Retry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Campaign_Channel__c</picklist>
+        <values>
+            <fullName>B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>S</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_DRTV_Telethon_Type__c</picklist>
+        <values>
+            <fullName>DRTV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telethon</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Donor_Type__c</picklist>
+        <values>
+            <fullName>CO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IN</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Gender__c</picklist>
+        <values>
+            <fullName>Female</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Male</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unknown</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Outcome_Reason__c</picklist>
+        <values>
+            <fullName>Amount Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Not Allowed by Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancel Pledge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cannot Agree to Mandatory Terms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cannot Specified %281%3A1 Partnership%2C etc%2E%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change%2FConfirm Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change%2FConfirm Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complaint %28Ad%2FOperations%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact UNICEF Headquarters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denied Making the Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Difficult to Reach by Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dissatisfied with Amount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dissatisfied with Payment Method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Donation Receipt</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Donor%27s Simple Inquiry %28Same Day%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Explained Need for Regular Donation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Family Opposition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Burden %28Elderly%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Burden %28Low Income%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Response During Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Valid Payment Method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Available</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Interested in Overseas Donation Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prank Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prefers Religious Organization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refused to Provide Personal Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Requested Scheduled Callback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Requested to Speak with Agent</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rewards</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Set Donation Period</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Simple Inquiry from Existing Donor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Simple Refusal %28No Further Persuasion%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strong Temporary Refusal %28Many Contacts%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Supporting Another Organization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer to Headquarters</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to Communicate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to Confirm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unable to Set Period</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Willing to Donate Regularly</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong Number</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Ownership_Type__c</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Payment_Method__c</picklist>
+        <values>
+            <fullName>CMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Card</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Preferred_Payment_Date__c</picklist>
+        <values>
+            <fullName>10th</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15th</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20th</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25th</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5th</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>End of Month</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Processing_Task__c</picklist>
+        <values>
+            <fullName>Counseling Work</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>One-Off</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pledge</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Receipt_via_Mail__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Relationship_Account_Card_Holder__c</picklist>
+        <values>
+            <fullName>Child</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Father</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandchild</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandfather</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandmother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Relationship_With_Donor__c</picklist>
+        <values>
+            <fullName>Child</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Father</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandchild</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandfather</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grandmother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mother</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spouse</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Relationship_With_Myself__c</picklist>
+        <values>
+            <fullName>Acquaintances</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Others</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Relatives</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Teachers</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Request_for_Additional_Donation__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Status__c</picklist>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Pending Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Processed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transferred</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Submission_Type__c</picklist>
+        <values>
+            <fullName>기타</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>디지털사인업</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>종이약정서</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_TM_Happy_Call_Consent__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Validation_Status__c</picklist>
+        <values>
+            <fullName>Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Success</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Year_End_Additional_Giro__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>KOR_Year_End_Calendar__c</picklist>
+        <values>
+            <fullName>N</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Y</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

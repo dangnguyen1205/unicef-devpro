@@ -1,0 +1,9 @@
+/**
+ * Created by Tony on 2025-06-05.
+ */
+
+.THIS .custom-disabled {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.3;
+}

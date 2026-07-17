@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Donation_Auto_Number__c</fullName>
+    <description>Unique Donation Id | 86490</description>
+    <displayFormat>D{0000000}</displayFormat>
+    <externalId>false</externalId>
+    <label>Donation Auto Number</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>AutoNumber</type>
+</CustomField>

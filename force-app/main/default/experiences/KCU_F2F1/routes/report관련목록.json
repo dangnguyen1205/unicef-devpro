@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "65c8ac88-c199-4471-835d-1c8a10a71900",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "relatedlist_00O",
+  "id" : "33588575-42ff-4508-91c9-8de7e78e1402",
+  "label" : "Report 관련 목록",
+  "routeType" : "relatedlist-00O",
+  "type" : "route",
+  "urlPrefix" : "report"
+}

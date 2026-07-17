@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Request_Data_Format_Type__c</fullName>
+    <description>요청시 적용할 데이터 타입 지정 | KS-566
+    Specify the data type to apply on request | KS-566</description>
+    <inlineHelpText>요청시 적용할 데이터 타입 지정</inlineHelpText>
+    <label>요청 데이터 타입</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>JSON</fullName>
+                <default>true</default>
+                <label>JSON</label>
+            </value>
+            <value>
+                <fullName>XML</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>XML</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

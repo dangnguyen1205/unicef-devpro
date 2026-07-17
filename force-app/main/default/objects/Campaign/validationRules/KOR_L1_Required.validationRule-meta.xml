@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_L1_Required</fullName>
+    <active>true</active>
+    <description>캠페인 레벨이 L1인 경우, 연도, Aim 필수값 처리</description>
+    <errorConditionFormula>AND( sescore__Campaign_Level__c == &apos;Level 1&apos;,
+	 			OR( ISBLANK(TEXT(KOR_Year__c)),
+								 ISBLANK(TEXT(sescore__Aim__c))
+							)
+				)</errorConditionFormula>
+    <errorMessage>For Level 1 campaigns, Year, Aim are required.</errorMessage>
+</ValidationRule>

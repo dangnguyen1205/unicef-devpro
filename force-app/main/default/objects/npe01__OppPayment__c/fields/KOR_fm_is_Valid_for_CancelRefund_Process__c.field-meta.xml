@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_is_Valid_for_CancelRefund_Process__c</fullName>
+    <description>Evaluate the validity for Cancel/Refund Process by verify the Payment Status (sescore__Status__c) and the parent Opportunity Stage.
+If the validation fail, disable the &apos;처리&apos; on the Cancel/Refund LWC screen.</description>
+    <formula>AND(
+  OR(
+    ISPICKVAL( sescore__Status__c , &quot;Request Refund&quot;),
+    ISPICKVAL( sescore__Status__c , &quot;Failed Refund&quot;),
+    ISPICKVAL( sescore__Status__c , &quot;Request FinanceTeam&quot;)
+  ),
+
+  OR(
+    ISPICKVAL( npe01__Opportunity__r.StageName , &quot;Request Refund&quot;),
+    ISPICKVAL( npe01__Opportunity__r.StageName , &quot;Failed Refund&quot;)
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>is Valid for Cancel/Refund Process</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

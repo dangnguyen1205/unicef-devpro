@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Signup_Region__c</fullName>
+    <description>F2F를 통해 후원 신청 시 가입지역(위탁사)를 관리한다. | US044
+Manage the registration region (consignment agency) when applying for sponsorship through F2F. | US044</description>
+    <externalId>false</externalId>
+    <label>Signup Region</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

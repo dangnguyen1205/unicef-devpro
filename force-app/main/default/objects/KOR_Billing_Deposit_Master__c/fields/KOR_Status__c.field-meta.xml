@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Status__c</fullName>
+    <description>Indicates the processing status of Billing-Deposit Master. | US024
+Billing-Deposit Master의 처리 상태를 나타냅니다. | US024</description>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Awaiting Payment</fullName>
+                <default>false</default>
+                <label>Awaiting Payment</label>
+            </value>
+            <value>
+                <fullName>Processing</fullName>
+                <default>false</default>
+                <label>Processing</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>Paid</fullName>
+                <default>false</default>
+                <label>Paid</label>
+            </value>
+            <value>
+                <fullName>Payment Failed</fullName>
+                <default>false</default>
+                <label>Payment Failed</label>
+            </value>
+            <value>
+                <fullName>Request Refund</fullName>
+                <default>false</default>
+                <label>Request Refund</label>
+            </value>
+            <value>
+                <fullName>Processing Approval</fullName>
+                <default>false</default>
+                <label>Processing Approval</label>
+            </value>
+            <value>
+                <fullName>Processing Refund</fullName>
+                <default>false</default>
+                <label>Processing Refund</label>
+            </value>
+            <value>
+                <fullName>Complete Refund</fullName>
+                <default>false</default>
+                <label>Complete Refund</label>
+            </value>
+            <value>
+                <fullName>Failed Refund</fullName>
+                <default>false</default>
+                <label>Failed Refund</label>
+            </value>
+            <value>
+                <fullName>Request FinanceTeam</fullName>
+                <default>false</default>
+                <label>Request FinanceTeam</label>
+            </value>
+            <value>
+                <fullName>Waiting EB31</fullName>
+                <default>false</default>
+                <label>Waiting EB31</label>
+            </value>
+            <value>
+                <fullName>Pending</fullName>
+                <default>false</default>
+                <label>Pending</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

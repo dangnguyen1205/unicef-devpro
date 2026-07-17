@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Comments__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This field allows you to store comments made by the people who manage the communication with the donor to monitor the communication, for the migration it will contain the current text that is in the data stored in DPO | 98292</description>
+    <label>Comments</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

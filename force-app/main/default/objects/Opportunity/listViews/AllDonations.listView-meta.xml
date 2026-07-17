@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllDonations</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>KOR_Donation_Id__c</columns>
+    <columns>KOR_fm_Donation_Status_Image__c</columns>
+    <columns>npe03__Recurring_Donation__c</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>KOR_Gift_Date__c</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>KOR_Is_Statutory_Donation__c</columns>
+    <columns>OPPORTUNITY.CREATED_DATE</columns>
+    <columns>sescore__Payment_Method__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Donation</value>
+    </filters>
+    <label>All</label>
+</ListView>

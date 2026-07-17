@@ -1,0 +1,42 @@
+<!--************************************************************************************
+ * File Name   		: 
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-14
+ * Tester	  		: 
+ * Description 		: 
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-14        sj.Kang            Create
+ * **********************************************************************************-->
+
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:appHostable" access="global"
+                description="utilityBarExample">
+    <aura:handler event="c:utilityUpdateEvent" action="{!c.handleUpdate}" />
+    <!--<aura:attribute name="message" type="String" default="Hello from Utility Bar!"/>-->
+    <aura:attribute name="receivedMessage" type="String" />
+    <aura:attribute name="ClickSum" type="Integer" default="0"/>
+    <lightning:card title="Utility Bar Example">
+        <lightning:card title="Utility Bar">
+            <p>{!v.receivedMessage}</p>
+        </lightning:card>
+            <p class="slds-p-horizontal_small">{!v.message} 클릭횟수 : {!v.ClickSum}</p>
+            <lightning:button label="Click Me" onclick="{!c.handleClick}"/>
+    </lightning:card>
+
+    <aura:attribute name="message" type="String" default="Waiting for message..."/>
+    <c:softphoneSubscriber onmessageupdate="{!c.handleMessageUpdate}"/>
+    <div class="slds-box slds-theme_default">
+        <p>{!v.message}</p>
+    </div>
+
+
+    <!-- lms 테스트 -->
+    <aura:attribute name="recordValue" type="String" default ="test code"/>
+     <p>{!v.recordValue}</p>
+    <lightning:messageChannel type="softphoneUpdateChannel__c"
+        onMessage="{!c.handleChanged}" scope="APPLICATION"/>
+
+
+</aura:component>

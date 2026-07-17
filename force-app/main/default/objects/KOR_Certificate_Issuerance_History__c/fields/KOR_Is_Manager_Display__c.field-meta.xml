@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Manager_Display__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Controls whether the Manager Information is displayed on the certificate. | US072
+증명서에 담당자 정보를 표시할지 여부를 관리합니다. | US072</description>
+    <label>Is Manager Display</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

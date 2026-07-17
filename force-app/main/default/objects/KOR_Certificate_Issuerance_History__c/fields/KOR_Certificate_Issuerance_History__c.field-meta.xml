@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Certificate_Issuerance_History__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>연관된 증명서 발급요청 레코드를 관리합니다.| US073
+Manages the history of related certificate issuance requests. | US073</description>
+    <label>증명서 발급신청</label>
+    <referenceTo>KOR_Certificate_Issuerance_History__c</referenceTo>
+    <relationshipLabel>증명서 발급신청</relationshipLabel>
+    <relationshipName>KOR_Certificate_Issuerance_Histories</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

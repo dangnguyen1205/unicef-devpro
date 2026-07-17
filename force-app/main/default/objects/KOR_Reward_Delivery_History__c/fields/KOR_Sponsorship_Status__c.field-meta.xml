@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Sponsorship_Status__c</fullName>
+    <description>Manage sponsorship status. | US080
+후원상태를 관리한다. | US080</description>
+    <label>Sponsorship Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>O (Recurring/One-time: Active)</fullName>
+                <default>false</default>
+                <label>O (Recurring/One-time: Active)</label>
+            </value>
+            <value>
+                <fullName>X (Recurring/One-time: Low Amount)</fullName>
+                <default>false</default>
+                <label>X (Recurring/One-time: Low Amount)</label>
+            </value>
+            <value>
+                <fullName>Y (One-time: Refunded/Unpaid)</fullName>
+                <default>false</default>
+                <label>Y (One-time: Refunded/Unpaid)</label>
+            </value>
+            <value>
+                <fullName>Z (Recurring/One-time: No Contribution)</fullName>
+                <default>false</default>
+                <label>Z (Recurring/One-time: No Contribution)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

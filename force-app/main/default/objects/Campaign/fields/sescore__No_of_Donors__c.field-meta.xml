@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__No_of_Donors__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Total No. of distinct Donors based on One-Off or Pledge donations | 77660</description>
+    <externalId>false</externalId>
+    <label>No of Donors</label>
+    <precision>10</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

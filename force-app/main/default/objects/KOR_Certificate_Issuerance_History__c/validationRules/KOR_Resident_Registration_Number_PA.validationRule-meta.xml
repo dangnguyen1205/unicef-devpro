@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Resident_Registration_Number_PA</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  ISPICKVAL(KOR_Certificate_Type__c, &quot;PA&quot;),
+  OR(
+    ISNEW(),
+    ISCHANGED( KOR_Contact__c ),
+    ISCHANGED(KOR_Certificate_Type__c)
+  ),
+  OR(
+    AND(TEXT(KOR_Contact__r.KOR_Donor_Type__c) = &quot;IN&quot;,
+        ISBLANK(KOR_Contact__r.KOR_ResidentRegistrationNumber_Encrypted__c)),
+    AND(TEXT(KOR_Contact__r.KOR_Donor_Type__c) = &quot;CO&quot;,
+        ISBLANK(KOR_Contact__r.KOR_Business_Number__c)),
+    AND(
+      NOT( OR(
+        TEXT(KOR_Contact__r.KOR_Donor_Type__c) = &quot;IN&quot;,
+        TEXT(KOR_Contact__r.KOR_Donor_Type__c) = &quot;CO&quot;
+      )),
+      ISBLANK(KOR_Contact__r.KOR_ResidentRegistrationNumber_Encrypted__c),
+      ISBLANK(KOR_Contact__r.KOR_Business_Number__c)
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>If the Certificate type is a 기부금영수증, the resident registration number (business registration number) of the selected Contact must be entered.</errorMessage>
+</ValidationRule>

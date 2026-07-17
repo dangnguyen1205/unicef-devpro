@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Sender__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Select the user who sent the messenger or mail. | US066
+메신저 또는 우편을 발송한 사용자를 선택합니다. | US066</description>
+    <label>Sender</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Send_History</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

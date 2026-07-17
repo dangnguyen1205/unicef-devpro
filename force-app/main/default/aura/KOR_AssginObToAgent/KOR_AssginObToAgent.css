@@ -1,0 +1,32 @@
+.THIS .short-dual-listbox .slds-dueling-list__options {
+    height: 190px !important; /* Set your desired height */
+}
+
+.THIS .long-dual-listbox .slds-dueling-list__options {
+    height: 500px !important; /* Set your desired height */
+}
+
+.THIS .left-padding {
+    padding-left: 0px !important;
+}
+
+.THIS .type-option {
+    width: 81%;
+}
+
+.THIS .round-option {
+    width: 82%;
+}
+
+.THIS .owner-option {
+    width: 37%;
+}
+
+.THIS .group-option {
+    width: 37%;
+}
+
+.THIS .search-layout {
+    max-width: 1000px;
+    margin: auto;
+}

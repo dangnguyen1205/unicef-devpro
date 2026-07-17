@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Pledge_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Determines if - 
+&quot;Blank&quot; - (Is a regular Pledge with no Subscription enabled).
+&quot;Active Subscription&quot; - (Is an active Subscription Pledge).
+&quot;Continued Subscription&quot; - (Is a standard pledge now, was a subscription pledge previously).
+| 102236</description>
+    <inlineHelpText>Determines if - 
+&quot;Blank&quot; - (Is a regular Pledge with no Subscription enabled).
+&quot;Active Subscription&quot; - (Is an active Subscription Pledge).
+&quot;Continued Subscription&quot; - (Is a standard pledge now, was a subscription pledge previously).</inlineHelpText>
+    <label>Pledge Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Active Subscription</fullName>
+                <default>false</default>
+                <label>Active Subscription</label>
+            </value>
+            <value>
+                <fullName>Continued Subscription</fullName>
+                <default>false</default>
+                <label>Continued Subscription</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

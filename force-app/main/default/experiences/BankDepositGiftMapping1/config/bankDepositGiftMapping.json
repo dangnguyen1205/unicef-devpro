@@ -1,0 +1,11 @@
+{
+  "forgotPasswordRouteId" : "3479dd08-157c-4ed2-9db2-0fb16f2e998b",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "3c181c07-f2b4-4194-af0f-b7b04f5d5fbb",
+  "mainAppPageId" : "a95a3de1-ee73-4b8b-934f-0e002957759e",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "1b2fd37f-d753-4680-87b3-3d12d88ea63e",
+  "type" : "site"
+}

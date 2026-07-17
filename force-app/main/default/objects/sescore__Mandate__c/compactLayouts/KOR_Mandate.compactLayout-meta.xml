@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Mandate</fullName>
+    <fields>Name</fields>
+    <fields>KOR_fm_Mandate_PaymentMethod_Image__c</fields>
+    <fields>sescore__Payment_Method__c</fields>
+    <fields>KOR_Bank_Card_Holder_Name__c</fields>
+    <fields>KOR_Account_Card_Number__c</fields>
+    <fields>KOR_Ownership_Type__c</fields>
+    <fields>sescore__Is_Active__c</fields>
+    <fields>KOR_Mandate_Status__c</fields>
+    <label>KOR Mandate</label>
+</CompactLayout>

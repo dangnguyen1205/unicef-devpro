@@ -1,0 +1,15 @@
+.custom-badge {
+    background-color: var(----slds-g-color-error-base-50, #FE0000);
+    padding: .01rem 1.2rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--sds-c-badge-color-border, transparent);
+    border-radius: 15rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: var(--sds-c-badge-line-height, normal);
+    color: var(--slds-g-color-neutral-base-100, white);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center
+}

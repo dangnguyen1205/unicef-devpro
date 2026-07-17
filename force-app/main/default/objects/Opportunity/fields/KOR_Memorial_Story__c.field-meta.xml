@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Memorial_Story__c</fullName>
+    <description>Field to enter when donation type is &apos;Legacy&apos; | US006
+후원금 유형이 &apos;유산기부&apos; 일 때 입력하는 필드 | US006</description>
+    <label>Memorial Story</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

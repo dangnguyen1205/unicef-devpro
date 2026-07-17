@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Statutory_Designated__c</fullName>
+    <description>Manage whether the campaign is statutory or designated. Donations created by the campaign follow the statutory/designated information of the campaign. | US023
+캠페인의 성격이 법정인지 지정인지 관리합니다. 해당 캠페인으로 생성된 Donation은 캠페인의 법정/지정 정보를 따라갑니다. | US023</description>
+    <label>Statutory/Designated</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Statutory_Designated_in_Campaign</valueSetName>
+    </valueSet>
+</CustomField>

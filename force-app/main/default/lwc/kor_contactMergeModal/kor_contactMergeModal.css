@@ -1,0 +1,37 @@
+.modal-content {
+    height: 75vh;
+    overflow-y: auto;
+}
+
+.tag-line {
+    text-align: left;
+    color: var(--slds-g-color-neutral-base-10, #181818);
+    font-weight: var(--slds-g-font-weight-4, 400);
+    font-size: var(--slds-g-font-size-base, 0.8125rem);
+    border-top: var(--slds-g-sizing-border-1, 1px) solid var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+.conflict-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.conflict-row {
+    padding: 0 var(--lwc-spacingLarge, 1.5rem);
+    border-bottom: var(--lwc-borderWidthThick, 2px) solid var(--slds-g-color-border-base-1, var(--lwc-colorBorder, rgb(229, 229, 229)));
+}
+
+.fieldLabel {
+    color: var(--slds-g-color-neutral-base-30, rgb(68, 68, 68));
+    font-size: inherit;
+    font-weight: var(--lwc-fontWeightRegular, 400);
+    text-transform: uppercase;
+    padding: var(--lwc-spacingSmall, 0.75rem) 0 var(--lwc-spacingSmall, 0.75rem) var(--lwc-spacingLarge, 1.5rem);
+}
+
+.fieldValue {
+    position: relative;
+    text-decoration: none;
+    padding-left: var(--slds-g-spacing-3, 0.75rem);
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_Progress_F2F</fullName>
+    <columns>NAME</columns>
+    <columns>KOR_Donor_Name__c</columns>
+    <columns>KOR_Address__c</columns>
+    <columns>KOR_Mobile_Phone__c</columns>
+    <columns>KOR_Payment_Method__c</columns>
+    <columns>KOR_Amount__c</columns>
+    <columns>KOR_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>KOR_Temp_Pledge__c.KOR_F2F</value>
+    </filters>
+    <filters>
+        <field>KOR_Status__c</field>
+        <operation>equals</operation>
+        <value>In Progress</value>
+    </filters>
+    <label>처리중 상태 F2F</label>
+</ListView>

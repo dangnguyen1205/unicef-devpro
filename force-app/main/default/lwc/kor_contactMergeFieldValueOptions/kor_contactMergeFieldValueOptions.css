@@ -1,0 +1,16 @@
+.fieldLabel {
+    color: var(--slds-g-color-neutral-base-30, rgb(68, 68, 68));
+    font-size: inherit;
+    font-weight: var(--lwc-fontWeightRegular, 400);
+    text-transform: uppercase;
+    padding: var(--lwc-spacingSmall, 0.75rem) 0 var(--lwc-spacingSmall, 0.75rem) var(--lwc-spacingLarge, 1.5rem);
+}
+
+.conflict-row {
+    padding: 0 var(--lwc-spacingLarge, 1.5rem);
+    border-bottom: var(--lwc-borderWidthThick, 2px) solid var(--slds-g-color-border-base-1, var(--lwc-colorBorder, rgb(229, 229, 229)));
+}
+
+.empty-value {
+    color: var(--slds-g-color-neutral-base-50, #5C5C5C)
+}

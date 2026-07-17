@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Bank_Card_Company_Name__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>KOR_CommonCode , Bank Name or Card Company | US051
+공통코드로 만든 은행 이름 혹은 카드사 명 | US051</description>
+    <label>Bank/Card Company Name</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>((1 AND 2) OR (3 AND 4)) AND 5</booleanFilter>
+        <filterItems>
+            <field>KOR_Common_Code__c.KOR_Type__c</field>
+            <operation>equals</operation>
+            <value>KCP_CARD</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.KOR_Payment_Method__c</field>
+            <operation>equals</operation>
+            <value>신용카드</value>
+        </filterItems>
+        <filterItems>
+            <field>KOR_Common_Code__c.KOR_Type__c</field>
+            <operation>equals</operation>
+            <value>BankCode</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.KOR_Payment_Method__c</field>
+            <operation>equals</operation>
+            <value>자동이체</value>
+        </filterItems>
+        <filterItems>
+            <field>KOR_Common_Code__c.KOR_Is_Used__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>KOR_Common_Code__c</referenceTo>
+    <relationshipLabel>Temp Pledges</relationshipLabel>
+    <relationshipName>Common_Codes_Temp_Pledges</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

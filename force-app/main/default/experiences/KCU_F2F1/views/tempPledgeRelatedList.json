@@ -1,0 +1,39 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "032e4f2f-7e4a-410a-9d87-55467569086d",
+  "label" : "Temp Pledge Related List",
+  "regions" : [ {
+    "id" : "c4b2fc97-d650-481c-96eb-9b5a2fa6d1d7",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "44e4d09d-65ab-4975-a0a9-2d570f564390",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e96b9863-d93a-4f28-bba3-17013aedf0bb",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "4b1f723d-fdf1-4b65-9819-5e177505b88b",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-a1v"
+}

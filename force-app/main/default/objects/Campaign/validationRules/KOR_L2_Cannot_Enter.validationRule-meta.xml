@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_L2_Cannot_Enter</fullName>
+    <active>true</active>
+    <description>캠페인 레벨이 Level 1인 경우, Level 2, Level 3 섹션의 정보는 입력할 수 없습니다.</description>
+    <errorConditionFormula>AND( sescore__Campaign_Level__c == &apos;Level 2&apos;,
+				OR(
+        NOT(ISBLANK( TEXT( sescore__Channel__c ))),
+        NOT(ISBLANK( TEXT( KOR_Campaign_Type__c ))),
+								NOT(ISBLANK( TEXT( KOR_Department__c ))),
+        NOT(ISBLANK( KOR_Sponsorship_Type__c )),
+        NOT(ISBLANK( sescore__Program_Thematic__c )),
+        NOT(ISBLANK( TEXT( sescore__Fund_Earmarking__c ))),
+        NOT(ISBLANK( TEXT( KOR_Statutory_Designated__c ))),
+        NOT(ISBLANK( KOR_Convert_Campaign__c )),
+        NOT(ISBLANK( KOR_Statutory_Start_Date__c )),
+        NOT(ISBLANK( KOR_Statutory_End_Date__c )),
+        NOT(ISBLANK( TEXT( sescore__Fund_Thematic__c ))),
+								NOT(ISBLANK( StartDate )),
+								NOT(ISBLANK( EndDate ))
+				)
+			)</errorConditionFormula>
+    <errorMessage>If the campaign level is 2, information in the Level 3 sections cannot be entered.</errorMessage>
+</ValidationRule>

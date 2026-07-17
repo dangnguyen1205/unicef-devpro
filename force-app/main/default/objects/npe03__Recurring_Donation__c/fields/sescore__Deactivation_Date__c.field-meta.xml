@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Deactivation_Date__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Used to set the Burnt and Rejected Statuses | 89284</description>
+    <inlineHelpText>Used to set the Burnt and Rejected Statuses</inlineHelpText>
+    <label>Deactivation Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Donor_Contacted__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Indicator if the Donor has been contacted by TM Agent | 81415</description>
+    <label>Donor Contacted</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Donor_Contacted</valueSetName>
+    </valueSet>
+</CustomField>

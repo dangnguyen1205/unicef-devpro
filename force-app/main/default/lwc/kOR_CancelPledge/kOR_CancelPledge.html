@@ -1,0 +1,46 @@
+<!--
+* ===============================================================
+* File Name   : pledgeCancelModal.lwc
+* Author      : Jieun.Lee
+* Date        : 2025.05.07
+* Description : 후원 중단 관리 컴포넌트로서 배치 페이지 범위 내 정기후원을 중단한다.
+              - Contact Detail Page : 해당 후원자의 모든 유효 정기후원을 해지한다.
+              - Mandate Detail Page : 해당 결제수단과 연결된 모든 유효 정기후원을 해지한다.
+              - Pledge  Detail Page : 해당 정기후원을 해지한다.
+              * 공통 : 해지된 정기후원이 은행계좌이고, 해당 은행계좌로 더 이상의 정기후원이 존재하지 않을 경우 출금동의 해지 데이터(EB13)을 전송한다.
+* Modification Log
+* ===============================================================
+* Ver     Date        Author          Modification
+* ===============================================================
+* 1.0     2025.05.07  Jieun.Lee       Create
+* ===============================================================
+-->
+<template>
+    <!--  Contact, Mandate의 경우 정기후원 정보 리스트 출력 필요한지?  -->
+      <div class="slds-is-relative">
+        
+        <template if:true={isShowSpinner}>
+            <lightning-spinner size="x-small"></lightning-spinner>
+        </template>
+        
+        <template lwc:if={isValid}>
+            <lightning-modal-header label={headerTitle}>
+            </lightning-modal-header>
+
+            <lightning-modal-body>
+                <p class="slds-align_absolute-center slds-p-bottom_x-small">{guideMessage}</p>
+                <lightning-input label={fieldLabel.EndDate} type="Date" variant="label-inline" lwc:ref="endDate" value={endDate} required="true" ></lightning-input>
+                <lightning-combobox label={fieldLabel.CancelChannel} options={cancelChannels} variant="label-inline" lwc:ref="cancelChannel" required="true"></lightning-combobox>
+                <lightning-combobox label={fieldLabel.ClosedReason} options={cancelReasons} variant="label-inline" lwc:ref="cancelReason" required="true"></lightning-combobox>
+                <lightning-combobox label={fieldLabel.CancelIssue} options={cancelIssues} variant="label-inline" lwc:ref="cancelIssue" ></lightning-combobox>
+            </lightning-modal-body>
+
+            <lightning-modal-footer>
+                <lightning-button-group>
+                    <lightning-button variant="neutral" label={btnLabelMap.Cancel} onclick={handleClose}></lightning-button>
+                    <lightning-button variant="brand" label={btnLabelMap.Save} onclick={handleSave}></lightning-button>
+                </lightning-button-group>
+            </lightning-modal-footer>
+        </template>
+    </div>
+</template>

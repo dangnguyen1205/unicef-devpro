@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Payment_Method__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Identifies the payment method for the Pledge or Donation | 77190</description>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Payment_Methods_Donation</valueSetName>
+    </valueSet>
+</CustomField>

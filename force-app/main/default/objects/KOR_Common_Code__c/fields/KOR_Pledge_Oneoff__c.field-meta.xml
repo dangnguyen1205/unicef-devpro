@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Pledge_Oneoff__c</fullName>
+    <description>This field is used only when the common code type is &apos;Sponsorship Type&apos;, and distinguishes between Pledge and One-off. | US087
+공통코드 유형이 &apos;후원종류&apos;일 때만 사용하는 필드로, Pledge와 One-off를 구분한다. | US087</description>
+    <label>Pledge/One-off</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Pledge_Oneoff</valueSetName>
+    </valueSet>
+</CustomField>

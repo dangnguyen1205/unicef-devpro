@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Document_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Type of Document | 98292</description>
+    <label>Document Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Document_Type</valueSetName>
+    </valueSet>
+</CustomField>

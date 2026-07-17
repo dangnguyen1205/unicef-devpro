@@ -1,0 +1,10 @@
+<design:component >
+    <!-- Address-->
+     <design:attribute name="addressApiName" label="주소 필드 API 명" description="" />
+    <!-- Address Detail -->
+     <design:attribute name="addressDetailApiName" label="주소 상세 필드 API 명" description="" />
+    <!-- Zip Code -->
+     <design:attribute name="zipCodeApiName" label="우편번호 API 명" description="" />
+    <!-- Delivery Code -->
+     <design:attribute name="deliveryCodeApiName" label="집배코드 API 명" description="" />
+</design:component>

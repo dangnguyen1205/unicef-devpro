@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__F2f_Location__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The location where the F2F fundraiser fulfilled the donation.| 76881</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The location where the F2F fundraiser fulfilled the donation.</inlineHelpText>
+    <label>F2F Location</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

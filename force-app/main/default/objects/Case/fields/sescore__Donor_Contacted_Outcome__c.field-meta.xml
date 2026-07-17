@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Donor_Contacted_Outcome__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Outcome of TM Call | 81415</description>
+    <label>Donor Contacted Outcome</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Donor_Contacted__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Successful Pledge</fullName>
+                <default>false</default>
+                <label>Successful Pledge</label>
+            </value>
+            <value>
+                <fullName>Successful One Time</fullName>
+                <default>false</default>
+                <label>Successful One Time</label>
+            </value>
+            <value>
+                <fullName>Successful Upgrade</fullName>
+                <default>false</default>
+                <label>Successful Upgrade</label>
+            </value>
+            <value>
+                <fullName>Successful Save</fullName>
+                <default>false</default>
+                <label>Successful Save</label>
+            </value>
+            <value>
+                <fullName>Successful (when non-financial)</fullName>
+                <default>false</default>
+                <label>Successful (when non-financial)</label>
+            </value>
+            <value>
+                <fullName>Successful Legacy Interested</fullName>
+                <default>false</default>
+                <label>Successful Legacy Interested</label>
+            </value>
+            <value>
+                <fullName>Agreement to ask (when non acquisition)</fullName>
+                <default>false</default>
+                <label>Agreement to ask (when non acquisition)</label>
+            </value>
+            <value>
+                <fullName>No – Full asks made</fullName>
+                <default>false</default>
+                <label>No – Full asks made</label>
+            </value>
+            <value>
+                <fullName>No – Ask made</fullName>
+                <default>false</default>
+                <label>No – Ask made</label>
+            </value>
+            <value>
+                <fullName>No – Unable to ask</fullName>
+                <default>false</default>
+                <label>No – Unable to ask</label>
+            </value>
+            <value>
+                <fullName>No – Downgrade</fullName>
+                <default>false</default>
+                <label>No – Downgrade</label>
+            </value>
+            <value>
+                <fullName>No – Cancelled pledge</fullName>
+                <default>false</default>
+                <label>No – Cancelled pledge</label>
+            </value>
+            <value>
+                <fullName>No – non-financial action</fullName>
+                <default>false</default>
+                <label>No – non-financial action</label>
+            </value>
+            <value>
+                <fullName>No – Legacy Interested</fullName>
+                <default>false</default>
+                <label>No – Legacy Interested</label>
+            </value>
+            <value>
+                <fullName>Do Not Call</fullName>
+                <default>false</default>
+                <label>Do Not Call</label>
+            </value>
+            <value>
+                <fullName>Hung Up</fullName>
+                <default>false</default>
+                <label>Hung Up</label>
+            </value>
+            <value>
+                <fullName>Already Donating to UNICEF</fullName>
+                <default>false</default>
+                <label>Already Donating to UNICEF</label>
+            </value>
+            <value>
+                <fullName>No - Legacy Hard No</fullName>
+                <default>false</default>
+                <label>No - Legacy Hard No</label>
+            </value>
+            <value>
+                <fullName>No - Legacy Soft No</fullName>
+                <default>false</default>
+                <label>No - Legacy Soft No</label>
+            </value>
+            <value>
+                <fullName>Reschedule</fullName>
+                <default>false</default>
+                <label>Reschedule</label>
+            </value>
+            <value>
+                <fullName>Answer Machine</fullName>
+                <default>false</default>
+                <label>Answer Machine</label>
+            </value>
+            <value>
+                <fullName>Out of service line</fullName>
+                <default>false</default>
+                <label>Out of service line</label>
+            </value>
+            <value>
+                <fullName>Wrong Number</fullName>
+                <default>false</default>
+                <label>Wrong Number</label>
+            </value>
+            <value>
+                <fullName>Donor Deceased</fullName>
+                <default>false</default>
+                <label>Donor Deceased</label>
+            </value>
+            <value>
+                <fullName>No Answer</fullName>
+                <default>false</default>
+                <label>No Answer</label>
+            </value>
+            <value>
+                <fullName>Under 18</fullName>
+                <default>false</default>
+                <label>Under 18</label>
+            </value>
+            <value>
+                <fullName>Line Busy</fullName>
+                <default>false</default>
+                <label>Line Busy</label>
+            </value>
+            <value>
+                <fullName>Vulnerable Person</fullName>
+                <default>false</default>
+                <label>Vulnerable Person</label>
+            </value>
+            <value>
+                <fullName>Unable to communicate in language</fullName>
+                <default>false</default>
+                <label>Unable to communicate in language</label>
+            </value>
+            <value>
+                <fullName>Maximum Call Attempts Made</fullName>
+                <default>false</default>
+                <label>Maximum Call Attempts Made</label>
+            </value>
+            <value>
+                <fullName>No - Refund Request</fullName>
+                <default>false</default>
+                <label>No - Refund Request</label>
+            </value>
+            <value>
+                <fullName>Refund Request</fullName>
+                <default>false</default>
+                <label>Refund Request</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful Pledge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful One Time</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful Upgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful Save</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful (when non-financial)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Successful Legacy Interested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Agreement to ask (when non acquisition)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Full asks made</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Ask made</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Unable to ask</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Downgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Cancelled pledge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – non-financial action</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No – Legacy Interested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Do Not Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Hung Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Already Donating to UNICEF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No - Legacy Hard No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No - Legacy Soft No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>No - Refund Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Yes</controllingFieldValue>
+            <valueName>Refund Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Reschedule</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Answer Machine</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Out of service line</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Wrong Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Donor Deceased</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>No Answer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Under 18</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Line Busy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Vulnerable Person</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Unable to communicate in language</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No</controllingFieldValue>
+            <valueName>Maximum Call Attempts Made</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

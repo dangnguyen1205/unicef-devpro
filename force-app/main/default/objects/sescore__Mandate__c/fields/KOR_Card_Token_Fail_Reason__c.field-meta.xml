@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Card_Token_Fail_Reason__c</fullName>
+    <description>If the payment method is &apos;Card&apos; and the payment key (bill key) issuance fails, the reason for the failure is managed. | US023
+결제방식이 &apos;신용카드&apos;이면서 결제키(빌키) 발급 실패 시, 실패 사유를 관리합니다. | US023</description>
+    <externalId>false</externalId>
+    <label>Card Token Fail Reason</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Call_Back_Case</fullName>
+    <filterScope>Queue</filterScope>
+    <label>Call Back</label>
+    <queue>KOR_Call_Back</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

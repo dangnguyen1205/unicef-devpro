@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Rdm_Channel__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Used for extraction of RDM reports only | 111353</description>
+    <externalId>false</externalId>
+    <formula>CASE(TEXT(npe03__Recurring_Donation_Campaign__r.sescore__Channel__c),
+	&quot;TM Outbound&quot;,&quot;TM Outbound&quot;,
+	&quot;TM Inbound&quot;,&quot;TM Inbound&quot;,
+	&quot;Digital Promoted (Paid)&quot;,&quot;Digital Promoted (Paid)&quot;,
+	&quot;Telethon&quot;,&quot;Telethon&quot;,
+	&quot;SMS&quot;,&quot;SMS&quot;,
+	&quot;DRTV&quot;,&quot;DRTV&quot;,
+	&quot;Digital Organic (Spontaneous)&quot;,&quot;Digital Organic&quot;,
+	IF(BEGINS(TEXT(npe03__Recurring_Donation_Campaign__r.sescore__Channel__c), &quot;F2F&quot;),
+		&quot;Face to Face&quot;,
+		IF(BEGINS(TEXT(npe03__Recurring_Donation_Campaign__r.sescore__Channel__c),&quot;DM&quot;),
+			&quot;Direct Mail&quot;,
+			IF(NOT(ISBLANK(TEXT(npe03__Recurring_Donation_Campaign__r.sescore__Channel__c))),
+				&quot;Other&quot;,
+				null
+			)
+		)
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>RDM Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

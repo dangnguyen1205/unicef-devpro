@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Reason__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Reason for the inbound case | 78677</description>
+    <inlineHelpText>Reason for the inbound case</inlineHelpText>
+    <label>Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Enquiry</fullName>
+                <default>false</default>
+                <label>Enquiry</label>
+            </value>
+            <value>
+                <fullName>Media Enquiry</fullName>
+                <default>false</default>
+                <label>Media Enquiry</label>
+            </value>
+            <value>
+                <fullName>Praise</fullName>
+                <default>false</default>
+                <label>Praise</label>
+            </value>
+            <value>
+                <fullName>HR volunteer job enquiry</fullName>
+                <default>false</default>
+                <label>HR volunteer job enquiry</label>
+            </value>
+            <value>
+                <fullName>HR Job Application Interview</fullName>
+                <default>false</default>
+                <label>HR Job Application Interview</label>
+            </value>
+            <value>
+                <fullName>Special event enquiry</fullName>
+                <default>false</default>
+                <label>Special event enquiry</label>
+            </value>
+            <value>
+                <fullName>Website enquiry</fullName>
+                <default>false</default>
+                <label>Website enquiry</label>
+            </value>
+            <value>
+                <fullName>Contact Details Change</fullName>
+                <default>false</default>
+                <label>Contact Details Change</label>
+            </value>
+            <value>
+                <fullName>Contact Preferences Change</fullName>
+                <default>false</default>
+                <label>Contact Preferences Change</label>
+            </value>
+            <value>
+                <fullName>Update payment details</fullName>
+                <default>false</default>
+                <label>Update payment details</label>
+            </value>
+            <value>
+                <fullName>Tax receipt</fullName>
+                <default>false</default>
+                <label>Tax receipt</label>
+            </value>
+            <value>
+                <fullName>Campaign Specific</fullName>
+                <default>false</default>
+                <label>Campaign Specific</label>
+            </value>
+            <value>
+                <fullName>Programme Specific</fullName>
+                <default>false</default>
+                <label>Programme Specific</label>
+            </value>
+            <value>
+                <fullName>Personal Data Request</fullName>
+                <default>false</default>
+                <label>Personal Data Request</label>
+            </value>
+            <value>
+                <fullName>Legacy Info</fullName>
+                <default>false</default>
+                <label>Legacy Info</label>
+            </value>
+            <value>
+                <fullName>Materials Requested</fullName>
+                <default>false</default>
+                <label>Materials Requested</label>
+            </value>
+            <value>
+                <fullName>UNICEF Report Requested</fullName>
+                <default>false</default>
+                <label>UNICEF Report Requested</label>
+            </value>
+            <value>
+                <fullName>General Fundraising Enquiry</fullName>
+                <default>false</default>
+                <label>General Fundraising Enquiry</label>
+            </value>
+            <value>
+                <fullName>Pledge Cancel request</fullName>
+                <default>false</default>
+                <label>Pledge Cancel request</label>
+            </value>
+            <value>
+                <fullName>Pledge Holiday</fullName>
+                <default>false</default>
+                <label>Pledge Holiday</label>
+            </value>
+            <value>
+                <fullName>Pledge Extend</fullName>
+                <default>false</default>
+                <label>Pledge Extend</label>
+            </value>
+            <value>
+                <fullName>Pledge New</fullName>
+                <default>false</default>
+                <label>Pledge New</label>
+            </value>
+            <value>
+                <fullName>Pledge Reactivate</fullName>
+                <default>false</default>
+                <label>Pledge Reactivate</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Unsolicited Upgrade</fullName>
+                <default>false</default>
+                <label>Unsolicited Upgrade</label>
+            </value>
+            <value>
+                <fullName>Unsolicited Downgrade</fullName>
+                <default>false</default>
+                <label>Unsolicited Downgrade</label>
+            </value>
+            <value>
+                <fullName>One Off Donation</fullName>
+                <default>false</default>
+                <label>One Off Donation</label>
+            </value>
+            <value>
+                <fullName>Convert One Off to Pledge</fullName>
+                <default>false</default>
+                <label>Convert One Off to Pledge</label>
+            </value>
+            <value>
+                <fullName>TM</fullName>
+                <default>false</default>
+                <label>TM</label>
+            </value>
+            <value>
+                <fullName>UNICEF action/ policy</fullName>
+                <default>false</default>
+                <label>UNICEF action/ policy</label>
+            </value>
+            <value>
+                <fullName>Understood Pledge as single Donation</fullName>
+                <default>false</default>
+                <label>Understood Pledge as single Donation</label>
+            </value>
+            <value>
+                <fullName>Double Charged in same month</fullName>
+                <default>false</default>
+                <label>Double Charged in same month</label>
+            </value>
+            <value>
+                <fullName>Other Overcharging Mistakes</fullName>
+                <default>false</default>
+                <label>Other Overcharging Mistakes</label>
+            </value>
+            <value>
+                <fullName>Too Many Asks</fullName>
+                <default>false</default>
+                <label>Too Many Asks</label>
+            </value>
+            <value>
+                <fullName>F2F</fullName>
+                <default>false</default>
+                <label>F2F</label>
+            </value>
+            <value>
+                <fullName>Email Comms</fullName>
+                <default>false</default>
+                <label>Email Comms</label>
+            </value>
+            <value>
+                <fullName>Whistleblower</fullName>
+                <default>false</default>
+                <label>Whistleblower</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Media Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Praise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>HR volunteer job enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>HR Job Application Interview</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Special event enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Website enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Contact Details Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Contact Preferences Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Update payment details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Tax receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Campaign Specific</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Programme Specific</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Personal Data Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Legacy Info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Materials Requested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>UNICEF Report Requested</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>General Fundraising Enquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Pledge Cancel request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Pledge Holiday</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Pledge Extend</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Pledge New</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Pledge Reactivate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Unsolicited Upgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Unsolicited Downgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>One Off Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Convert One Off to Pledge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>TM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>UNICEF action/ policy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Understood Pledge as single Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Double Charged in same month</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Other Overcharging Mistakes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Too Many Asks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>F2F</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Email Comms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM Outbound</controllingFieldValue>
+            <valueName>Whistleblower</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

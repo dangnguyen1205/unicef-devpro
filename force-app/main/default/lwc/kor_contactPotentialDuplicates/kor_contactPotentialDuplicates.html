@@ -1,0 +1,27 @@
+<template>
+    <!-- CARD -->
+    <lightning-card
+        title={duplicateMessage}
+        icon-name={iconName}
+        class="slds-is-relative"
+        >
+
+        <!-- CARD ACTION -->
+        <div
+            lwc:if={numOfDuplicates}
+            onclick={handleViewDuplicates}
+            slot="actions"
+            class="slds-text-link">
+
+            {labels.lbViewDuplicates}</div>
+
+        <!-- spinner -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </lightning-card>
+
+</template>

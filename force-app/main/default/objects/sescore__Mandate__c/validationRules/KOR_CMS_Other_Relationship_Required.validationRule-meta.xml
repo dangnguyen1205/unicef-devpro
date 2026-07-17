@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CMS_Other_Relationship_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( TEXT( sescore__Payment_Method__c ) = &apos;CMS&apos;,
+				 TEXT( KOR_Ownership_Type__c ) = &apos;Other&apos;,
+				 ISBLANK( TEXT( KOR_Relationship_to_Depositor__c ))
+				)</errorConditionFormula>
+    <errorDisplayField>KOR_Relationship_to_Depositor__c</errorDisplayField>
+    <errorMessage>For Other&apos;s CMS, ‘Relationship to Depositor’ are required.</errorMessage>
+</ValidationRule>

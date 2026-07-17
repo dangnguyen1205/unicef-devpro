@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_New_In_Pledge</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Pledge Donation (사용안함)</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/lightning/o/Opportunity/new?
+useRecordTypeCheck=1
+&amp;defaultFieldValues=
+npsp__Primary_Contact__c={!npe03__Recurring_Donation__c.npe03__ContactId__c},
+AccountId={!npe03__Recurring_Donation__c.npe03__OrganizationId__c},
+StageName=Pledged,
+CloseDate={!TEXT(TODAY())},
+npsp__Ask_Date__c={!TEXT(TODAY())},
+npe03__Recurring_Donation__c={!npe03__Recurring_Donation__c.Id},
+CampaignId={!npe03__Recurring_Donation__c.npe03__Recurring_Donation_CampaignId__c},
+KOR_Sponsorship_Type__c={!npe03__Recurring_Donation__c.KOR_Sponsorship_TypeId__c}</url>
+</WebLink>

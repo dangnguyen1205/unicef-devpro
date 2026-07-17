@@ -1,0 +1,167 @@
+<apex:page standardController="Contact"
+           recordSetVar="contacts"
+           extensions="KOR_CertificatePDFController"
+           action="{!getCertificateEAList}"
+           showheader="false"
+           contentType="text/html;charset=UTF-8"
+            renderAs="PDF"
+           sidebar="false"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           readonly="true"
+           cache="true">
+	<html>
+        <head>
+            <style>
+                /* {position: absolute;
+                top: 0;} */
+                @page {
+                    size: A4;
+                    margin: 0mm 0mm ;
+
+                }
+                @media print {
+                    .page {
+                    margin: 0mm;
+                    border: initial;
+                    border-radius: initial;
+                    width: 100%;
+                    min-height: initial;
+                    box-shadow: initial;
+                    background: initial;
+                    page-break-before: auto;
+                    }
+                }
+                body {
+                    font-family: Arial Unicode MS;
+                    margin: 0;
+                    padding: 0;
+                }
+                .logoBox {
+                    width: 100%;
+                    height: 200px;
+                    padding: 10px;
+                    margin: auto;
+                }
+                .logoBox img{
+                    width: 300px;
+                    height: 130px;
+                    float: right;
+                    margin-right: 30px;
+                }
+                .pdfContainer {
+                    height: 100%;
+                    width: 78%;
+                    margin: auto;
+                }
+                .certiTitle {
+                    font-size: 36px;
+                    text-align: center;
+                    width: 100%;
+                    margin: 10px 0px;
+                }
+                .infoContainer {
+                    display: inline-block;
+                    width: 100%;
+                    margin-top: 50px;
+                    padding: 0;
+                }
+                .infoItem {
+                    width: 100%;
+                    margin-top: 10px;
+                }
+                .itemTitle {
+                    display: inline-block;
+                    font-size: 20px;
+                    width: 15%;
+                    text-align: left;
+                    margin: 0;
+                }
+                .itemContent {
+                    display: inline-block;
+                    font-size: 18px;
+                    width: 82%;
+                    text-align: left;
+                    margin: 0;
+                }
+                .certiContent {
+                    font-size: 18px;
+                    line-height: 2;
+                    margin-top: 30px;
+                    width: 100%;
+                    min-height: 400px;
+                }
+                .certiName {
+                    position: relative;
+                    top: 100px;
+                    font-size: 26px;
+                    text-align: center;
+                    margin: 10px 0px;
+                    width: 100%;
+                }
+                .issueDate {
+                    font-size: 26px;
+                    text-align: center;
+                }
+                .orgName {
+                    font-size: 30px;
+                    text-align: center;
+                    width: 100%;
+                    margin-top: 20px;
+                }
+                .stampSealBox img {
+                    width: 90px;
+                    height: 90px;
+                    position: relative;
+                    left: 460px;
+                    bottom: 65px;
+                }
+                .footer {
+                    position: fixed;
+                    bottom: 40px;
+                    left: 5%;
+                    width: 90%;
+                }
+                .issueNum {
+                    border-bottom: 1px solid gray;
+                    text-align: left;
+                    padding-left: 15px;
+                    padding-bottom: 5px;
+                    width: 100%;
+                    margin: auto;
+                }
+            </style>
+            <meta http-equiv="Content-Type" content="text/html" charset="UTF-8"/>
+        </head>
+        <body>
+            <apex:repeat value="{!listCertificateCM}" var="certi">  
+                
+                <!--상단 브랜드 로고-->
+                <div class="logoBox">
+                    <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Certificate_Logo_EN.png')}" />
+                </div>
+                <!--기부금 납입 확인서 본문-->
+                <div class="pdfContainer">
+                    <div class="certiTitle">Letter of Acknowledgement</div>
+                    <div class="infoContainer">
+                        <div class="infoItem">
+                            <div class="itemTitle">Name&nbsp;:&nbsp;{!certi.donorNameEng}</div>
+                        </div>
+                    </div>
+                    <div class="certiContent">
+                        The Korean Committee for UNICEF extends its heartfelt gratitude and thanks to you for the donations of 101,311 won from 01 January 2024 to 31 December 2024. Your generous donations would make a good use for needy children in the world. (test)
+                    </div>
+                    <div class="issueDate">{!certi.strIssueDate} </div>
+                    <div class="orgName">The Korean Committee for UNICEF</div>
+                    <div class="stampSealBox">
+                        <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Seal_Stamp.png')}" />
+                    </div>
+                    <div class="footer">
+                        <div class="issueNum">Document Number : {!certi.issueNumber}</div>
+                    </div>
+                </div>
+            </apex:repeat>
+        </body>
+    </html>
+</apex:page>

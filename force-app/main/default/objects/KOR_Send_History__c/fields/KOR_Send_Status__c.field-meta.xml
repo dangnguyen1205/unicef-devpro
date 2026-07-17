@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Send_Status__c</fullName>
+    <description>Manage your shipping status| US068
+발송 상태를 관리합니다 | US068</description>
+    <label>Send Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>InProgress</fullName>
+                <default>false</default>
+                <label>발송중</label>
+            </value>
+            <value>
+                <fullName>fail</fullName>
+                <default>false</default>
+                <label>발송실패</label>
+            </value>
+            <value>
+                <fullName>success</fullName>
+                <default>false</default>
+                <label>발송완료</label>
+            </value>
+            <value>
+                <fullName>returned</fullName>
+                <default>false</default>
+                <label>반송</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

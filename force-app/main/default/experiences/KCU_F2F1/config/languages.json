@@ -1,0 +1,15 @@
+{
+  "defaultCode" : "en_US",
+  "defaultLabel" : "English (US)",
+  "id" : "0d828d5f-2e2d-466e-a0f6-d69f3268f4ac",
+  "languages" : [ {
+    "countryCode" : "",
+    "fallbackLanguageId" : null,
+    "id" : "f10e0286-47e0-4618-8baf-8e8d2d2af47d",
+    "isActive" : true,
+    "label" : "Korean",
+    "languageCode" : "ko",
+    "type" : "language"
+  } ],
+  "type" : "languageContainer"
+}

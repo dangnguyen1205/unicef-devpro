@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Submission_Type__c</fullName>
+    <description>F2F를 통해 후원 신청 시 신청서 접수처 유형을 구분한다. | US044
+Distinguish the application submission location when applying for sponsorship through F2F. | US044</description>
+    <label>Submission Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>디지털사인업</fullName>
+                <default>false</default>
+                <label>디지털사인업</label>
+            </value>
+            <value>
+                <fullName>종이약정서</fullName>
+                <default>false</default>
+                <label>종이약정서</label>
+            </value>
+            <value>
+                <fullName>기타</fullName>
+                <default>false</default>
+                <label>기타</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Card_Expiry__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The card expiry date. Format MM/YY | 77190</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The card expiry date. Format MM/YY</inlineHelpText>
+    <label>Card Expiry</label>
+    <length>5</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

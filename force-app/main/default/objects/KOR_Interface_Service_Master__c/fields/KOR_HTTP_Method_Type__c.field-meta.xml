@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_HTTP_Method_Type__c</fullName>
+    <description>각 메서드 타입 | KS-566
+    Method Type | KS-566 
+- POST/GET : select
+- PUT : upsert
+- DELETE : delete
+- INSERT : insert
+- UPDATE : update</description>
+    <inlineHelpText>- POST/GET : select
+- PUT : upsert
+- DELETE : delete
+- INSERT : insert
+- UPDATE : update</inlineHelpText>
+    <label>HTTP 요청타입</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>POST</fullName>
+                <default>true</default>
+                <label>POST</label>
+            </value>
+            <value>
+                <fullName>GET</fullName>
+                <default>false</default>
+                <label>GET</label>
+            </value>
+            <value>
+                <fullName>PUT</fullName>
+                <default>false</default>
+                <label>PUT</label>
+            </value>
+            <value>
+                <fullName>DELETE</fullName>
+                <default>false</default>
+                <label>DELETE</label>
+            </value>
+            <value>
+                <fullName>INSERT</fullName>
+                <default>false</default>
+                <label>INSERT</label>
+            </value>
+            <value>
+                <fullName>UPDATE</fullName>
+                <default>false</default>
+                <label>UPDATE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

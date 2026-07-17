@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_L3_Required_Donation</fullName>
+    <active>true</active>
+    <description>캠페인 레벨이 L3이면서 캠페인 유형이 후원 캠페인인 경우, 후원종류, 법정/지정 구분, Fund Earmaking 필수값 처리</description>
+    <errorConditionFormula>AND( sescore__Campaign_Level__c == &apos;Level 3&apos;,
+ 				TEXT(KOR_Campaign_Type__c) = &apos;Donation&apos;,
+	 			OR( ISBLANK(KOR_Sponsorship_Type__c),
+					 		 ISBLANK(TEXT(KOR_Statutory_Designated__c)),
+						 	 ISBLANK(TEXT(sescore__Fund_Earmarking__c))
+							)
+				)</errorConditionFormula>
+    <errorMessage>If the campaign level is 3 and the type is a donation, Sponsorship Type, Statutory/Designated, and Fund Earmaking are required.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Fundraising_Activity__c</fullName>
+    <description>Manage Fundraising Activity to appear on certificates. | US072
+증명서에 표시될 모금활동을 관리합니다. | US072</description>
+    <externalId>false</externalId>
+    <label>Fundraising Activity</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

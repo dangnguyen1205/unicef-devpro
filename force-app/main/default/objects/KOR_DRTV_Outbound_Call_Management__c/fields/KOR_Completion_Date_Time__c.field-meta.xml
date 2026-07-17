@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Completion_Date_Time__c</fullName>
+    <description>The completion date is automatically entered when the status is &apos;Completed&apos;. | US054
+상태가 &apos;완료&apos;일 때 완료일시가 자동으로 입력됩니다. | US054</description>
+    <label>Completion Date Time</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Pledge__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Temp Pledge Enter Pledge After Transfer | US056
+Temp Pledge 이관 후 Pledge 입력 | US056</description>
+    <label>Pledge</label>
+    <referenceTo>npe03__Recurring_Donation__c</referenceTo>
+    <relationshipLabel>Temp Pledges</relationshipLabel>
+    <relationshipName>Temp_Pledges</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

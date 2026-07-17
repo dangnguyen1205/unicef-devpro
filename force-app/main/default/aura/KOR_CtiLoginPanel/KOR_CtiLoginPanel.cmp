@@ -1,0 +1,51 @@
+<!--
+Copyright 2016 salesforce.com, inc. All rights reserved.
+
+Use of this software is subject to the salesforce.com Developerforce Terms of Use and other applicable terms that salesforce.com may make available, as may be amended from time to time. You may not decompile, reverse engineer, disassemble, attempt to derive the source code of, decrypt, modify, or create derivative works of this software, updates thereto, or any part thereof. You may not use the software to engage in any development activity that infringes the rights of a third party, including that which interferes with, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of salesforce.com or any third party.
+
+WITHOUT LIMITING THE GENERALITY OF THE FOREGOING, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL SALESFORCE.COM HAVE ANY LIABILITY FOR ANY DAMAGES, INCLUDING BUT NOT LIMITED TO, DIRECT, INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON LOST PROFITS, DATA OR USE, IN CONNECTION WITH THE SOFTWARE, HOWEVER CAUSED AND, WHETHER IN CONTRACT, TORT OR UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+-->
+
+<aura:component description="Login panel for users to log into their CTI systems."  implements="c:KOR_Panel" controller="KOR_SoftphoneController">
+
+    <aura:attribute name="ctiId" type="String" />
+    <aura:attribute name="internalPhoneNo" type="String" />
+    <aura:attribute name="renderedOnce" type="Boolean" default="false" />
+    <aura:handler name="render" value="{!this}" action="{!c.fnRender}"/>
+
+    <div style="background-color:white; height: 455px; overflow:hidden" >
+        <lightning:layout multipleRows="true">
+            <lightning:layoutItem size="10" class="slds-p-around_x-large slds-align_absolute-center">
+                <div class="slds-m-vertical_large slds-align_absolute-center">
+                    <img src="/resource/softphone_Login_logo" class="logo" />
+                </div>
+
+            </lightning:layoutItem>
+            <lightning:layoutItem size="12" class="slds-align_absolute-center">
+                <lightning:layout multipleRows="true" class="slds-box width80">
+                    <lightning:layoutItem padding="horizontal-small" size="12">
+                        <div class="slds-grid">
+                            <div class="slds-size_2-of-8 slds-text-body_regular slds-align_absolute-center">상담원 ID</div>
+                            <div class="slds-size_5-of-8 slds-p-left_xx-small"><lightning:input aura:id="ctiId" label="상담원 ID" variant="label-hidden" value="{! v.ctiId}"/></div>
+                            <div class="slds-size_1-of-8 slds-p-left_xx-small"></div>
+                        </div>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem padding="horizontal-small" size="12">
+                        <div class="slds-grid slds-p-top_xx-small">
+                            <div class="slds-size_2-of-8 slds-text-body_regular slds-align_absolute-center">내선번호</div>
+                            <div class="slds-size_5-of-8 slds-p-left_xx-small"><lightning:input aura:id="phoneNo" label="내선번호" variant="label-hidden" value="{! v.internalPhoneNo}"/></div>
+                            <div class="slds-size_1-of-8 slds-p-left_xx-small"></div>
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </lightning:layoutItem>
+        </lightning:layout>
+        <div class="slds-align_absolute-center" style="height:80px;margin-top:25px">
+            <lightning:layout class="width80">
+                <lightning:layoutItem size="12">
+                        <lightning:button label="CTI 로그인" iconName="utility:call" iconPosition="left"  variant="brand" onclick="{!c.handleLogin}" class="full_btn slds-m-top_x-small"/>
+                </lightning:layoutItem>
+            </lightning:layout>
+        </div>
+    </div>
+</aura:component>

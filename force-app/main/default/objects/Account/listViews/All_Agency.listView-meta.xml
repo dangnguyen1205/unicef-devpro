@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Agency</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>sescore__Account_Id__c</columns>
+    <columns>KOR_Agency_Type__c</columns>
+    <columns>ACCOUNT.IS_PARNTER</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.KOR_Agency</value>
+    </filters>
+    <label>모든 에이전시</label>
+</ListView>

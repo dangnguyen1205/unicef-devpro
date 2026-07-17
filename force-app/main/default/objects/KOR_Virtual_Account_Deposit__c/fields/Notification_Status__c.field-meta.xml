@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Status__c</fullName>
+    <description>입금 완료, 재전송, 취소 등의 통보 처리 상태를 저장합니다. (입금 완료: 50, 재전송: 01, 취소: 13)
+Stores the notification status such as completed, resent, or canceled.</description>
+    <label>Notification Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>50</fullName>
+                <default>false</default>
+                <label>50</label>
+            </value>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>01</label>
+            </value>
+            <value>
+                <fullName>13</fullName>
+                <default>false</default>
+                <label>13</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

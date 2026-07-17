@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Bank_Name__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>발급된 가상계좌의 은행을 기입합니다. (Common Code)</description>
+    <label>Bank Name</label>
+    <referenceTo>KOR_Common_Code__c</referenceTo>
+    <relationshipName>Virtual_Account</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

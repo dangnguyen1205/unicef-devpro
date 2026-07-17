@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Engraved_Phrase__c</fullName>
+    <description>Manage reward engraving phrases. | US080
+리워드 각인 문구를 관리한다. | US080</description>
+    <externalId>false</externalId>
+    <label>Engraved Phrase</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

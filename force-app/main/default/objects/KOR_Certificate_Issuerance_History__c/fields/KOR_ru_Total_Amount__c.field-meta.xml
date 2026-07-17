@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ru_Total_Amount__c</fullName>
+    <description>연관 후원금 합산액</description>
+    <label>Total Amount</label>
+    <summarizedField>KOR_Certificate_Detail__c.KOR_Amount__c</summarizedField>
+    <summaryForeignKey>KOR_Certificate_Detail__c.KOR_Certificate_Issuerance_History__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

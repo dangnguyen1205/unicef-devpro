@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Sponsorship_Type__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>F2F를 통해 후원 신청 시 후원 종류를 관리한다. | US044
+Manage the sponsorship type when applying for sponsorship through F2F. | US044</description>
+    <label>Sponsorship Type</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>KOR_Common_Code__c.KOR_Type__c</field>
+            <operation>equals</operation>
+            <value>후원 종류</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>KOR_Common_Code__c</referenceTo>
+    <relationshipLabel>임시 Pledge (Sponsorship Type)</relationshipLabel>
+    <relationshipName>TempPledge_CommonCode_SponsorshipType</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

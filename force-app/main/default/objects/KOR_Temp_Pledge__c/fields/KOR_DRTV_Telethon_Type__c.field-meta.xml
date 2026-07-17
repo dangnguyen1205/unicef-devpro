@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_DRTV_Telethon_Type__c</fullName>
+    <defaultValue>IF (CONTAINS( $Profile.Name , &apos;Partner&apos;), &apos;DRTV&apos;,
+IF( CONTAINS( $Profile.Name , &apos;F2F&apos;), &apos;Telethon&apos;, &apos;&apos;))</defaultValue>
+    <description>User의 프로필이나 필드 기반으로 Default Value 세팅해서 DRTV, Telethon 구분 (추후 Sharing Rule에 사용될 수 있음)</description>
+    <label>DRTV/Telethon Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DRTV</fullName>
+                <default>false</default>
+                <label>DRTV</label>
+            </value>
+            <value>
+                <fullName>Telethon</fullName>
+                <default>false</default>
+                <label>Telethon</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

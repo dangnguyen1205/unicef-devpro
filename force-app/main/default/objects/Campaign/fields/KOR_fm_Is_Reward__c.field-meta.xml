@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Is_Reward__c</fullName>
+    <description>If the Program Thematic of the campaign is Reward, it will be automatically checked.
+캠페인의 Progrram Thematic이 리워드인 경우, 자동 체크됩니다.</description>
+    <formula>sescore__Program_Thematic__r.KOR_Is_Reward__c</formula>
+    <inlineHelpText>If the Program Thematic of the campaign is Reward, it will be automatically checked.</inlineHelpText>
+    <label>Is Reward</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

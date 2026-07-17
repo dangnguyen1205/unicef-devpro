@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Call_Response__c</fullName>
+    <description>TM Outbound 의 통화반응입니다.
+This is the call response of TM Outbound.</description>
+    <label>Call Response</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Satisfied</fullName>
+                <default>false</default>
+                <label>Satisfied</label>
+            </value>
+            <value>
+                <fullName>Complaint - Frequent Contact</fullName>
+                <default>false</default>
+                <label>Complaint - Frequent Contact</label>
+            </value>
+            <value>
+                <fullName>Complaint - Others</fullName>
+                <default>false</default>
+                <label>Complaint - Others</label>
+            </value>
+            <value>
+                <fullName>Complaint_TM - Refusal</fullName>
+                <default>false</default>
+                <label>Complaint_TM - Refusal</label>
+            </value>
+            <value>
+                <fullName>Indifference</fullName>
+                <default>false</default>
+                <label>Indifference</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Receipt_Excel_Upload</fullName>
+    <availability>online</availability>
+    <description>기부금영수증 대량 발급 엑셀 업로드</description>
+    <displayType>massActionButton</displayType>
+    <height>600</height>
+    <linkType>page</linkType>
+    <masterLabel>Receipt Excel Upload</masterLabel>
+    <openType>sidebar</openType>
+    <page>KOR_Excel_Upload_Certificate_PA</page>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+</WebLink>

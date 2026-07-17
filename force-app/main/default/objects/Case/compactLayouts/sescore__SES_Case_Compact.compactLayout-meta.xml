@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__SES_Case_Compact</fullName>
+    <fields>CaseNumber</fields>
+    <fields>ContactId</fields>
+    <fields>sescore__Type__c</fields>
+    <fields>sescore__Campaign__c</fields>
+    <fields>OwnerId</fields>
+    <label>SES Case Compact</label>
+</CompactLayout>

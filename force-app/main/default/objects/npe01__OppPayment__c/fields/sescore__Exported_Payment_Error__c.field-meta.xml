@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Exported_Payment_Error__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Field to track any change attempts made to a payment that was exported or processed (Failed, Cancelled etc) by a user that does not have the correct permissions to update an exported payment | 88257</description>
+    <inlineHelpText>Field to track any change attempts made to a payment that was exported or processed (Failed, Cancelled etc) by a user that does not have the correct permissions to update an exported payment</inlineHelpText>
+    <label>Exported/Processed Payment Error</label>
+    <length>32768</length>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

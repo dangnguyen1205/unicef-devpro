@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>typeform__Record_Creation_Behavior__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Determines how mapping will handle duplicate forms</description>
+    <inlineHelpText>Determines how mapping will handle duplicate forms</inlineHelpText>
+    <label>Record Creation Behavior</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Create</fullName>
+                <default>true</default>
+                <label>Create</label>
+            </value>
+            <value>
+                <fullName>Upsert</fullName>
+                <default>false</default>
+                <label>Upsert</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

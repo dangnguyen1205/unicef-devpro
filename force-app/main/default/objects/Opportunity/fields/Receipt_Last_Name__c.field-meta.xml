@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receipt_Last_Name__c</fullName>
+    <description>Used to output to receipts | 86693</description>
+    <externalId>false</externalId>
+    <formula>IF(sescore__Is_Organization__c, 
+	NULL,
+	IF(
+		ISPICKVAL(Type,&quot;Pledge Donation&quot;),
+		IF(
+			OR(
+				ISNULL(npe03__Recurring_Donation__r.sescore__On_Behalf_Of__c), NOT(ISPICKVAL(npsp__Primary_Contact__r.sescore__On_Behalf_Of_Pledge_Receipt_Preference__c, &quot;Send to On Behalf Of&quot;))
+			),
+			npsp__Primary_Contact__r.LastName,
+			npe03__Recurring_Donation__r.sescore__On_Behalf_Of__r.LastName
+		),
+		IF(
+			OR(
+				ISNULL(sescore__On_Behalf_Of__c), NOT(ISPICKVAL(npsp__Primary_Contact__r.sescore__On_Behalf_Of_Pledge_Receipt_Preference__c, &quot;Send to On Behalf Of&quot;))
+			),
+			npsp__Primary_Contact__r.LastName,
+			sescore__On_Behalf_Of__r.LastName
+		)
+	)
+)</formula>
+    <inlineHelpText>Used to output to receipts</inlineHelpText>
+    <label>Receipt Last Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

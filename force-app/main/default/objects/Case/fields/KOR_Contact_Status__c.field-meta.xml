@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Contact_Status__c</fullName>
+    <description>TM Outbound 상담유형의 상태입니다.
+This is the status of the TM Outbound consultation type.</description>
+    <label>Contact Status</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Unprocessed</fullName>
+                <default>false</default>
+                <label>Unprocessed</label>
+            </value>
+            <value>
+                <fullName>Connection Successful</fullName>
+                <default>false</default>
+                <label>Connection Successful</label>
+            </value>
+            <value>
+                <fullName>No Answer (Recall)</fullName>
+                <default>false</default>
+                <label>No Answer (Recall)</label>
+            </value>
+            <value>
+                <fullName>Final No Answer</fullName>
+                <default>false</default>
+                <label>Final No Answer</label>
+            </value>
+            <value>
+                <fullName>Invalid Number</fullName>
+                <default>false</default>
+                <label>Invalid Number</label>
+            </value>
+            <value>
+                <fullName>Callback Requested</fullName>
+                <default>false</default>
+                <label>Callback Requested</label>
+            </value>
+            <value>
+                <fullName>No Further Action Needed</fullName>
+                <default>false</default>
+                <label>No Further Action Needed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,57 @@
+<!--************************************************************************************
+ * File Name   		: KOR_PayCancelRefund
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-04
+ * Tester	  		: KOR_PayCancelRefund
+ * Description 		:
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-04        sj.Kang            Create
+ * **********************************************************************************-->
+
+<aura:component description="KOR_PayCancelRefund"
+                controller="KOR_PAYM_PayCancelRefundController"
+                implements="lightning:isUrlAddressable,flexipage:availableForAllPageTypes,force:appHostable,force:hasRecordId,lightning:actionOverride">
+
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}"/>
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.onPageReferenceChanged}" />
+
+    <aura:attribute name="recordId" type="String" default="" />
+    <aura:attribute name="isServiceConsole" type="Boolean" default="true" />
+
+    <!--<aura:html tag="style">
+        .slds-modal__container{
+        min-width: 100% !important;
+        max-width: fit-content !important;
+        padding: 0 10px;
+        }
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+        .slds-p-around&#45;&#45;medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content {
+        overflow-y: hidden !important;
+        height: unset !important;
+        max-height: unset !important;
+        }
+    </aura:html>-->
+    <lightning:card>
+        <lightning:layout multipleRows="true">
+            <lightning:layoutItem size="12">
+                <lightning:tabset aura:id="tab" selectedTabId="payment">
+                    <lightning:tab label="결제" id="payment">
+                        <c:KOR_ProcessPayment recordId="{!v.recordId}" isServiceConsole="{!v.isServiceConsole}" />
+                    </lightning:tab>
+                    <lightning:tab label="취소요청">
+                        <c:KOR_CancelPayment recordId="{!v.recordId}" isServiceConsole="{!v.isServiceConsole}" />
+                    </lightning:tab>
+                </lightning:tabset>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </lightning:card>
+</aura:component>

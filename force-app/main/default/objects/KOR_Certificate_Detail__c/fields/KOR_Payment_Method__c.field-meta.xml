@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Payment_Method__c</fullName>
+    <description>Save the &apos;Payment Method&apos; of the sponsorship included in the certificate issuance application period. | US072
+증명서 발급신청 기간에 포함되는 후원금의 &apos;결제방식&apos;를 저장합니다. | US072
+미사용 시 삭제 예정</description>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Payment_Methods_Donation</valueSetName>
+    </valueSet>
+</CustomField>

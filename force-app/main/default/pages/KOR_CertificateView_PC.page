@@ -1,0 +1,162 @@
+<!--
+* ==================================================================================
+*   File Name   : KOR_CertificateView_PB.vfp
+*   Author      : Hoyeon.Park
+*   Date        : 2025.07.10
+*   Description : 개인 후원 확인서
+*   Modification Log
+* ==================================================================================
+*   Ver     Date          Author          Modification
+* ==================================================================================
+*   1.0     2025.07.10    Hoyeon.Park     Create
+* ==================================================================================
+-->
+<apex:page standardController="Contact"
+           recordSetVar="contacts"
+           extensions="KOR_CertificatePDFController"
+           action="{!getCertificatePBList}"
+           showheader="false"
+           contentType="text/html;charset=UTF-8"
+           renderAS="PDF"
+           sidebar="false"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           readonly="true"
+           cache="true">
+
+    <html>
+        <head>
+            <style>
+                /* {position: absolute;
+                top: 0;} */
+                @page {
+                    size: A4;
+                    margin: 15mm 15mm ;
+                }
+                @media print {
+                    .page {
+                    margin: 15mm;
+                    border: initial;
+                    border-radius: initial;
+                    width: 210mm;
+                    min-height: initial;
+                    box-shadow: initial;
+                    background: initial;
+                    page-break-before: auto;
+                    }
+                }
+                body {
+                    font-family: Arial Unicode MS;
+                }
+                .pdfContainer {
+                    height: 90%;
+                    width: 100%;
+                    padding-top: 100px;
+                }
+                .certiTitle {
+                    font-size: 30px;
+                    text-align: center;
+                    width: 100%;
+                }
+                .issueDate {
+                    text-align: right;
+                    margin: 50px 0px;
+                    width: 100%;
+                }
+                .infoContainer {
+                    width: 100%;
+                    padding: 0;
+                }
+                .infoItem {
+                    width: 100%;
+                    margin-top: 10px;
+                }
+                .itemTitle {
+                    display: inline-block;
+                    font-size: 18px;
+                    width: 25%;
+                    text-align: center;
+                    margin: 0;
+                }
+                .itemContent {
+                    display: inline-block;
+                    font-size: 18px;
+                    width: 70%;
+                    text-align: left;
+                    margin: 0;
+                }
+                .certiContent {
+    /*                    text-align: left;*/
+                    font-size: 17px;
+                    line-height: 2;
+                    margin: 100px 0;
+                    width: 100%;
+                    padding-left: 20px;
+                    padding-right: 20px;
+                }
+                .orgName {
+                    position: relative;
+                    top: 80px;
+                    font-size: 24px;
+                    text-align: center;
+                    margin: 30px 0px;
+                    width: 100%;
+                }
+                .footer {
+                    position: fixed;
+                    bottom: 30px;
+                    width: 100%;
+                }
+                .issueNum {
+                    text-align: left;
+                    padding-left: 15px;
+                    padding-bottom: 5px;
+                    width: 100%;
+                }
+                .orgInfo {
+                    color: #1CABE2;
+                    border-top: 1px solid #1CABE2;
+                    font-size: 12px;
+                    text-align: center;
+                    padding-top: 10px;
+                    width: 100%;
+                }
+            </style>
+            <meta http-equiv="Content-Type" content="text/html" charset="UTF-8"/>
+        </head>
+        <body>
+            <apex:repeat value="{!listCertificateCM}" var="certi">
+                <div class="pdfContainer">
+                    <div class="certiTitle">후원 확인서</div>
+                    <div class="issueDate">{!Year(DATEVALUE(certi.issueDate))}년 {!MONTH(DATEVALUE(certi.issueDate))}월 {!DAY(DATEVALUE(certi.issueDate))}일</div>
+                    <div class="infoContainer">
+                        <div class="infoItem">
+                            <span class="itemTitle">기&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;업&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;명</span>
+                            <span class="itemContent">{!certi.donorName}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">회&nbsp;&nbsp;원&nbsp;&nbsp;번&nbsp;&nbsp;호</span>
+                            <span class="itemContent">{!certi.donorNumber}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">사&nbsp;업&nbsp;자&nbsp;번&nbsp;호</span>
+                            <span class="itemContent">{!certi.donorRegNo}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">주&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;소</span>
+                            <span class="itemContent">{!certi.donorAddress}</span>
+                        </div>
+                    </div>
+                    <div class="certiContent">위 기업은 어린이의 생존, 보호, 발달을 위해 일하는 유엔기구 유니세프(United Nations Children's Fund)에 {!Year(certi.firstDonationDate)}년 {!MONTH(certi.firstDonationDate)}월부터 현재까지
+                    정기적인 후원을 하고 있습니다. 후원금은 어린이의 생명과 건강을 보호하고 미래를 발전시키는데 큰 힘이 됩니다.</div>
+                    <div class="orgName">유&nbsp;니&nbsp;세&nbsp;프&nbsp;한&nbsp;국&nbsp;위&nbsp;원&nbsp;회</div>
+                    <div class="footer">
+                        <div class="issueNum">문서번호 : {!certi.issueNumber}</div>
+                        <div class="orgInfo">유니세프한국위원회 | 04099 서울시 마포구 서강로60(창전동) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; TEL 02-737-1004 FAX 02-724-8555 www.unicef.or.kr</div>
+                    </div>
+                </div>
+            </apex:repeat>
+		</body>
+	</html>
+</apex:page>

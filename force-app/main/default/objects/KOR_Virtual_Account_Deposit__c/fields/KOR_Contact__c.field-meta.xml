@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Contact__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>연결된 후원자(Contact) 레코드를 참조합니다.
+References the related supporter (Contact) record.</description>
+    <label>Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Virtual Account Deposit</relationshipLabel>
+    <relationshipName>Virtual_Account_Deposit</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

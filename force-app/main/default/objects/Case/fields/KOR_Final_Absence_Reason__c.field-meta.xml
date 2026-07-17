@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Final_Absence_Reason__c</fullName>
+    <description>TM Outbound 상담유형의 최종부재사유입니다.
+This is the final reason for non-contact in the TM Outbound consultation type.</description>
+    <label>Final Absence Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>ID Check Disconnected</fullName>
+                <default>false</default>
+                <label>ID Check Disconnected</label>
+            </value>
+            <value>
+                <fullName>Call Blocked</fullName>
+                <default>false</default>
+                <label>Call Blocked</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

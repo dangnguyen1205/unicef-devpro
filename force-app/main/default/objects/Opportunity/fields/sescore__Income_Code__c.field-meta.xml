@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Income_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Previously referred to as GL Code | 77148</description>
+    <inlineHelpText>Previously referred to as GL Code</inlineHelpText>
+    <label>Income Code</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Income_Code</valueSetName>
+    </valueSet>
+</CustomField>

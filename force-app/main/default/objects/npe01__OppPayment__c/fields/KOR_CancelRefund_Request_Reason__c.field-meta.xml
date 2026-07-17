@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CancelRefund_Request_Reason__c</fullName>
+    <description>Enter the reason for the request when canceling/refunding the payment. | US033
+해당 Payment 취소/환불 시 요청 사유를 입력합니다. | US033</description>
+    <externalId>false</externalId>
+    <label>Cancel/Refund Request Reason</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

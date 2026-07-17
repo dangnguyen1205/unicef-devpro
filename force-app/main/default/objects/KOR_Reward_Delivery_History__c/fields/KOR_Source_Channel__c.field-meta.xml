@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Source_Channel__c</fullName>
+    <description>Manage rewards source channel. | US080
+리워드 인입경로를 관리한다. | US080</description>
+    <label>Source Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Reward Campaign</fullName>
+                <default>false</default>
+                <label>Reward Campaign</label>
+            </value>
+            <value>
+                <fullName>Representative Call Center</fullName>
+                <default>false</default>
+                <label>Representative Call Center</label>
+            </value>
+            <value>
+                <fullName>F2F</fullName>
+                <default>false</default>
+                <label>F2F</label>
+            </value>
+            <value>
+                <fullName>DRTV</fullName>
+                <default>false</default>
+                <label>DRTV</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

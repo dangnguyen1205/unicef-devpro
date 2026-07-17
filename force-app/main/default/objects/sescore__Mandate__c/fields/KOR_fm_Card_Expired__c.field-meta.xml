@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Card_Expired__c</fullName>
+    <description>If the Card Expiry date has passed as of today, it will be checked. | US019
+카드 유효기간이 오늘 기준으로 지났을 경우 체크됩니다. | US019</description>
+    <formula>DATE(VALUE(LEFT( KOR_Card_Expiry__c , 4)), VALUE(RIGHT( KOR_Card_Expiry__c , 2)), 1) &lt; 		DATE( YEAR(TODAY()), MONTH(TODAY()), 1)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If the Card Expiry date has passed as of today, it will be checked.</inlineHelpText>
+    <label>Card Expired</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

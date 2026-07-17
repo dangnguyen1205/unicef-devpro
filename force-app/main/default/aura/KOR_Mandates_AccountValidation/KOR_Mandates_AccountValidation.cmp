@@ -1,0 +1,95 @@
+<!--************************************************************************************
+* File Name        :
+* Author            : sj.Kang
+* Date                : 2025-06-12
+* Tester            :
+* Description        :
+* Modification Log
+* ===================================================================================
+* Ver      Date            Author          Modification
+* ===================================================================================
+*  1.0      2025-06-12        sj.Kang            Create
+* **********************************************************************************-->
+
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" controller="KOR_Mandates_AccountValidationController"
+                access="global" description="KOR_Mandates_AccountValidation">
+    <aura:attribute name="objMandates" type="sescore__Mandate__c" description="결제수단"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="maskedCardNumber" type="String" default="" />
+    <aura:attribute name="isDisableValidation" type="Boolean" default="true"/>
+
+    <aura:handler name="init" value="{!this}" action ="{!c.fnInit}"/>
+
+    <aura:html tag="style">
+        .slds-modal__container{
+        min-width: 75px !important;
+        max-width: fit-content !important;
+        padding: 0 20px;
+        }
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content {
+        overflow-y: hidden !important;
+        height: unset !important;
+        max-height: unset !important;
+        }
+    </aura:html>
+
+    <div class="slds-col modal-body scrollable divContent">
+        <aura:if isTrue="{!v.showSpinner}">
+            <lightning:spinner variant="brand" size="medium" />
+        </aura:if>
+        <div class="slds-modal__header">
+            <lightning:buttonIcon iconName="utility:close" size="large" alternativeText="Close" variant="bare-inverse" class="slds-modal__close" onclick="{!c.fnClose}" />
+            <h2 class="title">
+                <label>계좌검증</label>
+            </h2>
+            <h3>
+                은행명 : 국민은행 , 계좌주 : 강성주, 계자번호 : 50160201415810 일 때 검증 성공 (테스트)
+            </h3>
+        </div>
+
+        <div class="divContentDetail" style="position:relative">
+
+            <div>
+                <lightning:layout multipleRows="true">
+                    <lightning:layoutItem size="12">
+                        <lightning:layout multipleRows="true">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:input type="text" label="후원자명"  value="{!v.objMandates.sescore__Contact__r.Name}" variant="label-inline" readonly="true"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:input type="text" label="생년월일/사업자등록번호"  value="{!v.objMandates.KOR_Resident_Registration_Number__c}" variant="label-inline" readonly="true"/>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </lightning:layoutItem>
+
+                    <lightning:layoutItem size="12">
+                        <lightning:layout multipleRows="true">
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <lightning:input type="text" label="은행" fieldLevelHelp = "계좌 검증 및 즉시출금 가능 [가능한 계좌 목록 기입] 입니다."
+                                                 value="{!v.objMandates.KOR_Bank_Card_Name__r.Name}" variant="label-inline" readonly="true"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="slds-form-element">
+                                    <lightning:input type="text" label="계좌번호"  value="{!v.maskedCardNumber}" variant="label-inline" readonly="true"/>
+                                </div>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </div>
+
+        <div class="slds-col modal-footer slds-modal__footer">
+            <lightning:button variant="neutral" label="취소" onclick="{!c.fnCancel}" />
+            <lightning:button label="검증" onclick="{!c.fnDoValidation}" variant="brand" disabled="{!v.isDisableValidation}"/>
+        </div>
+    </div>
+
+
+</aura:component>

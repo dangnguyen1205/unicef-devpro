@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CMS_Other_Mobile_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( TEXT( sescore__Payment_Method__c ) = &apos;CMS&apos;,
+				 TEXT( KOR_Ownership_Type__c ) = &apos;Other&apos;,
+					ISBLANK( KOR_Holder_Mobile__c ))</errorConditionFormula>
+    <errorDisplayField>KOR_Holder_Mobile__c</errorDisplayField>
+    <errorMessage>For Other&apos;s CMS, ‘Bank Account Holder Mobile’ are required.</errorMessage>
+</ValidationRule>

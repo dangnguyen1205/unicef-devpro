@@ -1,0 +1,3 @@
+.customTextarea {
+    --sds-c-textarea-sizing-min-height: 250px; /* Set your desired minimum height */
+}

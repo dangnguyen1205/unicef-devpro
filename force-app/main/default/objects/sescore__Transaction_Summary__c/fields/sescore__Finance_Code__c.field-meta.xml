@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Finance_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This is the finance code from the summarised opportunities. This is only used for unit tests</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This is the finance code from the summarised opportunities</inlineHelpText>
+    <label>Finance Code</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

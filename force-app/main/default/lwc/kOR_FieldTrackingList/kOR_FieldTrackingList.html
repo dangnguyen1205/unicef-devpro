@@ -1,0 +1,138 @@
+<template>
+    <div>
+        <div class="slds-page-header slds-page-header_record-home">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media customHeaderAligment" >
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="standard:account" size="medium" ></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span class="slds-page-header__title slds-truncate" title={headerText}>{headerText}</span>
+                                    </h1>
+                                </div>
+                            </div>
+                            <template if:true={isResultExist}>
+                                <p class="slds-page-header__name-meta">{listInfoBar}</p>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                <template if:true={isResultExist}>
+                    <div class="slds-page-header__col-actions">
+                        <div class="slds-page-header__controls">
+                            <div class="slds-page-header__control">
+                                <lightning-button-Icon variant="border-filled" icon-name="utility:refresh" onclick={handleRefresh}></lightning-button-Icon>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <template if:true={isResultExist}>
+                <div class="slds-page-header__row slds-page-header__row_gutters">
+                    <div class="slds-page-header__col-details">
+                        <div class="slds-page-header__detail-row slds-border_top slds-p-around_none">
+                            <div class="customDataTable">
+                                <template if:true={isShowSpinner}>
+                                    <lightning-spinner variant="brand" size="medium"></lightning-spinner>
+                                </template>
+                                <lightning-datatable
+                                        lwc:ref="targetRows"
+                                        key-field="customKey"
+                                        hide-checkbox-column="true"
+                                        data={listDisplayData}
+                                        columns={listColumn}
+                                        onrowaction={handleClickRow}
+                                        onloadmore={handleLoadMore}
+                                        row-number-offset="0"
+                                        show-row-number-column
+                                        class="slds-scrollable_x">
+                                </lightning-datatable>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <template if:true={isDisplayaleSizeOver}>
+                    <template if:true={isRelatedMode}>
+                        <div class="slds-page-header__row slds-page-header__row_gutters" >
+                            <div class="slds-page-header__col-details slds-align_absolute-center customFooter slds-p-around_none" onclick={handleViewAll}>
+                                <div class="slds-page-header__detail-row slds-border_top customFooter">
+                                    <a href="#" >View All</a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                
+                <!-- <div class="slds-page-header__row slds-page-header__row_gutters customFooter" onclick={handleViewAll}> -->
+                <!-- </div> -->
+            </template>
+        </div>
+    </div>
+    <!-- 
+    <div class="slds-card_boundary" style="position:relative">
+        <div class="slds-page-header slds-border_bottom">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                          <span class="slds-icon_container slds-icon-standard-opportunity" title="">
+                                <lightning-icon icon-name={setIconName} size="small" ></lightning-icon>
+                          </span>
+                        </div>
+
+                        <div class="slds-media__body">
+                            <h1>
+                                <span class="slds-page-header__title slds-truncate" title={headerText} style="font-size : 14px;">
+                                   {headerText}
+                                </span>
+                                <span title={lastUpdate} style="font-size : 11px;">
+                                   {lastUpdate}
+                                </span>
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-button-Icon variant="border-filled" icon-name="utility:refresh" onclick={handleRefresh}></lightning-button-Icon>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                        <div class="slds-page-header__control">
+                            <lightning-button variant="neutral" label="더보기" onclick={handleViewAll}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="" style="height:11rem; position: relative;">
+            <template if:true={isShowSpinner}>
+                <lightning-spinner variant="brand" size="medium"></lightning-spinner>
+            </template>
+            <lightning-datatable
+                    lwc:ref="targetRows"
+                    key-field="customKey"
+                    hide-checkbox-column="true"
+                    data={listData}
+                    columns={listColumn}
+                    onrowaction={handleClickRow}
+                    onloadmore={handleLoadMore}
+                    enable-infinite-loading ={bEnableLoading}>
+            </lightning-datatable>
+        </div>
+        <template if:true={isViewAllNeed}>
+            <div class="slds-card__footer">
+            {statusMsg}
+            </div>
+        </template>
+    </div>
+     -->
+</template>

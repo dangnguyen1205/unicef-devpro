@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Campaign_Type__c</fullName>
+    <description>Select the type of campaign: Sponsorship Campaign, Engagement Campaign, or Outbound TM Campaign. | US077
+후원 캠페인, 참여 캠페인, 아웃바운드 TM 캠페인 중 캠페인의 유형을 선택합니다. | US077</description>
+    <label>Campaign Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Donation</fullName>
+                <default>false</default>
+                <label>Donation</label>
+            </value>
+            <value>
+                <fullName>Engagement</fullName>
+                <default>false</default>
+                <label>Engagement</label>
+            </value>
+            <value>
+                <fullName>TM Outbound</fullName>
+                <default>false</default>
+                <label>TM Outbound</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

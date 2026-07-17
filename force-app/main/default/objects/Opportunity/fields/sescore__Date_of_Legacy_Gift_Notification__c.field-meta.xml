@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Date_of_Legacy_Gift_Notification__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Date When UNICEF Have Been Notified Of The Will ( The Supporter Is Deceased By This Date) . This Is Not The Date Of Payment Received | 77369</description>
+    <inlineHelpText>Date When UNICEF Have Been Notified Of The Will ( The Supporter Is Deceased By This Date) . This Is Not The Date Of Payment Received</inlineHelpText>
+    <label>Date of Legacy Gift Notification</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

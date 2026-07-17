@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-grid slds-col slds-has-flexi-truncate slds-m-bottom_xx-small">
+        <div class="slds-grid slds-size_1-of-1 label-stacked">
+            <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                <div class="slds-form-element__label">
+                    <span>{fieldLabel}</span>
+                </div>
+                <div class="slds-form-element__control">
+                    <div class="slds-form-element__static slds-grow">
+                        <div class={valueStyle}><slot>{fieldValue}</slot></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

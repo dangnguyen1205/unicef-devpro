@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Other_Amount__c</fullName>
+    <description>Fields to enter when selecting &apos;Other&apos; as the amount | US051
+후원금액을 &apos;기타&apos;로 선택 시 입력하는 필드 | US051</description>
+    <label>Other Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

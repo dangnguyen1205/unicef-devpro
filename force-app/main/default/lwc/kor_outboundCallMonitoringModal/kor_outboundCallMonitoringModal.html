@@ -1,0 +1,24 @@
+<!-- PROMPT -->
+<template>
+    <section role="alertdialog" tabindex="0" aria-labelledby="prompt-heading-id"
+                aria-describedby="prompt-message-wrapper"
+                class="slds-modal slds-fade-in-open slds-modal_prompt" aria-modal="true">
+        <div class="slds-modal__container">
+            <header class={promptMessageClass}>
+                <h2 class="slds-text-heading_medium slds-text-align--center" id="prompt-heading-id">
+                    {messageTitle}</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium slds-text-align--center" id="prompt-message-wrapper">
+                <p>{messageBody}</p>
+            </div>
+            <footer class="slds-modal__footer slds-theme_default">
+                <lightning-button label={labels.lbCancel} onclick={handleCancel} ></lightning-button>
+                <lightning-button label={labels.lbConfirm} onclick={handleConfirm} class="slds-m-left_x-small" variant="brand"></lightning-button>
+
+                <!-- <template if:true={allowClose}>
+                </template> -->
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

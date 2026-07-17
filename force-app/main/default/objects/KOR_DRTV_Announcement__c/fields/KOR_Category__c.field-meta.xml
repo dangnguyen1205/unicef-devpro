@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Category__c</fullName>
+    <description>Manage DRTV announcement category | US053
+DRTV 공지사항 카테고리 관리 | US053</description>
+    <label>Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Notice</fullName>
+                <default>false</default>
+                <label>Notice🔴</label>
+            </value>
+            <value>
+                <fullName>Education</fullName>
+                <default>false</default>
+                <label>Education🟠</label>
+            </value>
+            <value>
+                <fullName>Must Read</fullName>
+                <default>false</default>
+                <label>Must Read🟡</label>
+            </value>
+            <value>
+                <fullName>News</fullName>
+                <default>false</default>
+                <label>News🟢</label>
+            </value>
+            <value>
+                <fullName>Data</fullName>
+                <default>false</default>
+                <label>Data🔵</label>
+            </value>
+            <value>
+                <fullName>Events</fullName>
+                <default>false</default>
+                <label>Events🟣</label>
+            </value>
+            <value>
+                <fullName>Q&amp;A</fullName>
+                <default>false</default>
+                <label>Q&amp;A🟤</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

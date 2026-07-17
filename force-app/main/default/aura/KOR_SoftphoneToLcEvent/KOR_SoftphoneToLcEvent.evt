@@ -1,0 +1,7 @@
+<!--
+ - Created by Tony on 2025-06-05.
+ -->
+
+<aura:event type="APPLICATION" description="SoftphoneToLcEvent">
+    <aura:attribute name="data" type="Object" />
+</aura:event>

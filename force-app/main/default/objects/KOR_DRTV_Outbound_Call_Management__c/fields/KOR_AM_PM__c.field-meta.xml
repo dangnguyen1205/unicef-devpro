@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_AM_PM__c</fullName>
+    <description>For reservation calls, select either &quot;AM&quot; or &quot;PM&quot; for your reservation time | US054
+예약콜의 경우 예약 시간을 &apos;오전&apos; 또는 &apos;오후&apos; 선택| US054</description>
+    <label>AM/PM</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>AM</fullName>
+                <default>false</default>
+                <label>AM</label>
+            </value>
+            <value>
+                <fullName>PM</fullName>
+                <default>false</default>
+                <label>PM</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

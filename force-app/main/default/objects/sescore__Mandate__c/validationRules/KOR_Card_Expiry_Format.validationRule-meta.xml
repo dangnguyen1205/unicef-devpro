@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Card_Expiry_Format</fullName>
+    <active>true</active>
+    <description>Enter the Card Expiry in yyyymm format.</description>
+    <errorConditionFormula>IF(AND( OR( ISNEW(), ISCHANGED(KOR_Card_Expiry__c)), NOT(ISBLANK( KOR_Card_Expiry__c ))),
+			!REGEX( KOR_Card_Expiry__c, &quot;^[1-2]{1}[0-9]{3}((0[1-9]{1})|(1[0-2]{1}))$&quot;),
+			FALSE)</errorConditionFormula>
+    <errorDisplayField>KOR_Card_Expiry__c</errorDisplayField>
+    <errorMessage>Enter the Card Expiry in yyyymm format.</errorMessage>
+</ValidationRule>

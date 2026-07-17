@@ -1,0 +1,140 @@
+<template>
+    <div class="container">
+        <!-- SEARCH SECTION -->
+        <div class="slds-page-header">
+            <div class="slds-grid">
+                <div class="slds-col slds-small-size_1-of-2 slds-large-size_1-of-3 ">
+                    <!-- donation id input -->
+                    <lightning-input
+                        name="donationId"
+                        lwc:ref="donationId"
+                        label="Donation Id"
+                        variant="label-inline"
+                        type="search"
+                        onkeyup={handleKeyUp}
+                    ></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <!-- search button -->
+                    <div class="slds-m-top_xx-small">
+                        <lightning-button
+                            variant="brand"
+                            label={labels.lbSearch}
+                            onclick={handleSearchDonation}
+                            class="slds-m-left_small"
+                        ></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT -->
+        <div class="slds-m-around_medium">
+            <!-- record detail -->
+            <template lwc:if={foundOpportunities.length}>
+                <div class="slds-size_1-of-1 slds-grid slds-p-bottom_small">
+                    <!-- left column -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.Name.label}
+                                field-value={opportunity.Name.value}
+                            ></c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.npe03__Recurring_Donation__c.label}
+                                field-value={opportunity.npe03__Recurring_Donation__r.value}
+                                is-relation-ship
+                            ></c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.CloseDate.label}
+                                field-value={opportunity.CloseDate.value}
+                            >
+                                <lightning-formatted-date-time value={opportunity.CloseDate.value}></lightning-formatted-date-time></p>
+                            </c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.Amount.label}
+                                field-value={opportunity.Amount.value}
+                            >
+                                <lightning-formatted-number
+                                    value={opportunity.Amount.value}
+                                    format-style="currency"
+                                    currency-code="KWR"
+                                ></lightning-formatted-number>
+                            </c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.CampaignId.label}
+                                field-value={opportunity.Campaign.value}
+                                is-relation-ship
+                            ></c-kor_section-field>
+                        </div>
+                    </div>
+                    <!-- right column -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.StageName.label}
+                                field-value={opportunity.StageName.value}
+                            ></c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.KOR_Gift_Date__c.label}
+                                field-value={opportunity.KOR_Gift_Date__c.value}
+                            >
+                                <lightning-formatted-date-time value={opportunity.KOR_Gift_Date__c.value}></lightning-formatted-date-time></p>
+                            </c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.npsp__Primary_Contact__c.label}
+                                field-value={opportunity.npsp__Primary_Contact__r.value}
+                                is-relation-ship
+                            ></c-kor_section-field>
+
+                            <!-- field -->
+                            <c-kor_section-field
+                                field-label={opportunity.KOR_Billing_Result_Code__c.label}
+                                field-value={opportunity.KOR_Billing_Result_Code__c.value}
+                            ></c-kor_section-field>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- no data illustration -->
+            <template lwc:else>
+                <c-kor_deposit-detail-mapping-illustration message={messageNoData}></c-kor_deposit-detail-mapping-illustration>
+            </template>
+        </div>
+
+        <!-- FORM FOOTER -->
+        <footer class="slds-text-align_center" lwc:if={foundOpportunities.length}>
+            <lightning-button
+                variant="brand"
+                label={labels.lbDeposit}
+                onclick={handleDeposit}
+                disabled={isValidToDeposit}
+            ></lightning-button>
+
+            <div class="slds-text-color_destructive slds-m-top_xx-small" lwc:if={isValidToDeposit}>{labels.msgNotVerifiedForDeposit}</div>
+        </footer>
+
+        <!-- SPINNER -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </div>
+</template>

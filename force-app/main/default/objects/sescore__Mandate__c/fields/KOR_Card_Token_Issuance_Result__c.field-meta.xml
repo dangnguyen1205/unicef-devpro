@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Card_Token_Issuance_Result__c</fullName>
+    <description>Manages the payment key (bill key) issuance results when the payment method is &apos;Card&apos;. | US023
+결제방식이 &apos;신용카드&apos;일 때 결제키(빌키) 발급 결과를 관리합니다. | US023</description>
+    <externalId>false</externalId>
+    <label>Card Token Issuance Result</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

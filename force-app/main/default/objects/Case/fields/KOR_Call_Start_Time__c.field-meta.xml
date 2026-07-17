@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Call_Start_Time__c</fullName>
+    <description>후원자와 상담자 간의 통화 시작 정보를 저장하는 필드입니다.  | KS-516
+Field to store the start time of the call between the donor and the agent.  | KS-516</description>
+    <label>Call Start Time</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

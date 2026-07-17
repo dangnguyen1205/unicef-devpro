@@ -1,0 +1,39 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "09d5fc6e-5810-499e-a0a8-bed2efaceac1",
+  "label" : "Dashboard 관련 목록",
+  "regions" : [ {
+    "id" : "f8ebebae-9861-4061-ae0a-12f026c0b388",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "372dd85d-e379-404a-9dd0-fdb54dfb0863",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "77cc90a6-b937-40bb-bb64-63f965188c62",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "1df8766e-a2a5-4859-bcb6-4e74ab59d215",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-01Z"
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__UTM_Creative_Format__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The UTM creative format parameter records the creative material used by your ad campaigns | 156949</description>
+    <externalId>false</externalId>
+    <label>UTM Creative Format</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

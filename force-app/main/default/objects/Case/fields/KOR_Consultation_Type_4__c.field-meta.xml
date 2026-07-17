@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Consultation_Type_4__c</fullName>
+    <description>This is the Consultation Type 4 of the TM Inbound consultation type.</description>
+    <label>Consultation Type 4</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Consultation_Type_3__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>One-time Donation</fullName>
+                <default>false</default>
+                <label>One-time Donation</label>
+            </value>
+            <value>
+                <fullName>Retention Success</fullName>
+                <default>false</default>
+                <label>Retention Success</label>
+            </value>
+            <value>
+                <fullName>Retention Failure</fullName>
+                <default>false</default>
+                <label>Retention Failure</label>
+            </value>
+            <value>
+                <fullName>Regular Donation</fullName>
+                <default>false</default>
+                <label>Regular Donation</label>
+            </value>
+            <value>
+                <fullName>Emergency Relief</fullName>
+                <default>false</default>
+                <label>Emergency Relief</label>
+            </value>
+            <value>
+                <fullName>Inquiry</fullName>
+                <default>false</default>
+                <label>Inquiry</label>
+            </value>
+            <value>
+                <fullName>Retroactive Payment Completed</fullName>
+                <default>false</default>
+                <label>Retroactive Payment Completed</label>
+            </value>
+            <value>
+                <fullName>Donor Request</fullName>
+                <default>false</default>
+                <label>Donor Request</label>
+            </value>
+            <value>
+                <fullName>Error</fullName>
+                <default>false</default>
+                <label>Error</label>
+            </value>
+            <value>
+                <fullName>Digital</fullName>
+                <default>false</default>
+                <label>Digital</label>
+            </value>
+            <value>
+                <fullName>IG (Gifts that Save Lives)</fullName>
+                <default>false</default>
+                <label>IG (Gifts that Save Lives)</label>
+            </value>
+            <value>
+                <fullName>Corporate Sponsorship</fullName>
+                <default>false</default>
+                <label>Corporate Sponsorship</label>
+            </value>
+            <value>
+                <fullName>Institutions and Organizations</fullName>
+                <default>false</default>
+                <label>Institutions and Organizations</label>
+            </value>
+            <value>
+                <fullName>Major Donors (Honors)</fullName>
+                <default>false</default>
+                <label>Major Donors (Honors)</label>
+            </value>
+            <value>
+                <fullName>Legacy Donation</fullName>
+                <default>false</default>
+                <label>Legacy Donation</label>
+            </value>
+            <value>
+                <fullName>Plaque of Appreciation</fullName>
+                <default>false</default>
+                <label>Plaque of Appreciation</label>
+            </value>
+            <value>
+                <fullName>Calendar</fullName>
+                <default>false</default>
+                <label>Calendar</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Newsletter</fullName>
+                <default>false</default>
+                <label>Newsletter</label>
+            </value>
+            <value>
+                <fullName>Giro (Bank Transfer)</fullName>
+                <default>false</default>
+                <label>Giro (Bank Transfer)</label>
+            </value>
+            <value>
+                <fullName>Annual Report</fullName>
+                <default>false</default>
+                <label>Annual Report</label>
+            </value>
+            <value>
+                <fullName>EDM (Email)</fullName>
+                <default>false</default>
+                <label>EDM (Email)</label>
+            </value>
+            <value>
+                <fullName>AlarmTalk</fullName>
+                <default>false</default>
+                <label>AlarmTalk</label>
+            </value>
+            <value>
+                <fullName>Online Event (e.g. Survey)</fullName>
+                <default>false</default>
+                <label>Online Event (e.g. Survey)</label>
+            </value>
+            <value>
+                <fullName>Offline Event</fullName>
+                <default>false</default>
+                <label>Offline Event</label>
+            </value>
+            <value>
+                <fullName>Outbound TM Campaign</fullName>
+                <default>false</default>
+                <label>Outbound TM Campaign</label>
+            </value>
+            <value>
+                <fullName>Choir</fullName>
+                <default>false</default>
+                <label>Choir</label>
+            </value>
+            <value>
+                <fullName>Unifriends</fullName>
+                <default>false</default>
+                <label>Unifriends</label>
+            </value>
+            <value>
+                <fullName>Field Trip</fullName>
+                <default>false</default>
+                <label>Field Trip</label>
+            </value>
+            <value>
+                <fullName>Talent Donation</fullName>
+                <default>false</default>
+                <label>Talent Donation</label>
+            </value>
+            <value>
+                <fullName>Downgrade Donation</fullName>
+                <default>false</default>
+                <label>Downgrade Donation</label>
+            </value>
+            <value>
+                <fullName>Increase Donation</fullName>
+                <default>false</default>
+                <label>Increase Donation</label>
+            </value>
+            <value>
+                <fullName>Change of Payment Method</fullName>
+                <default>false</default>
+                <label>Change of Payment Method</label>
+            </value>
+            <value>
+                <fullName>Change of Payment Date</fullName>
+                <default>false</default>
+                <label>Change of Payment Date</label>
+            </value>
+            <value>
+                <fullName>Application</fullName>
+                <default>false</default>
+                <label>Application</label>
+            </value>
+            <value>
+                <fullName>Cancelation</fullName>
+                <default>false</default>
+                <label>Cancelation</label>
+            </value>
+            <value>
+                <fullName>Quick Payment</fullName>
+                <default>false</default>
+                <label>Quick Payment</label>
+            </value>
+            <value>
+                <fullName>Web ID Link</fullName>
+                <default>false</default>
+                <label>Web ID Link</label>
+            </value>
+            <value>
+                <fullName>Password Reset</fullName>
+                <default>false</default>
+                <label>Password Reset</label>
+            </value>
+            <value>
+                <fullName>Reset for Long-term Inactive Login</fullName>
+                <default>false</default>
+                <label>Reset for Long-term Inactive Login</label>
+            </value>
+            <value>
+                <fullName>Change of Receiving Method</fullName>
+                <default>false</default>
+                <label>Change of Receiving Method</label>
+            </value>
+            <value>
+                <fullName>Register Resident ID (Business ID)</fullName>
+                <default>false</default>
+                <label>Register Resident ID (Business ID)</label>
+            </value>
+            <value>
+                <fullName>Address Change</fullName>
+                <default>false</default>
+                <label>Address Change</label>
+            </value>
+            <value>
+                <fullName>Phone Number Change</fullName>
+                <default>false</default>
+                <label>Phone Number Change</label>
+            </value>
+            <value>
+                <fullName>Other Information Change</fullName>
+                <default>false</default>
+                <label>Other Information Change</label>
+            </value>
+            <value>
+                <fullName>Digital (Reward)</fullName>
+                <default>false</default>
+                <label>Digital (Reward)</label>
+            </value>
+            <value>
+                <fullName>Website Usage</fullName>
+                <default>false</default>
+                <label>Website Usage</label>
+            </value>
+            <value>
+                <fullName>Commemorative Donation</fullName>
+                <default>false</default>
+                <label>Commemorative Donation</label>
+            </value>
+            <value>
+                <fullName>Tribute Donation</fullName>
+                <default>false</default>
+                <label>Tribute Donation</label>
+            </value>
+            <value>
+                <fullName>DRTV (TV Advertisement)</fullName>
+                <default>false</default>
+                <label>DRTV (TV Advertisement)</label>
+            </value>
+            <value>
+                <fullName>F2F (Street Fundraising Campaign)</fullName>
+                <default>false</default>
+                <label>F2F (Street Fundraising Campaign)</label>
+            </value>
+            <value>
+                <fullName>Complaint Regarding North Korea Support</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Complaint Regarding North Korea Support</label>
+            </value>
+            <value>
+                <fullName>Domestic Project-related Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Domestic Project-related Complaint</label>
+            </value>
+            <value>
+                <fullName>Donor Courtesy Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Donor Courtesy Complaint</label>
+            </value>
+            <value>
+                <fullName>Newstapa (Investigative Media)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Newstapa (Investigative Media)</label>
+            </value>
+            <value>
+                <fullName>Payment-related Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Payment-related Complaint</label>
+            </value>
+            <value>
+                <fullName>Personal Information-related Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Personal Information-related Complaint</label>
+            </value>
+            <value>
+                <fullName>TM Campaign Complaint</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>TM Campaign Complaint</label>
+            </value>
+            <value>
+                <fullName>Transparency / Credibility</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Transparency / Credibility</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>F2F Marketing Team</controllingFieldValue>
+            <valueName>F2F (Street Fundraising Campaign)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Corporate Partnership</controllingFieldValue>
+            <valueName>Corporate Sponsorship</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Corporate Partnership</controllingFieldValue>
+            <valueName>Institutions and Organizations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Special Donation</controllingFieldValue>
+            <valueName>Major Donors (Honors)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Special Donation</controllingFieldValue>
+            <valueName>Legacy Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Special Donation</controllingFieldValue>
+            <valueName>Tribute Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Inquiry</controllingFieldValue>
+            <valueName>Plaque of Appreciation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Inquiry</controllingFieldValue>
+            <valueName>Calendar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Merchandise Inquiry</controllingFieldValue>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <controllingFieldValue>Billing Inquiry</controllingFieldValue>
+            <valueName>Others</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <valueName>Newsletter</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <valueName>Giro (Bank Transfer)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <valueName>Annual Report</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <valueName>EDM (Email)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Document Inquiry</controllingFieldValue>
+            <valueName>AlarmTalk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Campaign Inquiry</controllingFieldValue>
+            <controllingFieldValue>Digital Marketing Team</controllingFieldValue>
+            <valueName>Digital</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Campaign Inquiry</controllingFieldValue>
+            <valueName>Online Event (e.g. Survey)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Campaign Inquiry</controllingFieldValue>
+            <valueName>Offline Event</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Campaign Inquiry</controllingFieldValue>
+            <valueName>Outbound TM Campaign</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Program Inquiry</controllingFieldValue>
+            <valueName>Choir</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Program Inquiry</controllingFieldValue>
+            <valueName>Unifriends</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Program Inquiry</controllingFieldValue>
+            <valueName>Field Trip</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Program Inquiry</controllingFieldValue>
+            <valueName>Talent Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Change of Donation Amount</controllingFieldValue>
+            <valueName>Downgrade Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Change of Donation Amount</controllingFieldValue>
+            <valueName>Increase Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Change of Donation Amount</controllingFieldValue>
+            <valueName>Change of Payment Method</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Change of Donation Amount</controllingFieldValue>
+            <valueName>Change of Payment Date</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Temporary Suspension</controllingFieldValue>
+            <valueName>Application</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Temporary Suspension</controllingFieldValue>
+            <valueName>Cancelation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Attempt</controllingFieldValue>
+            <valueName>Retention Success</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Attempt</controllingFieldValue>
+            <controllingFieldValue>Retention Not Possible</controllingFieldValue>
+            <valueName>Retention Failure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Donation</controllingFieldValue>
+            <controllingFieldValue>Additional Donation</controllingFieldValue>
+            <valueName>One-time Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Donation</controllingFieldValue>
+            <controllingFieldValue>Additional Donation</controllingFieldValue>
+            <valueName>Regular Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New Donation</controllingFieldValue>
+            <controllingFieldValue>Additional Donation</controllingFieldValue>
+            <valueName>Emergency Relief</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retroactive Donation</controllingFieldValue>
+            <valueName>Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retroactive Donation</controllingFieldValue>
+            <valueName>Retroactive Payment Completed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <valueName>Donor Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <valueName>Error</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital Marketing Team</controllingFieldValue>
+            <valueName>IG (Gifts that Save Lives)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital Marketing Team</controllingFieldValue>
+            <valueName>Commemorative Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Digital Marketing Team</controllingFieldValue>
+            <valueName>DRTV (TV Advertisement)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing Inquiry</controllingFieldValue>
+            <valueName>Quick Payment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Website Related</controllingFieldValue>
+            <valueName>Web ID Link</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Website Related</controllingFieldValue>
+            <valueName>Password Reset</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Website Related</controllingFieldValue>
+            <valueName>Reset for Long-term Inactive Login</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Update</controllingFieldValue>
+            <valueName>Change of Receiving Method</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Update</controllingFieldValue>
+            <valueName>Register Resident ID (Business ID)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Update</controllingFieldValue>
+            <valueName>Address Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Update</controllingFieldValue>
+            <valueName>Phone Number Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Information Update</controllingFieldValue>
+            <valueName>Other Information Change</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

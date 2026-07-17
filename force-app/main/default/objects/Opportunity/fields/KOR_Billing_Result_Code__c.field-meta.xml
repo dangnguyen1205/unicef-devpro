@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Billing_Result_Code__c</fullName>
+    <description>The billing result code for the Donation is stored. | US024
+해당 Donation에 대한 청구 결과 코드를 저장합니다. | US024</description>
+    <externalId>false</externalId>
+    <label>Billing Result Code</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

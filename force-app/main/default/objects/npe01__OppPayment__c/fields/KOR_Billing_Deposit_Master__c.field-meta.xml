@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Billing_Deposit_Master__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Stores the actual billing Master information for the Payment. If multiple Payments are billed together, they are linked to a single Billing-Deposit Master. | US026
+해당 Payment의 실제 청구 Master 정보를 저장합니다. 여러 개의 Payment를 합산 청구했을 경우 하나의 Billing-Deposit Master로 연결됩니다. | US026</description>
+    <label>Billing-Deposit Master</label>
+    <referenceTo>KOR_Billing_Deposit_Master__c</referenceTo>
+    <relationshipLabel>Payments</relationshipLabel>
+    <relationshipName>Payments</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

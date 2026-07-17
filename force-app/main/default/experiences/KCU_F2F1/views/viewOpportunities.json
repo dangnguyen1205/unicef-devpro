@@ -1,0 +1,23 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "04864fa9-adc3-4542-b9a6-f9a123644659",
+  "label" : "View Opportunities",
+  "regions" : [ {
+    "id" : "5d45a115-5b63-4214-a882-22f27ef66bab",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "4097f703-7280-4b54-a281-a1d27a2cdd1d",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "05b29b48-28e7-44a3-956b-301a2d34293f",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "opportunity-list"
+}

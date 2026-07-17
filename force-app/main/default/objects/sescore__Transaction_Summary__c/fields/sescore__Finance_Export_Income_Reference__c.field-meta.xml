@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Finance_Export_Income_Reference__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This is a reference that is based on the payment method and other opportunity information</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This is a reference that is based on the payment method and other opportunity information</inlineHelpText>
+    <label>Finance Export Income Reference</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

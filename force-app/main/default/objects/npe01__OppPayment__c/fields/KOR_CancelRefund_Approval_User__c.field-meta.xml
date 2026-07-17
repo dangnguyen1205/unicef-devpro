@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CancelRefund_Approval_User__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Enter the User for the Approval when canceling/refunding the Payment. | US033
+해당 결제이력  취소/환불 시 승인자명을 입력합니다. | US033</description>
+    <label>Cancel/Refund Approval User</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Payment_User</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

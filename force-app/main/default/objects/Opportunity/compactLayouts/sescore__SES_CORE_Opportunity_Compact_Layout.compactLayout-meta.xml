@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__SES_CORE_Opportunity_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>sescore__Donation_Id__c</fields>
+    <fields>Amount</fields>
+    <fields>CloseDate</fields>
+    <fields>StageName</fields>
+    <fields>Type</fields>
+    <fields>CampaignId</fields>
+    <fields>sescore__Payment_Method__c</fields>
+    <label>SES CORE Opportunity Compact Layout</label>
+</CompactLayout>

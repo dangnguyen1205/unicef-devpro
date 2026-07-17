@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Stage__c</fullName>
+    <deprecated>false</deprecated>
+    <description>79206 / 81720 - Calculate Pledge Stage from NPSP Status and other pledge fields.</description>
+    <externalId>false</externalId>
+    <formula>/** Edit this formula in a text editor to avoid losing formatting **/ 
+CASE(npsp__Status__c, 
+		&apos;New&apos;, $Label.sescore__Pledge_Stage_New, 
+	    &apos;Cancelled&apos;, $Label.sescore__Pledge_Stage_Cancelled,
+	    &apos;Cancelled_Burnt&apos;, $Label.sescore__Pledge_Stage_Cancelled_Burnt,
+		&apos;Rejected&apos;, $Label.sescore__Pledge_Stage_Rejected,
+		&apos;Rejected_Burnt&apos;, $Label.sescore__Pledge_Stage_Rejected_Burnt, 
+		&apos;Burnt&apos;, $Label.sescore__Pledge_Stage_Burnt, 
+		&apos;Abandoned&apos;, $Label.sescore__Pledge_Stage_Abandoned,
+		&apos;Paused&apos;, $Label.sescore__Pledge_Stage_Active_Payment_Holiday,
+	    &apos;Enrolled_Manual&apos;, $Label.sescore__Pledge_Stage_Enrolled_Manual, 
+	    &apos;Enrollment_Rejected&apos;, $Label.sescore__Pledge_Stage_Enrollment_Rejected,
+		&apos;Paused&apos;, $Label.sescore__Pledge_Stage_Active_Payment_Holiday,
+		&apos;Active&apos;, 
+			IF(AND(ISPICKVAL(npe03__Installment_Period__c, &apos;Monthly&apos;), DATETIMEVALUE(npe03__Last_Payment_Date__c) &lt; ADDMONTHS(NOW(), -1)), $Label.sescore__Pledge_Stage_Active_On_Hold, 
+				IF(npe03__Paid_Amount__c &gt; 0, $Label.sescore__Pledge_Stage_Active_Paid,
+					IF(AND(NOT(ISPICKVAL(npe03__Installment_Period__c, &apos;Monthly&apos;)), 
+						MONTH(npe03__Next_Payment_Date__c) != MONTH(TODAY())), $Label.sescore__Pledge_Stage_Active_Not_Due, 
+						$Label.sescore__Pledge_Stage_Active_Awaiting_Fulfillment 
+					)
+				 )
+			)
+		, $Label.sescore__Pledge_Stage_New
+	)</formula>
+    <label>Stage</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

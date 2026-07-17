@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Run_Time_Second__c</fullName>
+    <description>밀리초 수행시간을 초단위 소수점자리수 3까지 나타낸다. | KS-566
+    The millisecond run time is up to 3 decimal places in seconds. | KS-566</description>
+    <externalId>false</externalId>
+    <formula>KOR_Run_Time__c  / 1000</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>밀리초 수행시간을 초단위 소수점자리수 3까지 나타낸다.</inlineHelpText>
+    <label>수행시간(s)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

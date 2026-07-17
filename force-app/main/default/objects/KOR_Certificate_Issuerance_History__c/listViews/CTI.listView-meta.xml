@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CTI</fullName>
+    <columns>NAME</columns>
+    <columns>KOR_Issuerance_Number__c</columns>
+    <columns>KOR_Certificate_Type__c</columns>
+    <columns>KOR_fm_Donor_Id__c</columns>
+    <columns>KOR_Contact__c</columns>
+    <columns>KOR_Request_Interval__c</columns>
+    <columns>KOR_Email_Status__c</columns>
+    <columns>KOR_Fax_Status__c</columns>
+    <columns>KOR_DM_Status__c</columns>
+    <columns>KOR_Fast_DM_Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CREATEDBY_USER</field>
+        <operation>equals</operation>
+        <value>CNA IF</value>
+    </filters>
+    <label>CTI_기부금 영수증</label>
+</ListView>

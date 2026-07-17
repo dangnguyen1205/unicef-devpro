@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Convert_Campaign__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>This is a campaign that convert on when emergency relief ends. | US018
+긴급 구호가 종료되면 전환되는 캠페인. | US018</description>
+    <inlineHelpText>전환 캠페인을 입력하면 캠페인의 &apos;종료일자&apos; 기준으로 해당 캠페인으로 생성된 Pledge가 일괄 종료되고 전환 캠페인의 Pledge가 신규로 생성됩니다. 일반적으로 긴급구호 정기후원 기간 종료 후 일반 정기후원으로 진행하는 경우에 활용합니다.</inlineHelpText>
+    <label>Campaign To Convert</label>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipLabel>Campaigns (Campaign To Convert)</relationshipLabel>
+    <relationshipName>Campaigns</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

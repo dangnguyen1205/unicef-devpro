@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Consultation_Type_3__c</fullName>
+    <description>This is the Consultation Type 3 of the TM Inbound consultation type.</description>
+    <label>Consultation Type 3</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Consultation_Type_2__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Retention Attempt</fullName>
+                <default>false</default>
+                <label>Retention Attempt</label>
+            </value>
+            <value>
+                <fullName>Retention Not Possible</fullName>
+                <default>false</default>
+                <label>Retention Not Possible</label>
+            </value>
+            <value>
+                <fullName>Canceled Before First Donation</fullName>
+                <default>false</default>
+                <label>Canceled Before First Donation</label>
+            </value>
+            <value>
+                <fullName>New Donation</fullName>
+                <default>false</default>
+                <label>New Donation</label>
+            </value>
+            <value>
+                <fullName>Additional Donation</fullName>
+                <default>false</default>
+                <label>Additional Donation</label>
+            </value>
+            <value>
+                <fullName>Retroactive Donation</fullName>
+                <default>false</default>
+                <label>Retroactive Donation</label>
+            </value>
+            <value>
+                <fullName>Donation Reactivation</fullName>
+                <default>false</default>
+                <label>Donation Reactivation</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Digital Marketing Team</fullName>
+                <default>false</default>
+                <label>Digital Marketing Team</label>
+            </value>
+            <value>
+                <fullName>F2F Marketing Team</fullName>
+                <default>false</default>
+                <label>F2F Marketing Team</label>
+            </value>
+            <value>
+                <fullName>Corporate Partnership</fullName>
+                <default>false</default>
+                <label>Corporate Partnership</label>
+            </value>
+            <value>
+                <fullName>Special Donation</fullName>
+                <default>false</default>
+                <label>Special Donation</label>
+            </value>
+            <value>
+                <fullName>Merchandise Inquiry</fullName>
+                <default>false</default>
+                <label>Merchandise Inquiry</label>
+            </value>
+            <value>
+                <fullName>Document Inquiry</fullName>
+                <default>false</default>
+                <label>Document Inquiry</label>
+            </value>
+            <value>
+                <fullName>Sponsorship Campaign Inquiry</fullName>
+                <default>false</default>
+                <label>Sponsorship Campaign Inquiry</label>
+            </value>
+            <value>
+                <fullName>Participation Program Inquiry</fullName>
+                <default>false</default>
+                <label>Participation Program Inquiry</label>
+            </value>
+            <value>
+                <fullName>Change of Donation Amount</fullName>
+                <default>false</default>
+                <label>Change of Donation Amount</label>
+            </value>
+            <value>
+                <fullName>ACS (Automatic Clearing System) Related</fullName>
+                <default>false</default>
+                <label>ACS (Automatic Clearing System) Related</label>
+            </value>
+            <value>
+                <fullName>Temporary Suspension</fullName>
+                <default>false</default>
+                <label>Temporary Suspension</label>
+            </value>
+            <value>
+                <fullName>Billing Inquiry</fullName>
+                <default>false</default>
+                <label>Billing Inquiry</label>
+            </value>
+            <value>
+                <fullName>Name Change</fullName>
+                <default>false</default>
+                <label>Name Change</label>
+            </value>
+            <value>
+                <fullName>Website Related</fullName>
+                <default>false</default>
+                <label>Website Related</label>
+            </value>
+            <value>
+                <fullName>Information Update</fullName>
+                <default>false</default>
+                <label>Information Update</label>
+            </value>
+            <value>
+                <fullName>Donor Experience Team</fullName>
+                <default>false</default>
+                <label>Donor Experience Team</label>
+            </value>
+            <value>
+                <fullName>Special Sponsorship Team</fullName>
+                <default>false</default>
+                <label>Special Sponsorship Team</label>
+            </value>
+            <value>
+                <fullName>Corporate Sponsorship Team</fullName>
+                <default>false</default>
+                <label>Corporate Sponsorship Team</label>
+            </value>
+            <value>
+                <fullName>HR Team</fullName>
+                <default>false</default>
+                <label>HR Team</label>
+            </value>
+            <value>
+                <fullName>IT Team</fullName>
+                <default>false</default>
+                <label>IT Team</label>
+            </value>
+            <value>
+                <fullName>Financial Planning Team</fullName>
+                <default>false</default>
+                <label>Financial Planning Team</label>
+            </value>
+            <value>
+                <fullName>General Affairs Team</fullName>
+                <default>false</default>
+                <label>General Affairs Team</label>
+            </value>
+            <value>
+                <fullName>Organizational Culture</fullName>
+                <default>false</default>
+                <label>Organizational Culture</label>
+            </value>
+            <value>
+                <fullName>Child Rights Project Team</fullName>
+                <default>false</default>
+                <label>Child Rights Project Team</label>
+            </value>
+            <value>
+                <fullName>Child-friendly Society Team</fullName>
+                <default>false</default>
+                <label>Child-friendly Society Team</label>
+            </value>
+            <value>
+                <fullName>Postal Mail</fullName>
+                <default>false</default>
+                <label>Postal Mail</label>
+            </value>
+            <value>
+                <fullName>Postal Mail (Next-day Express)</fullName>
+                <default>false</default>
+                <label>Postal Mail (Next-day Express)</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Fax</fullName>
+                <default>false</default>
+                <label>Fax</label>
+            </value>
+            <value>
+                <fullName>Schedule Inquiry</fullName>
+                <default>false</default>
+                <label>Schedule Inquiry</label>
+            </value>
+            <value>
+                <fullName>Resend Request</fullName>
+                <default>false</default>
+                <label>Resend Request</label>
+            </value>
+            <value>
+                <fullName>Existing Donor</fullName>
+                <default>false</default>
+                <label>Existing Donor</label>
+            </value>
+            <value>
+                <fullName>New Donor</fullName>
+                <default>false</default>
+                <label>New Donor</label>
+            </value>
+            <value>
+                <fullName>Donor Courtesy Complaint</fullName>
+                <default>false</default>
+                <label>Donor Courtesy Complaint</label>
+            </value>
+            <value>
+                <fullName>Payment-related Complaint</fullName>
+                <default>false</default>
+                <label>Payment-related Complaint</label>
+            </value>
+            <value>
+                <fullName>Personal Information-related Complaint</fullName>
+                <default>false</default>
+                <label>Personal Information-related Complaint</label>
+            </value>
+            <value>
+                <fullName>TM Campaign Complaint</fullName>
+                <default>false</default>
+                <label>TM Campaign Complaint</label>
+            </value>
+            <value>
+                <fullName>DRTV (TV Advertisement)</fullName>
+                <default>false</default>
+                <label>DRTV (TV Advertisement)</label>
+            </value>
+            <value>
+                <fullName>F2F (Street Fundraising Campaign)</fullName>
+                <default>false</default>
+                <label>F2F (Street Fundraising Campaign)</label>
+            </value>
+            <value>
+                <fullName>Digital (Reward)</fullName>
+                <default>false</default>
+                <label>Digital (Reward)</label>
+            </value>
+            <value>
+                <fullName>Website Usage</fullName>
+                <default>false</default>
+                <label>Website Usage</label>
+            </value>
+            <value>
+                <fullName>Complaint Regarding North Korea Support</fullName>
+                <default>false</default>
+                <label>Complaint Regarding North Korea Support</label>
+            </value>
+            <value>
+                <fullName>Domestic Project-related Complaint</fullName>
+                <default>false</default>
+                <label>Domestic Project-related Complaint</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Newstapa (Investigative Media)</fullName>
+                <default>false</default>
+                <label>Newstapa (Investigative Media)</label>
+            </value>
+            <value>
+                <fullName>Transparency / Credibility</fullName>
+                <default>false</default>
+                <label>Transparency / Credibility</label>
+            </value>
+            <value>
+                <fullName>Communications Office</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Communications Office</label>
+            </value>
+            <value>
+                <fullName>Complaints by Channel</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Complaints by Channel</label>
+            </value>
+            <value>
+                <fullName>Compliance</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Compliance</label>
+            </value>
+            <value>
+                <fullName>Donation-related Complaints</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Donation-related Complaints</label>
+            </value>
+            <value>
+                <fullName>Fraud Issues</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Fraud Issues</label>
+            </value>
+            <value>
+                <fullName>L&amp;D Center</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>L&amp;D Center</label>
+            </value>
+            <value>
+                <fullName>Organization-related Complaints</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Organization-related Complaints</label>
+            </value>
+            <value>
+                <fullName>Others (Address, Courier, etc.)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Others (Address, Courier, etc.)</label>
+            </value>
+            <value>
+                <fullName>Regional Sponsorship Center</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Regional Sponsorship Center</label>
+            </value>
+            <value>
+                <fullName>Secretary General’s Office</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Secretary General’s Office</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Donation-related Complaints</controllingFieldValue>
+            <valueName>Donor Courtesy Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation-related Complaints</controllingFieldValue>
+            <valueName>Payment-related Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation-related Complaints</controllingFieldValue>
+            <valueName>Personal Information-related Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation-related Complaints</controllingFieldValue>
+            <valueName>TM Campaign Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaints by Channel</controllingFieldValue>
+            <valueName>DRTV (TV Advertisement)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaints by Channel</controllingFieldValue>
+            <valueName>F2F (Street Fundraising Campaign)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaints by Channel</controllingFieldValue>
+            <valueName>Digital (Reward)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Complaints by Channel</controllingFieldValue>
+            <valueName>Website Usage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Organization-related Complaints</controllingFieldValue>
+            <valueName>Complaint Regarding North Korea Support</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Organization-related Complaints</controllingFieldValue>
+            <valueName>Domestic Project-related Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Organization-related Complaints</controllingFieldValue>
+            <controllingFieldValue>Fraud Issues</controllingFieldValue>
+            <valueName>Others</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fraud Issues</controllingFieldValue>
+            <valueName>Newstapa (Investigative Media)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fraud Issues</controllingFieldValue>
+            <valueName>Transparency / Credibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Child Rights Division → Child Rights Office</controllingFieldValue>
+            <valueName>Child Rights Project Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Child Rights Division → Child Rights Office</controllingFieldValue>
+            <valueName>Child-friendly Society Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Receipt</controllingFieldValue>
+            <controllingFieldValue>Other Certificates/Docs</controllingFieldValue>
+            <valueName>Postal Mail</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Receipt</controllingFieldValue>
+            <controllingFieldValue>Other Certificates/Docs</controllingFieldValue>
+            <valueName>Postal Mail (Next-day Express)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Receipt</controllingFieldValue>
+            <controllingFieldValue>Other Certificates/Docs</controllingFieldValue>
+            <valueName>Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Receipt</controllingFieldValue>
+            <controllingFieldValue>Other Certificates/Docs</controllingFieldValue>
+            <valueName>Fax</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Inquiry</controllingFieldValue>
+            <valueName>Schedule Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Participation Inquiry</controllingFieldValue>
+            <valueName>Resend Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Request to Cancel Donation</controllingFieldValue>
+            <valueName>Retention Attempt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Request to Cancel Donation</controllingFieldValue>
+            <valueName>Retention Not Possible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Request to Cancel Donation</controllingFieldValue>
+            <valueName>Canceled Before First Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>New Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Additional Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Retroactive Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Donation Reactivation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>Fundraising HQ</controllingFieldValue>
+            <valueName>Digital Marketing Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>Fundraising HQ</controllingFieldValue>
+            <valueName>F2F Marketing Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Corporate Partnership</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Inquiry</controllingFieldValue>
+            <valueName>Special Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donor Recognition Inquiry</controllingFieldValue>
+            <valueName>Merchandise Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donor Recognition Inquiry</controllingFieldValue>
+            <valueName>Document Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donor Recognition Inquiry</controllingFieldValue>
+            <valueName>Sponsorship Campaign Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donor Recognition Inquiry</controllingFieldValue>
+            <valueName>Participation Program Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Payment Info</controllingFieldValue>
+            <valueName>Change of Donation Amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Payment Info</controllingFieldValue>
+            <valueName>ACS (Automatic Clearing System) Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Payment Info</controllingFieldValue>
+            <valueName>Temporary Suspension</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Donation Payment Info</controllingFieldValue>
+            <valueName>Billing Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Information</controllingFieldValue>
+            <valueName>Name Change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Information</controllingFieldValue>
+            <valueName>Website Related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Personal Information</controllingFieldValue>
+            <valueName>Information Update</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fundraising HQ</controllingFieldValue>
+            <valueName>Donor Experience Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CSR Division</controllingFieldValue>
+            <valueName>Special Sponsorship Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CSR Division</controllingFieldValue>
+            <valueName>Corporate Sponsorship Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Planning Division</controllingFieldValue>
+            <valueName>HR Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Planning Division</controllingFieldValue>
+            <valueName>IT Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Planning Division</controllingFieldValue>
+            <valueName>Financial Planning Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Planning Division</controllingFieldValue>
+            <valueName>General Affairs Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Planning Division</controllingFieldValue>
+            <valueName>Organizational Culture</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

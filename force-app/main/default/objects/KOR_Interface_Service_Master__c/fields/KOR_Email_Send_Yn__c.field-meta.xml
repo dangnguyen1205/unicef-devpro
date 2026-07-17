@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Email_Send_Yn__c</fullName>
+    <description>IF_ERROR_NOTICE 인터페이스 수행 시 이메일 발송여부를 체크한다 | KS-566
+    When performing IF_ERROR_NOTICE interface, check whether e-mail is sent or not | KS-566</description>
+    <inlineHelpText>IF_ERROR_NOTICE 인터페이스 수행 시 이메일 발송여부를 체크한다</inlineHelpText>
+    <label>이메일 발송 여부</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>N</fullName>
+                <default>true</default>
+                <label>N</label>
+            </value>
+            <value>
+                <fullName>Y</fullName>
+                <default>false</default>
+                <label>Y</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

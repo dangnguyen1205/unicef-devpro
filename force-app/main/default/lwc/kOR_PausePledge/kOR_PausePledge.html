@@ -1,0 +1,39 @@
+<!--
+* ===============================================================
+* File Name   : KOR_pausePldege.lwc
+* Author      : Jieun.Lee
+* Date        : 2025.05.07
+* Description : 해당 정기후원을 일시중단한다.
+* Modification Log
+* ===============================================================
+* Ver     Date        Author          Modification
+* ===============================================================
+* 1.0     2025.05.19  Jieun.Lee       Create
+* ===============================================================
+-->
+<template>
+    <!--  Contact, Mandate의 경우 정기후원 정보 리스트 출력 필요한지?  -->
+      <div class="slds-is-relative">
+        
+        <template if:true={isShowSpinner}>
+            <lightning-spinner size="x-small"></lightning-spinner>
+        </template>
+        <lightning-modal-header label={headerText}></lightning-modal-header>
+        
+        <lightning-modal-body>
+            <lightning-input label={fieldLabel.IsPause} type="Checkbox" variant="label-inline" checked={isPause} value={isPause} lwc:ref="isPause" onchange={handleOnchangePause}></lightning-input>
+            <template if:true={isShowPauseDetail}>
+                <lightning-input label={fieldLabel.PauseStartDate} type="Date" variant="label-inline" value={pauseStartDate} lwc:ref="pauseStartDate" required="true" onchange={handleChangeStartDate} date-style="short" min={today} if:true={today}></lightning-input>
+                <lightning-input label={fieldLabel.PauseEndDate}   type="Date" variant="label-inline" value={pauseEndDate}   lwc:ref="pauseEndDate"   required="true" onchange={handleChangeEndDate} date-style="short" min={pauseStartDate}></lightning-input>
+                <lightning-input label={fieldLabel.PauseReason}    type="Text" variant="label-inline" value={pauseReason}    lwc:ref="pauseReason"    required="true"></lightning-input>
+            </template>
+        </lightning-modal-body>
+
+        <lightning-modal-footer>
+            <lightning-button-group>
+                <lightning-button variant="neutral" label={btnLabelMap.Cancel} onclick={handleClose}></lightning-button>
+                <lightning-button variant="brand" label={btnLabelMap.Save} onclick={handleSave}></lightning-button>
+            </lightning-button-group>
+        </lightning-modal-footer>
+    </div>
+</template>

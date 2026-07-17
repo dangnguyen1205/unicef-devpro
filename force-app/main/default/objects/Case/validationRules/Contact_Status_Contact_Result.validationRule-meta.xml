@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Status_Contact_Result</fullName>
+    <active>true</active>
+    <description>캠페인 유형별로 필수 입력 항목을 반드시 입력하도록 검증합니다. | KS-514
+Validation rule to enforce mandatory fields based on Campaign type. | KS-514</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(KOR_Contact_Status__c, &quot;Connection Successful&quot;),
+        ISBLANK(TEXT(KOR_Contact_Result__c))
+)</errorConditionFormula>
+    <errorDisplayField>KOR_Contact_Result__c</errorDisplayField>
+    <errorMessage>해당 정보를 입력해 주세요</errorMessage>
+</ValidationRule>

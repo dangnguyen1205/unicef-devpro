@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Campaign__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Choose DRTV Incoming Campaign | US051
+DRTV 인입 캠페인 선택 | US051</description>
+    <label>Campaign</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 AND (4 OR 5)) OR (2 AND 3)</booleanFilter>
+        <filterItems>
+            <field>Campaign.sescore__Channel__c</field>
+            <operation>equals</operation>
+            <value>DRTV, Telethon</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>F2F</value>
+        </filterItems>
+        <filterItems>
+            <field>Campaign.sescore__Channel__c</field>
+            <operation>equals</operation>
+            <value>Face 2 Face</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Name</field>
+            <operation>equals</operation>
+            <value>Partner Community User</value>
+        </filterItems>
+        <filterItems>
+            <field>$Profile.Name</field>
+            <operation>contains</operation>
+            <value>Admin, 시스템</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipLabel>Temp Pledges</relationshipLabel>
+    <relationshipName>Temp_Pledges_Campaign</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

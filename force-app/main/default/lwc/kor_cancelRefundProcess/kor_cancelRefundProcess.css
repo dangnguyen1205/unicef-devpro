@@ -1,0 +1,34 @@
+.flex-width {
+    flex: 1 1 0;
+}
+
+.custom-modal-body {
+    position: relative;
+}
+
+.custom-toast-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 10000;
+    text-align: center;
+    margin: 0 auto;
+    padding-left: 20%;
+}
+
+.custom-toast {
+    top: 90px;
+    position: fixed;
+}
+
+.custom-text-link {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.custom-modal__container {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    min-width: 20rem
+}

@@ -1,0 +1,31 @@
+<template>
+
+    <template lwc:if={isDifferent}>
+        <span class="slds-radio">
+            <input type="radio" id={fieldApiName} name={fieldApiName} value={record.Id} data-id={record.Id} lwc:ref="radioOption" onchange={notifyFieldValueSelected}/>
+            <label class="slds-radio__label" for={fieldApiName}>
+                <span class="slds-radio_faux"></span>
+                <!-- boolean -->
+                <span class={fieldValueClass} lwc:if={isBoolean}>
+                    <lightning-icon icon-name="utility:check" size="xx-small" lwc:if={fieldValue}></lightning-icon>
+                    <lightning-icon icon-name="utility:close" size="xx-small" lwc:else></lightning-icon>
+                </span>
+
+                <!-- others -->
+                <span class={fieldValueClass} lwc:else>{fieldValueDisplay}</span>
+            </label>
+        </span>
+    </template>
+    <template lwc:else>
+        <div class="slds-m-left_large">
+            <!-- boolean -->
+            <span class={fieldValueClass} lwc:if={isBoolean}>
+                <lightning-icon icon-name="utility:check" size="xx-small" lwc:if={fieldValue}></lightning-icon>
+                <lightning-icon icon-name="utility:close" size="xx-small" lwc:else></lightning-icon>
+            </span>
+
+            <!-- others -->
+            <span class={fieldValueClass} lwc:else>{fieldValueDisplay}</span>
+        </div>
+    </template>
+</template>

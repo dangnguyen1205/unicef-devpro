@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Excel_Uploaded__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether the certificate issuance request was created by Excel upload. | US034
+엑셀 업로드로 생성된 증명서 발급요청인지 여부를 표시합니다. | US034</description>
+    <label>Is Excel Uploaded</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

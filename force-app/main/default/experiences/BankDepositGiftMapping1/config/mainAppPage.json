@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "b5e10866-9038-4075-883a-7dc376cc63ce",
+  "headMarkup" : null,
+  "id" : "a95a3de1-ee73-4b8b-934f-0e002957759e",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : false,
+  "label" : "main",
+  "templateName" : "Service Community Template",
+  "type" : "appPage"
+}

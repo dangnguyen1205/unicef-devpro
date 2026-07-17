@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Contact_Result_Details__c</fullName>
+    <description>Manage the status of the Outbound consultation.</description>
+    <label>Contact Result Details</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes - High (Willingly)</fullName>
+                <default>false</default>
+                <label>Yes - High (Willingly)</label>
+            </value>
+            <value>
+                <fullName>Yes - Medium (Hesitantly)</fullName>
+                <default>false</default>
+                <label>Yes - Medium (Hesitantly)</label>
+            </value>
+            <value>
+                <fullName>Yes - Low (Reluctantly)</fullName>
+                <default>false</default>
+                <label>Yes - Low (Reluctantly)</label>
+            </value>
+            <value>
+                <fullName>No - High (Firmly)</fullName>
+                <default>false</default>
+                <label>No - High (Firmly)</label>
+            </value>
+            <value>
+                <fullName>No - Medium (Considering)</fullName>
+                <default>false</default>
+                <label>No - Medium (Considering)</label>
+            </value>
+            <value>
+                <fullName>No - Low (Apologetically)</fullName>
+                <default>false</default>
+                <label>No - Low (Apologetically)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

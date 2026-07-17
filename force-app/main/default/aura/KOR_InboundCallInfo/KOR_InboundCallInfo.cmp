@@ -1,0 +1,180 @@
+<!--
+ - Created by Tony on 2025-06-05.
+ -->
+
+<aura:component description="InboundCallInfo">
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    <aura:attribute name="callInfo" type="Object" />
+    <aura:attribute name="selCustNo" type="String" />
+    <aura:attribute name="answerYn" type="boolean" default="false" />
+    <aura:attribute name="caseId" type="String" />
+
+    <aura:registerEvent name="phoneEvent" type="c:KOR_SoftphoneToOwnEvent" />
+
+    <div class="slds-size_1-of-1 slds-grid slds-grid_vertical">
+        <div class="slds-col">
+            <aura:if isTrue="{! v.callInfo.callType == 'IB'}">
+                <aura:if isTrue="{! v.callInfo.contactList.length > 0}">
+                    <aura:iteration items="{!v.callInfo.contactList}" var="res" indexVar="i">
+                        <a href="javascript:void(0);" data-index="{!i}" onclick="{! c.fnRedirectToContact}" class="{! 'slds-box slds-box_x-small slds-box_link slds-media ' + (v.answerYn == true ? (v.selCustNo != res.Id ? 'custom-disabled' : '') : '')}" style="background-color: ghostwhite;" data-id="{!res.Id}">
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                    <lightning:icon iconName="utility:user" alternativeText="Utility image" />
+                                </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">Inbound Call</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '이름 : ' + res.Name}" /></li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + res.MobilePhone}" /></li>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                            <aura:if isTrue="{! v.callInfo.contactList.length > 1}">
+                                <div style="width: 40px" class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                    <lightning:button variant="brand" label="Case" title="Brand action" onclick="{! c.handleLinkToCase }" value="{!res.Id}"/>
+                                </div>
+                            </aura:if>
+                            
+                        </a>
+                    </aura:iteration>
+                    <aura:set attribute="else">
+                        <a href="javascript:void(0);" class="slds-box slds-box_x-small slds-media slds-box_link" onclick="{! c.fnRedirectToContact}" style="background-color: ghostwhite;">
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                            <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                <lightning:icon iconName="utility:question" alternativeText="Utility image" />
+                            </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">Inbound Call</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + v.callInfo.phone}" /></li>
+                                            <aura:if isTrue="{! v.callInfo.contactList.length == 0}">
+                                                <div align="center" style="color:red">"고객 정보 없음"</div>
+                                                <aura:set attribute="else">
+                                                    <div align="center" style="color:red">"중복 고객 존재"</div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                        </a>
+                    </aura:set>
+                </aura:if>
+            </aura:if>
+            <aura:if isTrue="{! v.callInfo.callType == 'OB'}">
+                <aura:if isTrue="{! v.callInfo.contactList.length > 0}">
+                    <aura:iteration items="{!v.callInfo.contactList}" var="res" indexVar="i">
+                        <a href="javascript:void(0);" data-index="{!i}" onclick="{! c.fnRedirectToContact}" class="{! 'slds-box slds-box_link slds-box_x-small slds-media ' + (v.answerYn == true ? (v.selCustNo != res.Id ? 'custom-disabled' : '') : '')}" style="background-color: ghostwhite;" data-id="{!res.Id}" >
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                    <lightning:icon iconName="utility:user" alternativeText="Utility image" />
+                                </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">Outbound Call</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '이름 : ' + res.Name}" /></li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + res.MobilePhone}" /></li>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                            <div style="width: 40px" class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                <lightning:button variant="brand" label="Case" title="Brand action" onclick="{! c.handleCreateCase }" value="{!res.Id}"/>
+                            </div>
+                        </a>
+                    </aura:iteration>
+                    <aura:set attribute="else">
+                        <a href="javascript:void(0);" class="slds-box slds-box_x-small slds-media slds-box_link" onclick="{! c.fnRedirectToContact}" style="background-color: ghostwhite;" >
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                            <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                <lightning:icon iconName="utility:question" alternativeText="Utility image" />
+                            </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">Outbound Call</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + v.callInfo.phone}" /></li>
+                                            <aura:if isTrue="{! v.callInfo.contactList.length == 0}">
+                                                <div align="center" style="color:red">"고객 정보 없음"</div>
+                                                <aura:set attribute="else">
+                                                    <div align="center" style="color:red">"중복 고객 존재"</div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                        </a>
+                    </aura:set>
+                </aura:if>
+            </aura:if>
+            <aura:if isTrue="{! v.callInfo.callType == 'Transfer'}">
+                <aura:if isTrue="{! v.callInfo.contactList.length > 0}">
+                    <aura:iteration items="{!v.callInfo.contactList}" var="res" indexVar="i">
+                        <a href="javascript:void(0);" data-index="{!i}" onclick="{! c.fnRedirectToContact}" class="{! 'slds-box slds-box_x-small slds-box_link slds-media ' + (v.answerYn == true ? (v.selCustNo != res.Id ? 'custom-disabled' : '') : '')}" style="background-color: ghostwhite;" data-id="{!res.Id}">
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                    <lightning:icon iconName="utility:change_owner" alternativeText="Utility image" />
+                                </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">호전환​</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '이름 : ' + res.Name}" /></li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + res.MobilePhone}" /></li>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                            <aura:if isTrue="{! v.callInfo.contactList.length > 1}">
+                                <div style="width: 40px" class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                                    <lightning:button variant="brand" label="Case" title="Brand action" onclick="{! c.handleLinkToCase }" value="{!res.Id}"/>
+                                </div>
+                            </aura:if>
+                            
+                        </a>
+                    </aura:iteration>
+                    <aura:set attribute="else">
+                        <a href="javascript:void(0);" class="slds-box slds-box_x-small slds-media slds-box_link" onclick="{! c.fnRedirectToContact}" style="background-color: ghostwhite;">
+                            <div class="slds-media__figure slds-media__figure_fixed-width slds-align_absolute-center slds-m-left_xx-small">
+                            <span class="slds-icon_container slds-icon-utility-knowledge_base">
+                                <lightning:icon iconName="utility:question" alternativeText="Utility image" />
+                            </span>
+                            </div>
+                            <div class="slds-media__body slds-border_left slds-p-around_xx-small">
+                                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                                    <lightning:layoutItem size="12">
+                                        <ul class="slds-p-left_large" style="list-style-type:disc;">
+                                            <li class="slds-item">호전환​</li>
+                                            <li class="slds-item"><lightning:formattedText value="{! '전화번호 : ' + v.callInfo.phone}" /></li>
+                                            <aura:if isTrue="{! v.callInfo.contactList.length == 0}">
+                                                <div align="center" style="color:red">"고객 정보 없음"</div>
+                                                <aura:set attribute="else">
+                                                    <div align="center" style="color:red">"중복 고객 존재"</div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </ul>
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </div>
+                        </a>
+                    </aura:set>
+                </aura:if>
+            </aura:if>
+        </div>
+    </div>
+</aura:component>

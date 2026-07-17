@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Country__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Country for each Account, used for data sharing | 87351</description>
+    <inlineHelpText>Country to which the Account belongs</inlineHelpText>
+    <label>Country</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Country_Values</valueSetName>
+    </valueSet>
+</CustomField>

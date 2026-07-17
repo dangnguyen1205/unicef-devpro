@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Sponsorship_Type__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>AS-IS : (GL_Code)&apos;후원 종류&apos; | US023</description>
+    <label>Sponsorship Type</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>KOR_Common_Code__c.KOR_Type__c</field>
+            <operation>equals</operation>
+            <value>후원 종류</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>KOR_Common_Code__c</referenceTo>
+    <relationshipLabel>Campaigns</relationshipLabel>
+    <relationshipName>Campaign_CommonCode_SponsorshipType</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

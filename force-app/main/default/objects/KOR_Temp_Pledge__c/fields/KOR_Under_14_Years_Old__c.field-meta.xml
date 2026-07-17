@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Under_14_Years_Old__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If you are a sponsor under 14 years of age, true | US054
+14세 미만의 후원자일 경우 참 | US054</description>
+    <label>Under 14 years old</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

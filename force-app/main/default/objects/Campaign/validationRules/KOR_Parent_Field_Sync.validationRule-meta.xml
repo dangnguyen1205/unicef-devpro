@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Parent_Field_Sync</fullName>
+    <active>true</active>
+    <description>캠페인 Level 2인 경우, 상위 캠페인과 Aim, 연도가 동일해야하며, 캠페인 Level 3인 경우 상위캠페인과 Aim, 연도, Objective가 동일해야 한다.</description>
+    <errorConditionFormula>IF( sescore__Campaign_Level__c = &apos;Level 2&apos;,
+			 OR( TEXT( Parent.sescore__Aim__c ) != TEXT( sescore__Aim__c ),
+							 TEXT( Parent.KOR_Year__c ) != TEXT( KOR_Year__c )),
+			 IF( sescore__Campaign_Level__c = &apos;Level 3&apos;,
+							 OR( TEXT( Parent.sescore__Aim__c ) != TEXT( sescore__Aim__c ),
+											 TEXT( Parent.Parent.sescore__Aim__c ) != TEXT( sescore__Aim__c ),
+											 TEXT( Parent.KOR_Year__c ) != TEXT( KOR_Year__c ),
+											 TEXT( Parent.Parent.KOR_Year__c ) != TEXT( KOR_Year__c ),
+											 TEXT( Parent.sescore__Campaign_Objective__c ) != TEXT( sescore__Campaign_Objective__c )
+										),
+							FALSE)
+			)</errorConditionFormula>
+    <errorMessage>If the campaign is Level 2, the Aim and Year must be the same as the parent campaign. If the campaign is Level 3, the Aim, Year, and Objective must be the same as the parent campaign.</errorMessage>
+</ValidationRule>

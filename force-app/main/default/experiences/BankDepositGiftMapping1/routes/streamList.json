@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "2b359464-612f-4739-affc-76139602a5ff",
+  "appPageId" : "a95a3de1-ee73-4b8b-934f-0e002957759e",
+  "configurationTags" : [ ],
+  "devName" : "Stream_List",
+  "id" : "c988a659-42d4-451a-8fd8-c94dc952e6f9",
+  "label" : "Stream List",
+  "routeType" : "list-0Fq",
+  "type" : "route",
+  "urlPrefix" : "streams"
+}

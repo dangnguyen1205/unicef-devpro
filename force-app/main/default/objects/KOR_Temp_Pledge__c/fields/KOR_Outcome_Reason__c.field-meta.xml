@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Outcome_Reason__c</fullName>
+    <description>Field for managing the purpose of calls when receiving sponsorship application calls or consultation calls from Temp Pledge | US054
+Temp Pledge에서 후원신청 전화나 상담업무 전화 왔을 때 통화 목적 관리하는 필드 | US054</description>
+    <label>Outcome Reason</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Call_Outcome__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Willing to Donate Regularly</fullName>
+                <default>false</default>
+                <label>Willing to Donate Regularly</label>
+            </value>
+            <value>
+                <fullName>Explained Need for Regular Donation</fullName>
+                <default>false</default>
+                <label>Explained Need for Regular Donation</label>
+            </value>
+            <value>
+                <fullName>Amount Adjustment</fullName>
+                <default>false</default>
+                <label>Amount Adjustment</label>
+            </value>
+            <value>
+                <fullName>Set Donation Period</fullName>
+                <default>false</default>
+                <label>Set Donation Period</label>
+            </value>
+            <value>
+                <fullName>Rewards</fullName>
+                <default>false</default>
+                <label>Rewards</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied with Payment Method</fullName>
+                <default>false</default>
+                <label>Dissatisfied with Payment Method</label>
+            </value>
+            <value>
+                <fullName>Unable to Set Period</fullName>
+                <default>false</default>
+                <label>Unable to Set Period</label>
+            </value>
+            <value>
+                <fullName>Cannot Specified (1:1 Partnership, etc.)</fullName>
+                <default>false</default>
+                <label>Cannot Specified (1:1 Partnership, etc.)</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied with Amount</fullName>
+                <default>false</default>
+                <label>Dissatisfied with Amount</label>
+            </value>
+            <value>
+                <fullName>Not Interested in Overseas Donation Only</fullName>
+                <default>false</default>
+                <label>Not Interested in Overseas Donation Only</label>
+            </value>
+            <value>
+                <fullName>Refused to Provide Personal Information</fullName>
+                <default>false</default>
+                <label>Refused to Provide Personal Information</label>
+            </value>
+            <value>
+                <fullName>Prefers Religious Organization</fullName>
+                <default>false</default>
+                <label>Prefers Religious Organization</label>
+            </value>
+            <value>
+                <fullName>No Valid Payment Method</fullName>
+                <default>false</default>
+                <label>No Valid Payment Method</label>
+            </value>
+            <value>
+                <fullName>Supporting Another Organization</fullName>
+                <default>false</default>
+                <label>Supporting Another Organization</label>
+            </value>
+            <value>
+                <fullName>Family Opposition</fullName>
+                <default>false</default>
+                <label>Family Opposition</label>
+            </value>
+            <value>
+                <fullName>Cannot Agree to Mandatory Terms</fullName>
+                <default>false</default>
+                <label>Cannot Agree to Mandatory Terms</label>
+            </value>
+            <value>
+                <fullName>Financial Burden (Elderly)</fullName>
+                <default>false</default>
+                <label>Financial Burden (Elderly)</label>
+            </value>
+            <value>
+                <fullName>Financial Burden (Low Income)</fullName>
+                <default>false</default>
+                <label>Financial Burden (Low Income)</label>
+            </value>
+            <value>
+                <fullName>Strong Temporary Refusal (Many Contacts)</fullName>
+                <default>false</default>
+                <label>Strong Temporary Refusal (Many Contacts)</label>
+            </value>
+            <value>
+                <fullName>Difficult to Reach by Phone</fullName>
+                <default>false</default>
+                <label>Difficult to Reach by Phone</label>
+            </value>
+            <value>
+                <fullName>Unable to Communicate</fullName>
+                <default>false</default>
+                <label>Unable to Communicate</label>
+            </value>
+            <value>
+                <fullName>Simple Refusal (No Further Persuasion)</fullName>
+                <default>false</default>
+                <label>Simple Refusal (No Further Persuasion)</label>
+            </value>
+            <value>
+                <fullName>Requested Scheduled Callback</fullName>
+                <default>false</default>
+                <label>Requested Scheduled Callback</label>
+            </value>
+            <value>
+                <fullName>No Response During Call</fullName>
+                <default>false</default>
+                <label>No Response During Call</label>
+            </value>
+            <value>
+                <fullName>Transfer to Headquarters</fullName>
+                <default>false</default>
+                <label>Transfer to Headquarters</label>
+            </value>
+            <value>
+                <fullName>Invalid Number</fullName>
+                <default>false</default>
+                <label>Invalid Number</label>
+            </value>
+            <value>
+                <fullName>Call Not Allowed by Customer</fullName>
+                <default>false</default>
+                <label>Call Not Allowed by Customer</label>
+            </value>
+            <value>
+                <fullName>Donor&apos;s Simple Inquiry (Same Day)</fullName>
+                <default>false</default>
+                <label>Donor&apos;s Simple Inquiry (Same Day)</label>
+            </value>
+            <value>
+                <fullName>No Response</fullName>
+                <default>false</default>
+                <label>No Response</label>
+            </value>
+            <value>
+                <fullName>Not Available</fullName>
+                <default>false</default>
+                <label>Not Available</label>
+            </value>
+            <value>
+                <fullName>Complaint (Ad/Operations)</fullName>
+                <default>false</default>
+                <label>Complaint (Ad/Operations)</label>
+            </value>
+            <value>
+                <fullName>Requested to Speak with Agent</fullName>
+                <default>false</default>
+                <label>Requested to Speak with Agent</label>
+            </value>
+            <value>
+                <fullName>Wrong Number</fullName>
+                <default>false</default>
+                <label>Wrong Number</label>
+            </value>
+            <value>
+                <fullName>Prank Call</fullName>
+                <default>false</default>
+                <label>Prank Call</label>
+            </value>
+            <value>
+                <fullName>Denied Making the Call</fullName>
+                <default>false</default>
+                <label>Denied Making the Call</label>
+            </value>
+            <value>
+                <fullName>On call</fullName>
+                <default>false</default>
+                <label>On call</label>
+            </value>
+            <value>
+                <fullName>Simple Inquiry from Existing Donor</fullName>
+                <default>false</default>
+                <label>Simple Inquiry from Existing Donor</label>
+            </value>
+            <value>
+                <fullName>Unable to Confirm</fullName>
+                <default>false</default>
+                <label>Unable to Confirm</label>
+            </value>
+            <value>
+                <fullName>Change/Confirm Information</fullName>
+                <default>false</default>
+                <label>Change/Confirm Information</label>
+            </value>
+            <value>
+                <fullName>Cancel Pledge</fullName>
+                <default>false</default>
+                <label>Cancel Pledge</label>
+            </value>
+            <value>
+                <fullName>Donation Receipt</fullName>
+                <default>false</default>
+                <label>Donation Receipt</label>
+            </value>
+            <value>
+                <fullName>Change/Confirm Amount</fullName>
+                <default>false</default>
+                <label>Change/Confirm Amount</label>
+            </value>
+            <value>
+                <fullName>Contact UNICEF Headquarters</fullName>
+                <default>false</default>
+                <label>Contact UNICEF Headquarters</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Call Failed (Outcall)</controllingFieldValue>
+            <valueName>Invalid Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Failed (Outcall)</controllingFieldValue>
+            <valueName>Call Not Allowed by Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Failed (Outcall)</controllingFieldValue>
+            <valueName>Not Available</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Failed (Outcall)</controllingFieldValue>
+            <valueName>On call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Call Failed (Outcall)</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Other)</controllingFieldValue>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Requested Scheduled Callback</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Donor&apos;s Simple Inquiry (Same Day)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>No Response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Complaint (Ad/Operations)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Requested to Speak with Agent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Wrong Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Prank Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Denied Making the Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Consultation Ended(Consultation Unavailable)</controllingFieldValue>
+            <valueName>Simple Inquiry from Existing Donor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <valueName>Willing to Donate Regularly</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <valueName>Explained Need for Regular Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <valueName>Amount Adjustment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <valueName>Set Donation Period</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation</controllingFieldValue>
+            <valueName>Rewards</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Dissatisfied with Payment Method</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Unable to Set Period</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Cannot Specified (1:1 Partnership, etc.)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Dissatisfied with Amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Not Interested in Overseas Donation Only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Refused to Provide Personal Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Prefers Religious Organization</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>No Valid Payment Method</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Supporting Another Organization</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Family Opposition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Cannot Agree to Mandatory Terms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Financial Burden (Elderly)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Financial Burden (Low Income)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Strong Temporary Refusal (Many Contacts)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Difficult to Reach by Phone</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Unable to Communicate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Simple Refusal (No Further Persuasion)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>No Response During Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>One-Off Donation</controllingFieldValue>
+            <controllingFieldValue>Sponsorship on hold</controllingFieldValue>
+            <controllingFieldValue>Consultation Ended(Inquiry)</controllingFieldValue>
+            <controllingFieldValue>Hang Up During Response</controllingFieldValue>
+            <valueName>Transfer to Headquarters</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Change/Confirm Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Cancel Pledge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Donation Receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Change/Confirm Amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Message to Phone Number</controllingFieldValue>
+            <controllingFieldValue>Phone Number Verbal Information</controllingFieldValue>
+            <controllingFieldValue>Request for Record Confirmation</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Contact UNICEF Headquarters</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Immediate Hang Up</controllingFieldValue>
+            <valueName>Unable to Confirm</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

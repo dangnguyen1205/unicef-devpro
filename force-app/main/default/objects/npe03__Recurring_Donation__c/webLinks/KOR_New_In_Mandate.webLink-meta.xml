@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_New_In_Mandate</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>New Pledge</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>/lightning/o/npe03__Recurring_Donation__c/new?
+&amp;defaultFieldValues=
+sescore__Mandate__c={!sescore__Mandate__c.Id},
+npe03__Contact__c={!sescore__Mandate__c.sescore__ContactId__c},
+npsp__PaymentMethod__c={!sescore__Mandate__c.sescore__Payment_Method__c}</url>
+</WebLink>

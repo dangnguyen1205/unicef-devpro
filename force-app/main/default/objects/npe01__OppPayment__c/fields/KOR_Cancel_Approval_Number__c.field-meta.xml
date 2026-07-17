@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Cancel_Approval_Number__c</fullName>
+    <description>If the payment method for payment is &apos;Card&apos; or &apos;Naver Pay&apos;, Cancel Approval Number is stored. | US024
+Payment의 결제수단이 &apos;신용카드&apos;나 &apos;네이버페이&apos;인 경우, 취소 승인 번호를 정보 저장합니다. | US024</description>
+    <externalId>false</externalId>
+    <inlineHelpText>NHN KCP - 부분취소 고유번호(mod_pcan_seq_no), 네이버페이 - 취소 결제 번호(payHistId)</inlineHelpText>
+    <label>Cancel Approval Number</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

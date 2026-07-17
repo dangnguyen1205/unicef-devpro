@@ -1,0 +1,275 @@
+<!--
+ - Created by Tony on 2025-06-05.
+ -->
+
+<!--
+Copyright 2016 salesforce.com, inc. All rights reserved.
+
+Use of this software is subject to the salesforce.com Developerforce Terms of Use and other applicable terms that salesforce.com may make available, as may be amended from time to time. You may not decompile, reverse engineer, disassemble, attempt to derive the source code of, decrypt, modify, or create derivative works of this software, updates thereto, or any part thereof. You may not use the software to engage in any development activity that infringes the rights of a third party, including that which interferes with, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of salesforce.com or any third party.
+
+WITHOUT LIMITING THE GENERALITY OF THE FOREGOING, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL SALESFORCE.COM HAVE ANY LIABILITY FOR ANY DAMAGES, INCLUDING BUT NOT LIMITED TO, DIRECT, INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON LOST PROFITS, DATA OR USE, IN CONNECTION WITH THE SOFTWARE, HOWEVER CAUSED AND, WHETHER IN CONTRACT, TORT OR UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+-->
+
+<aura:component implements="c:KOR_Panel,flexipage:availableForAllPageTypes" access="global" controller="KOR_SoftphoneController">
+    <aura:html tag="style">
+        .slds-scope .slds-radio_button {
+        width : 82px;
+        }
+
+        .slds-scope .slds-radio_button__label {
+        display: flex;
+        justify-content: center;
+        align-content: center;
+        align-items: center;
+        margin: auto;
+        }
+    </aura:html>
+
+    <ltng:require scripts="{!$Resource.MetaHubCTILib + '/jquery_3_4_1.js'}" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+
+    <!--agent status setup -->
+    <aura:attribute name="presenceList" type="List" default="[
+          {'label' : '후처리'  , 'value' : 'NotReady'}
+        , {'label' : '대기', 'value' : 'Inbound'}
+        , {'label' : 'OUT', 'value' : 'Outbound'}
+        , {'label' : '휴식'  , 'value' : 'Rest'}
+        , {'label' : '식사'  , 'value' : 'Lunch'}
+        , {'label' : '코칭'  , 'value' : 'Meeting'}
+        , {'label' : '교육'  , 'value' : 'Seminar'}
+        , {'label' : '식사'  , 'value' : 'Etc'}
+    ]"/>
+    <aura:attribute name="agentStatus" type="String" default="Outbound" />
+    <aura:attribute name="previousStatus" type="String" default="Outbound" />
+    <aura:attribute name="omniStatus" type="Map"/>
+    <aura:attribute name="omniPreviousStatus" type="String"/>
+    <aura:attribute name="objCont" type="Object" />
+
+    <aura:attribute name="showtel" type="String" default="15778808" />
+
+    <aura:attribute name="answerYn" type="boolean" default="false" />
+    <aura:attribute name="reckey" type="String" default="" />
+
+
+    <!-- CTI 에서 넘어온 Call 정보 -->
+    <aura:attribute name="ctiCallInfo" type="Object" />
+
+    <!-- 스크린 팝 case id -->
+    <aura:attribute name="caseId" type="String" />
+
+    <!--사용자 정보-->
+    <aura:attribute name="ctiId" type="String" />
+    <aura:attribute name="internalPhoneNo" type="String" />
+    <aura:attribute name="txNumber" type="Integer" />
+
+    <!--dial pad 관련-->
+    <aura:attribute name="callDisabled" type="Boolean" default="false" description="when True, Call button is disabled"/>
+
+    <!--ars panel 관련-->
+    <aura:attribute name="showArsPanel" type="Boolean" default="false"/>
+
+    <!-- 메인 패널 관련-->
+    <aura:attribute name="statusMsg" type="String" default="" description="message that is shown on the screen"/>
+    <aura:attribute name="callStatus" type="String" default="READY" />
+    <aura:handler event="c:KOR_CtiReceiveEvent" action="{!c.fnReceiveCtiEvent}"/>
+
+    <!--조회 관련-->
+    <aura:attribute name="inputValue" type="String" description="Value of the input field, can be phone number of search term"/>
+
+    <aura:registerEvent name="callLcEvent" type="c:KOR_SoftphoneToLcEvent"/>
+
+    <!-- DOM to Lightning component Event -->
+    <aura:registerEvent name="softphoneToVfEvent" type="c:KOR_SoftphoneToVfEvent" />
+    <aura:handler name="phoneEvent" action="{!c.fnPhoneEvent}" event="c:KOR_SoftphoneToOwnEvent"/>
+    <aura:registerEvent name="phoneEvent" type="c:KOR_SoftphoneToOwnEvent" />
+
+    <!-- 콜 정보 display 패널 -->
+    <aura:attribute name="callInfo" type="Aura.Component" />
+
+    <aura:attribute name="showReceiveBtn" type="boolean" default="true" />
+    <aura:attribute name="showLogoutBtn" type="boolean" default="false" />
+    <aura:attribute name="disableBtn" type="Boolean" default="false"/>
+
+    <aura:attribute name="coldBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="warmBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="holdBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="recordBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="ivrSsnBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="ivrAccountBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="ivrReturnBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="ivrBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="transferBtnDisabled" type="boolean" default="true" />
+    <aura:attribute name="isHold" type="boolean" default="true" />
+    <aura:attribute name="isRecord" type="boolean" default="true" />
+    <aura:attribute name="isShowTxBtn" type="boolean" default="false" />
+    <aura:attribute name="showTransfer" type="boolean" default="false" />
+    <aura:attribute name="callId" type="String" default="" />
+
+    <aura:attribute name="isShowTxCancel" type="Boolean" default="false"/>
+    <aura:attribute name="isShowTxComplete" type="Boolean" default="false"/>
+    <aura:attribute name="isShowTxToggle" type="Boolean" default="false"/>
+    <aura:attribute name="isShowTx3Connect" type="Boolean" default="false"/>
+    
+
+    <div class="slds-panel" style="border-radius:0; "><!--height:455px;-->
+
+        <div class="slds-grid slds-p-top_small slds-p-horizontal_small">
+            <lightning:omniToolkitAPI aura:id="omniToolkit" />
+            <lightning:select name="selOmni" disabled="{!v.disableBtn}" aura:id="selOmni" value="{!v.agentStatus}" variant="label-hidden" class="nolabel cti-status" onchange="{! c.fnStatusChange }" >
+                <aura:iteration items="{!v.presenceList}" var="item">
+                    <option text="{!item.label}" value="{!item.value}"/>
+                </aura:iteration>
+            </lightning:select>
+            <div style="margin:auto">
+                ID : {!v.ctiId} / 내선번호 : {!v.internalPhoneNo}
+            </div>  
+        </div>
+        <div class="slds-grid slds-p-top_small slds-p-horizontal_small">
+            <div class="slds-col slds-has-flexi-truncate slds-size_3-of-5">
+                <ui:inputText class="slds-input slds-col--padded placeHolderText slds-p-horizontal_small" aura:id="keyboardInput" value="{!v.inputValue}" keyup="{!c.handleKeyUp}" placeholder="Outbound 번호 입력" />
+            </div>
+            <div class="slds-col slds-has-flexi-truncate slds-size_2-of-5 slds-m-left_xx-small" style="text-align: center;">
+                <!-- <lightning:buttonIcon iconName="utility:apps" disabled="true" variant="border-filled" size="large" class="{! 'slds-m-horizontal_xx-small slds-button slds-button_icon ' + (v.showDialPad ? 'slds-button_icon-inverse button-inv slds-button_icon-border-inverse': 'slds-button_icon slds-button_icon-border custom-dialpad-white')}" onclick="{!c.toggleDialPad}" /> -->
+                <lightning:button  class="slds-button slds-button--brand" aura:id="callButton" label="걸기" disabled="{!v.callDisabled}" iconName="utility:call" onclick="{! c.outBoundDialing}"/>
+                <!-- <lightning:button label="Mock IB" iconName="utility:call" onclick="{! c.fnTest}"/> -->
+                
+            </div>
+        </div>
+
+        <div class="slds-grid slds-m-horizontal_small slds-m-top_x-small slds-button-group slds-align_absolute-center" role="group" style="margin-left: var(--lwc-spacingSmall,0.75rem);">
+            <button disabled="{!v.transferBtnDisabled}" id="transfer" name="transfer" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnTransfer}" data-calltype="transfer" title="호전환">호전환</button>
+            <button disabled="{!v.ivrBtnDisabled}" id="ivr" name="ivr" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnArsClick}" data-calltype="ars" title="ARS연결​">ARS연결​</button>
+            <button disabled="{!v.holdBtnDisabled}" id="hold" name="hold" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnHold}" data-calltype="hold" title="홀드">{! (v.isHold ? '홀드' : '해제')}</button>
+            <button disabled="{!v.recordBtnDisabled}" id="record" name="record" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnRecord}" data-calltype="record" title="부분녹취시작">{! (v.isRecord ? '부분녹취 시작' : '부분녹취 종료')}</button>
+        </div>
+
+        <aura:if isTrue="{!v.showTransfer}"> 
+            <div class="slds-box slds-m-around_x-small custom-contents">
+                <div class="slds-grid slds-wrap slds-gutters slds-align_absolute-center">
+
+                    <div class="slds-col col-phone">
+                        <lightning:input type="text" name="txNumber" variant="label-hidden" placeholder="전화번호 입력해 주세요" value="{!v.txNumber}" class="tx-number"/>
+                    </div>
+
+                    <aura:if isTrue="{!v.isShowTxBtn}">
+                        <aura:if isTrue="{!v.isShowTxCancel}">
+                            <div class="slds-col col-phone">
+                                <button id="TxCancel" name="TxCancel" class="slds-button slds-button_neutral"
+                                        onclick="{!c.transferCancel}" data-calltype="transferCancel" title="전환취소">
+                                    전환취소
+                                </button>
+                            </div>
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.isShowTxComplete}">
+                            <div class="slds-col col-phone">
+                                <button id="TxComplete" name="TxComplete" class="slds-button slds-button_neutral"
+                                        onclick="{!c.transferComplete}" data-calltype="transferComplete" title="전환완료">
+                                    전환완료
+                                </button>
+                            </div>
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.isShowTxToggle}">
+                            <div class="slds-col col-phone">
+                                <button id="TxToggle" name="TxToggle" class="slds-button slds-button_neutral"
+                                        onclick="{!c.transferToggle}" data-calltype="transferToggle" title="화자전환">
+                                    화자전환
+                                </button>
+                            </div>
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.isShowTx3Connect}">
+                            <div class="slds-col col-phone">
+                                <button id="Tx3Connect" name="Tx3Connect" class="slds-button slds-button_neutral"
+                                        onclick="{!c.transfer3Connect}" data-calltype="transfer3Connect" title="3자통화">
+                                    3자통화
+                                </button>
+                            </div>
+                        </aura:if>
+
+                        <aura:set attribute="else">
+                            <!-- <div class="slds-col col-phone">
+                                <button disabled="{!v.coldBtnDisabled}" id="cold" name="transferCold" class="slds-button slds-button_neutral" onclick="{!c.transferCold}" data-calltype="transfercold" title="Cold호전환">Cold</button>
+                            </div> -->
+
+                            <div class="slds-col col-phone">
+                                <button disabled="{!v.warmBtnDisabled}" id="warm" name="transferWarm" class="slds-button slds-button_neutral" onclick="{!c.transferWarm}" data-calltype="transferwarm" title="Warm호전환">Warm</button>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </div>
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{! v.showArsPanel}">
+            <div class="slds-box slds-m-around_x-small custom-contents">
+                <div style="margin:auto;width:150px;padding-top:40px">
+                    <button disabled="{!v.ivrSsnBtnDisabled}" id="ivrSsn" name="ivrSsn" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fniIvrSsn}" data-calltype="ivrSsn" title="주민번호받기">주민번호받기</button><br/><br/>
+                    <button disabled="{!v.ivrAccountBtnDisabled}" id="ivrAccount" name="ivrAccount" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnIvrAccount}" data-calltype="ivrAccount" title="계좌번호받기">계좌번호받기</button><br/><br/>
+                    <button disabled="{!v.ivrReturnBtnDisabled}" id="ivrReturn" name="ivrReturn" class="slds-button slds-button_neutral customsize_btn" onclick="{!c.fnIvrReturn}" data-calltype="ivrReturn" title="IVR전환취소">IVR전환취소 </button>
+                </div>
+            </div>
+        </aura:if>
+
+        <!--  Main section: Message, search results or dialpad  -->
+        <aura:if isTrue="{! and(v.showTransfer == false, v.showArsPanel == false)}">
+
+            <div class="slds-box slds-m-around_x-small custom-contents slds-scrollable_y">
+                <lightning:layout verticalAlign="stretch" multipleRows="true" class="custom-layout-body">
+                    <lightning:layoutItem size="12">
+                        <aura:if isTrue="{! v.callStatus == 'CALL'}" >
+                            {! v.callInfo}
+                        </aura:if>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </aura:if>
+        <aura:if isTrue="{! v.callStatus == 'CALL'}" >
+            <div class="slds-grid slds-grid_align-end slds-p-horizontal_x-small">
+                <aura:if isTrue="{! v.answerYn}">
+                    <c:KOR_Ticker aura:id="tickerCmp"/>
+                </aura:if>
+                <lightning:layout verticalAlign="stretch" multipleRows="true">
+                    <lightning:layoutItem size="12">
+                        <div class="slds-grid slds-wrap slds-align_absolute-center">
+                            <div class="slds-size_1-of-2">
+                                <div id="div-call_receive" name="callButtons" class="{! 'button-container ' + (v.answerYn == true ? 'custom-disabled' : '')}" title="받기">
+                                    <a href="#" onclick="{! c.fnCallReceive}" data-type="call_receive"></a>
+                                    <img src="/resource/SoftphoneIcon/call_receive.png"/>
+                                </div>
+                            </div>
+
+                            <div class="slds-size_1-of-2">
+                                <div id="div-call_reject" name="callButtons" class="button-container" title="끊기">
+                                    <a href="#" onclick="{! c.fnCallReject}" data-type="call_reject"></a>
+                                    <img src="/resource/SoftphoneIcon/call_reject.png"/>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+            <aura:set attribute="else">
+                <div class="slds-grid">
+                    <div class="slds-col slds-text-title slds-p-left_x-small">
+                            <lightning:button label="로그아웃" iconName="utility:logout" iconPosition="left"  variant="destructive" onclick="{! c.fnClickLogOut }"/>
+                    </div>
+                    <aura:if isTrue="{! v.showLogoutBtn}">
+                        <div class="slds-button-group">
+                            <lightning:button aura:id="logout_confirm" label="확인" onclick="{! c.fnLogOut }"/>
+                            <lightning:button aura:id="logout_cancel" label="취소" onclick="{! c.fnLogOut }"/>
+                        </div>
+                    </aura:if>
+                    <div class="slds-col slds-p-horizontal_small">
+                        <div class="slds-float_right">
+                            Version : 1.0.00.000
+                        </div>
+                    </div>
+                </div>
+            </aura:set>
+        </aura:if>
+
+    </div>
+</aura:component>

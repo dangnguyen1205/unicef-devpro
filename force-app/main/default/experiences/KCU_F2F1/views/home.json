@@ -1,0 +1,96 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "52ff078d-653f-4d85-b79a-530108f6f131",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "c92fa63c-ebba-4670-9ccb-fd314a79870a",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : false,
+        "filterName" : "In_Progress_F2F",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "KOR_Temp_Pledge__c",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "02e00999-9943-4e68-9d15-3608214ea740",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "height" : "485",
+        "id" : "CompanyPerformanceDashboard"
+      },
+      "componentName" : "runtime_sales_prm:dashboardWrapper",
+      "id" : "58f61184-21d8-4a73-bbd3-80b2a71b0f3f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d9ac4445-fa27-404e-ab16-c63d8403bb08",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "listViewIdForNavigation" : "AllOpenLeads",
+        "navigateToListView" : true,
+        "pageSize" : 5,
+        "sortBy" : "CreatedDate",
+        "title" : "Lead Inbox"
+      },
+      "componentName" : "forceCommunity:leadInbox",
+      "id" : "acbc7265-1c1e-4e0a-a568-43925d50346d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "runtime_sales_prm:channelProgramDetailsWrapper",
+      "id" : "c987ea27-56e8-4e4a-8cf6-a31d91601fba",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2e927ef9-2806-4841-9635-4ad1622a73aa",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "1958ea9f-b1b3-43b0-8b3a-0cd967f7fb1b",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "b25ce5a4-027d-42c3-9721-dee542af2cc1",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ca4063ae-55c4-4d9c-a28a-aeadaef3c314",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

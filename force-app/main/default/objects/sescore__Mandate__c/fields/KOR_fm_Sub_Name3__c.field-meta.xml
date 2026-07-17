@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Sub_Name3__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISBLANK(KOR_Bank_Card_Name__r.Name),
+			 Name &amp; &quot; &quot; &amp; CASE( TEXT(sescore__Payment_Method__c), &apos;CMS&apos;, &apos;자동이체&apos;, &apos;Card&apos;, &apos;신용카드&apos;, &apos;Naver Pay&apos;, &apos;네이버페이&apos;, &apos;Giro&apos;, &apos;지로&apos;, &apos;ATS&apos;, &apos;ATS&apos;, &apos;&apos;)  ,
+			 Name &amp; &quot; &quot; &amp; CASE( TEXT(sescore__Payment_Method__c), &apos;CMS&apos;, &apos;자동이체&apos;, &apos;Card&apos;, &apos;신용카드&apos;, &apos;Naver Pay&apos;, &apos;네이버페이&apos;, &apos;Giro&apos;, &apos;지로&apos;, &apos;ATS&apos;, &apos;ATS&apos;, &apos;&apos;)  &amp; &quot;_&quot; &amp; KOR_Bank_Card_Name__r.Name )</formula>
+    <label>Sub Name3</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Utm_Code__c</fullName>
+    <description>Stores all UTM parameters. | US012
+UTM 전체 파라미터를 저장합니다. | US012
+UTM code = GA code</description>
+    <label>UTM Code</label>
+    <length>131072</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

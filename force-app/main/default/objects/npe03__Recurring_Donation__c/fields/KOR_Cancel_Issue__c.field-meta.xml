@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Cancel_Issue__c</fullName>
+    <label>Cancel Issue</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>가이드스타</fullName>
+                <default>false</default>
+                <label>가이드스타</label>
+            </value>
+            <value>
+                <fullName>기타(직원 월급)</fullName>
+                <default>false</default>
+                <label>기타(직원 월급)</label>
+            </value>
+            <value>
+                <fullName>기타_투명성/신뢰도 하락</fullName>
+                <default>false</default>
+                <label>기타_투명성/신뢰도 하락</label>
+            </value>
+            <value>
+                <fullName>동성애 지지</fullName>
+                <default>false</default>
+                <label>동성애 지지</label>
+            </value>
+            <value>
+                <fullName>미디어-WHO 이슈</fullName>
+                <default>false</default>
+                <label>미디어-WHO 이슈</label>
+            </value>
+            <value>
+                <fullName>미디어-러셀총재 이슈</fullName>
+                <default>false</default>
+                <label>미디어-러셀총재 이슈</label>
+            </value>
+            <value>
+                <fullName>미디어_새희망씨앗</fullName>
+                <default>false</default>
+                <label>미디어_새희망씨앗</label>
+            </value>
+            <value>
+                <fullName>미디어_어금니아빠</fullName>
+                <default>false</default>
+                <label>미디어_어금니아빠</label>
+            </value>
+            <value>
+                <fullName>미디어_영국차장이슈</fullName>
+                <default>false</default>
+                <label>미디어_영국차장이슈</label>
+            </value>
+            <value>
+                <fullName>미디어_옥스팜</fullName>
+                <default>false</default>
+                <label>미디어_옥스팜</label>
+            </value>
+            <value>
+                <fullName>미디어_한겨레/뉴스타파</fullName>
+                <default>false</default>
+                <label>미디어_한겨레/뉴스타파</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

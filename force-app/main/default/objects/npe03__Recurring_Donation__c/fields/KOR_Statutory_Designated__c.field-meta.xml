@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Statutory_Designated__c</fullName>
+    <description>Enter whether the Pledge is Statutory, Designated, or Statutory+Designated. This field will be updated based on the Campaign field. | US012
+Pledge가 법정, 지정, 법정+지정인지 입력됩니다. 이 필드는 캠페인 필드 기준으로 업데이트 됩니다. | US012</description>
+    <label>Statutory/Designated</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Statutory_Designated_in_Campaign</valueSetName>
+    </valueSet>
+</CustomField>

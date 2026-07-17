@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_RequestEmail_Email</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND( OR(ISNEW(), ISCHANGED(KOR_Email__c), ISCHANGED(KOR_Request_Email__c)), KOR_Request_Email__c = TRUE),
+			ISBLANK( KOR_Email__c ),
+			FALSE)</errorConditionFormula>
+    <errorDisplayField>KOR_Email__c</errorDisplayField>
+    <errorMessage>If Request Email is checked, please enter Email.</errorMessage>
+</ValidationRule>

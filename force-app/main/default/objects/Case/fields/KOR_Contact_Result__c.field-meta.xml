@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Contact_Result__c</fullName>
+    <description>TM Outbound 상담유형의 상담결과입니다.
+This is the consultation result of the TM Outbound consultation type.</description>
+    <label>Contact Result</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Donation Successful</fullName>
+                <default>false</default>
+                <label>Donation Successful</label>
+            </value>
+            <value>
+                <fullName>Donation Refused - Cancellation</fullName>
+                <default>false</default>
+                <label>Donation Refused - Cancellation</label>
+            </value>
+            <value>
+                <fullName>Donation Successful - Web Signup</fullName>
+                <default>false</default>
+                <label>Donation Successful - Web Signup</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Donation Refused - Rejected</fullName>
+                <default>false</default>
+                <label>Donation Refused - Rejected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

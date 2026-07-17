@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Immediate_CMS_Evidence_Path__c</fullName>
+    <description>When the payment method is &apos;CMS&apos;, if you register immediate payment in Hyosung CMS, the &apos;Imeediate CMS Evidence Path&apos; is managed. | US027
+결제수단이 &apos;CMS&apos;일 때, 효성CMS에 즉시결제를 등록한 경우 &apos;즉시결제 증빙파일 PATH&apos;를 관리합니다. | US027</description>
+    <externalId>false</externalId>
+    <label>Immediate CMS Evidence Path</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

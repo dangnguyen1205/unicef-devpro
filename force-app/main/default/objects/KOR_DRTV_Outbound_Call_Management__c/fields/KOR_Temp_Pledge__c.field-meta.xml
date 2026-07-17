@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Temp_Pledge__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Check the temp Pledge information in Outcall Management. | US054
+아웃콜 관리에서 임시 Pledge 정보를 확인한다. | US054</description>
+    <label>Temp Pledge</label>
+    <referenceTo>KOR_Temp_Pledge__c</referenceTo>
+    <relationshipLabel>DRTV Outbound Call Management</relationshipLabel>
+    <relationshipName>DRTV_Outbound_Call_Management</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

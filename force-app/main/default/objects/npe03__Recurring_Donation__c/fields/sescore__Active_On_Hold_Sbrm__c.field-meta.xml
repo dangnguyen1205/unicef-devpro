@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Active_On_Hold_Sbrm__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The &quot;Active On Hold&quot; formula returns true if today&apos;s date is greater than or equal to the &quot;On Hold Date&quot;; otherwise, it returns false | 177416</description>
+    <formula>TODAY() &gt;= sescore__On_Hold_Date_Sbrm__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>The &quot;Active On Hold&quot; formula returns true if today&apos;s date is greater than or equal to the &quot;On Hold Date&quot;; otherwise, it returns false</inlineHelpText>
+    <label>Active On Hold</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

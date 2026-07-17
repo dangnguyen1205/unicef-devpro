@@ -1,0 +1,120 @@
+<template>
+    <div class="slds-is-relative">
+        <template if:true={isShowSpinner}>
+            <lightning-spinner size="x-small"></lightning-spinner>
+        </template>
+        <!-- <lightning-modal size="large"> -->
+            
+            <lightning-modal-header label={componentSubTitle} ></lightning-modal-header>
+            <lightning-modal-body style="height:600px !important;"> 
+                <template if:false={isExcelDataExist}>
+                    <div class="slds-align_absolute-center">
+                        매칭 기부 후원금 엑셀 파일을 업로드해 주세요.
+                    </div>
+                </template>
+                <template if:true={isExcelDataExist}>
+                    <div>
+                        <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_warning" role="alert" lwc:ref="alertContainer">
+                            <span class="slds-assistive-text">{alertType}</span>
+                            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="Description of icon when needed">
+                                <lightning-icon icon-name={alertIconType} variant="inverse" size="x-small"></lightning-icon>
+                            </span>
+                            <h2>
+                                <p style="font-weight: bold;">{alertMessage}</p>
+                            </h2>
+                            <button class="slds-button slds-button_icon slds-notify__close slds-button_icon-inverse" title="Close" onclick={fnCancel}>
+                                <lightning-icon icon-name="utility:close" variant="inverse" size="x-small"></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            
+                        </div> 
+
+                        <div class="custom-scrollarea slds-scrollable" style="height:500px !important;">
+                            <table id="main_table" class="slds-table slds-table_bordered slds-table_col-bordered" width="100%">
+                                <thead>
+                                    <tr class="slds-line-height_reset" >
+                                        <th scope="col">번호</th>
+                                        <th scope="col">결과</th>
+                                        <th scope="col">결과상세</th>
+                                        <th scope="col">후원자ID</th>
+                                        <th scope="col">신청자명</th>
+                                        <th scope="col">주민번호</th>
+                                        <th scope="col">신청자주소</th>
+                                        <th scope="col">수신자명</th>
+                                        <th scope="col">수신자주소</th>
+                                        <th scope="col">우편번호</th>
+                                        <th scope="col">전자메일</th>
+                                        <th scope="col">팩스번호</th>
+                                        <th scope="col">납부일자</th>
+                                        <th scope="col">후원금액</th>
+                                        <th scope="col">지정/법정</th>
+                                        <th scope="col">우편</th>
+                                        <th scope="col">이메일</th>
+                                        <th scope="col">팩스</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={listExcelData} for:item="data">
+                                        <tr key={data.idx}>
+                                            <td>{data.idx}</td>
+                                            <td>{data.result}</td>
+                                            <td>
+                                                <template iterator:it={data.resultDetail}>
+                                                    <p key={it.value} style="color:red;">&nbsp;●&nbsp;{it.value}</p>
+                                                </template>
+                                            </td>
+                                            <td>{data.contactId}</td>
+                                            <td>{data.applicantName}</td>
+                                            <td>{data.donorRegNo}</td>
+                                            <td>{data.address}</td>
+                                            <td>{data.recipientName}</td>
+                                            <td>{data.recipientAddress}</td>
+                                            <td>{data.zipCode}</td>
+                                            <td>{data.email}</td>
+                                            <td>{data.fax}</td>
+                                            <td>{data.donationCloseDate}</td>
+                                            <td>{data.donationAmount}</td>
+                                            <td>{data.isStatutory}</td>
+                                            <td>{data.requestDM}</td>
+                                            <td>{data.requestEmail}</td>
+                                            <td>{data.requestFax}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </template> 
+            </lightning-modal-body>
+            <lightning-modal-footer>
+                <!-- <div class="slds-float_right"> -->
+                    <ul class="slds-button-group-list">
+                        <li>
+                            <lightning-button label="양식 다운로드" onclick={handleTemplateFileDownload}></lightning-button>
+                        </li>
+                        <li>
+                            <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-file-selector slds-file-selector_files">
+                                        <input  id="excelFileUploader"
+                                                type="file"
+                                                lwc:ref="excelFileUploader"
+                                                accept={strAcceptedFormats}
+                                                onclick={handleExcelUploadClick}
+                                                onchange={handleUploadFinished}
+                                                class="slds-file-selector__input slds-assistive-text"/>
+                                        <label class="slds-file-selector__body" for="excelFileUploader" id="file-selector-secondary-label">
+                                            <span class="slds-button slds-button_brand">
+                                                업로드
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                <!-- </div> -->
+            </lightning-modal-footer>
+        <!-- </lightning-modal> -->
+    </div>
+</template>

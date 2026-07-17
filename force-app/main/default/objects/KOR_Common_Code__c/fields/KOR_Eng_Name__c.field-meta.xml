@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Eng_Name__c</fullName>
+    <description>A field for managing the English name of the sponsorship type. | US073
+후원종류의 영문명을 관리하기 위한 목적의 필드 (영문 증명서 출력 목적, 다른 공통코드 확장 사용 가능) | US073</description>
+    <externalId>false</externalId>
+    <label>English Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

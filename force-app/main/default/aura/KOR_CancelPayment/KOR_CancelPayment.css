@@ -1,0 +1,42 @@
+/************************************************************************************
+ * File Name   		: 
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-15
+ * Tester	  		: 
+ * Description 		: 
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-15        sj.Kang            Create
+ * **********************************************************************************/
+
+.THIS .slds-form-element_horizontal{
+    margin-bottom : 0px !important;
+}
+
+.THIS.divContent {
+    height : 43rem;
+    max-height : 43rem;
+    overflow-y: auto !important
+}
+
+.THIS.divContent > div{
+    padding : 10px;
+}
+
+
+.THIS .divContentDetail {
+    margin: 0rem 0.8rem 0;
+    box-shadow: 0 2px 4px 4px rgba(0,0,0,.16);
+    border-radius: var(--lwc-borderRadiusMedium);
+    padding: 1rem 1rem;
+    height: 37rem;
+}
+
+
+.THIS .cuCheckModalCSS{
+    width: 52rem;
+    box-shadow: 0 2px 4px 4px rgba(0,0,0,.16);
+    border-radius: var(--lwc-borderRadiusMedium);
+}

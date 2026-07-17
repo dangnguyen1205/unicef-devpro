@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "1e3e0aa8-4db2-424d-a7af-14a0fdfa15ca",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "View_Voucher_List",
+  "id" : "4212dd63-1c9c-4080-ab6e-cf95dfad0655",
+  "label" : "View Vouchers",
+  "routeType" : "voucher-list",
+  "type" : "route",
+  "urlPrefix" : "voucher-list"
+}

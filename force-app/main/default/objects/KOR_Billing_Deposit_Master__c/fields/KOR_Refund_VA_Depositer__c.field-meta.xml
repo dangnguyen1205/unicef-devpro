@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Refund_VA_Depositer__c</fullName>
+    <description>환불받을 계좌의 예금주명을 입력합니다.
+Enter the account holder’s name of the account to receive the refund.</description>
+    <externalId>false</externalId>
+    <label>Refund VA Depositer</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Consultation_Type_5__c</fullName>
+    <description>This is the Consultation Type 5 of the TM Inbound consultation type.</description>
+    <label>Consultation Type 5</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Consultation_Type_4__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Maintain Existing Donation</fullName>
+                <default>false</default>
+                <label>Maintain Existing Donation</label>
+            </value>
+            <value>
+                <fullName>Temporary Suspension</fullName>
+                <default>false</default>
+                <label>Temporary Suspension</label>
+            </value>
+            <value>
+                <fullName>Set Period</fullName>
+                <default>false</default>
+                <label>Set Period</label>
+            </value>
+            <value>
+                <fullName>Personal Reason (Refused to Disclose Reason)</fullName>
+                <default>false</default>
+                <label>Personal Reason (Refused to Disclose Reason)</label>
+            </value>
+            <value>
+                <fullName>Financial Burden</fullName>
+                <default>false</default>
+                <label>Financial Burden</label>
+            </value>
+            <value>
+                <fullName>Military Service or Relocation Abroad</fullName>
+                <default>false</default>
+                <label>Military Service or Relocation Abroad</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Supporting Another Organization</fullName>
+                <default>false</default>
+                <label>Supporting Another Organization</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Inquiry</fullName>
+                <default>false</default>
+                <label>Inquiry</label>
+            </value>
+            <value>
+                <fullName>Application Completed</fullName>
+                <default>false</default>
+                <label>Application Completed</label>
+            </value>
+            <value>
+                <fullName>Name change</fullName>
+                <default>false</default>
+                <label>Name change</label>
+            </value>
+            <value>
+                <fullName>Year-end Additional Donation Campaign</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Year-end Additional Donation Campaign</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <valueName>Maintain Existing Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <valueName>Temporary Suspension</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <valueName>Set Period</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Personal Reason (Refused to Disclose Reason)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Financial Burden</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Military Service or Relocation Abroad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Supporting Another Organization</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Success</controllingFieldValue>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Retention Failure</controllingFieldValue>
+            <valueName>Name change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Regular Donation</controllingFieldValue>
+            <controllingFieldValue>One-time Donation</controllingFieldValue>
+            <controllingFieldValue>Emergency Relief</controllingFieldValue>
+            <valueName>Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Regular Donation</controllingFieldValue>
+            <controllingFieldValue>One-time Donation</controllingFieldValue>
+            <controllingFieldValue>Emergency Relief</controllingFieldValue>
+            <valueName>Application Completed</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

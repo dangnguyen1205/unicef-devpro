@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Virtual_Account_Noti_Id__c</fullName>
+    <description>가상계좌의 입금 통보 건의 고유 ID를 저장합니다.
+Stores the unique notification ID of the VA deposit.</description>
+    <externalId>false</externalId>
+    <label>Virtual Account Noti Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

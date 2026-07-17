@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Option__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Manage reward option. | US080
+리워드 옵션을 관리한다. | US080</description>
+    <label>Option</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>KOR_Reward_Option__c.KOR_Option_Catecory__c</field>
+            <operation>equals</operation>
+            <value>색상</value>
+        </filterItems>
+        <filterItems>
+            <field>KOR_Reward_Option__c.KOR_Reward_Product__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.KOR_Reward_Product__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>KOR_Reward_Option__c</referenceTo>
+    <relationshipLabel>Reward Delivery History</relationshipLabel>
+    <relationshipName>Reward_Delivery_History</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

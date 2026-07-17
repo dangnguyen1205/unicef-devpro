@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Finance_Export_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This shows the status of the opportunity export. This may be overridden by other factors.</description>
+    <inlineHelpText>This shows the status of the opportunity export. This may be overridden by other factors.</inlineHelpText>
+    <label>Finance Export Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>To Be Exported</fullName>
+                <default>true</default>
+                <label>To Be Exported</label>
+            </value>
+            <value>
+                <fullName>Exported</fullName>
+                <default>false</default>
+                <label>Exported</label>
+            </value>
+            <value>
+                <fullName>Do Not Export</fullName>
+                <default>false</default>
+                <label>Do Not Export</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

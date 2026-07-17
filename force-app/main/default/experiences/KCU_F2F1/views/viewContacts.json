@@ -1,0 +1,46 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "17f247ba-d834-413e-9e04-ac881f85fc9d",
+  "label" : "View Contacts",
+  "regions" : [ {
+    "id" : "a609331c-3129-47fd-8bdd-3dc606239556",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "Recent",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "Contact",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "dc853120-af1d-490e-96a9-7a39ab14e1cd",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d3a0de4b-8b79-451b-bc4a-ca69ae7d00d3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e1c32ae1-e57c-4f84-9cff-af45227b29d0",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "contact-list"
+}

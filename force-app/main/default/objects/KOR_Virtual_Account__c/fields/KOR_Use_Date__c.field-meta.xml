@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Use_Date__c</fullName>
+    <description>후원자에 가상계좌를 등록한 날짜를 기록합니다.
+Records the date when the virtual account was assigned to the Contact.</description>
+    <label>Use Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

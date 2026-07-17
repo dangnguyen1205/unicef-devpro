@@ -1,0 +1,204 @@
+<template>
+    <div class="slds-is-relative">
+        <lightning-quick-action-panel header={labels.lbHeader}>
+            <!-- BODY -->
+            <div class="slds-p-around_xx-small accordions" style="max-height: 60vh;">
+                <!-- information -->
+                <div class="slds-p-horizontal_medium">
+                    <table class="form-table slds-m-bottom_medium" lwc:if={caseFieldData.OwnerId}>
+                        <!-- table header -->
+                        <thead>
+                            <tr>
+                                <th class="slds-text-align_center">{caseFieldData.sescore__Campaign__c.label}</th>
+                                <td class="slds-text-align_center">
+                                    <a href={caseFieldData.sescore__Campaign__c.url} target="_blank">{caseFieldData.sescore__Campaign__c.value}</a>
+                                </td>
+
+                                <th class="slds-text-align_center">{caseFieldData.ContactPhone.label}</th>
+                                <td class="slds-text-align_center"><lightning-formatted-phone value={caseFieldData.ContactPhone.value}></lightning-formatted-phone></lightning-formatted-date-time></td>
+
+                                <th class="slds-text-align_center">{caseFieldData.KOR_ru_Evaluation_Total_Score__c.label}</th>
+                                <td class="slds-text-align_center">{caseFieldData.KOR_ru_Evaluation_Total_Score__c.value}</td>
+                            </tr>
+                            <tr>
+                                <th class="slds-text-align_center">{caseFieldData.KOR_Evaluator__c.label}</th>
+                                <td class="slds-text-align_center">{caseFieldData.KOR_Evaluator__c.value}</td>
+
+                                <th class="slds-text-align_center">{caseFieldData.OwnerId.label}</th>
+                                <td class="slds-text-align_center">{caseFieldData.OwnerId.value}</td>
+
+                                <th class="slds-text-align_center">{caseFieldData.KOR_Evaluation_Date__c.label}</th>
+                                <td class="slds-text-align_center"><lightning-formatted-date-time value={caseFieldData.KOR_Evaluation_Date__c.value}></lightning-formatted-date-time></td>
+
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+
+                <lightning-accordion allow-multiple-sections-open
+                                    active-section-name={activeSections}>
+                    <template iterator:table={datatableList}>
+                        <lightning-accordion-section key={table.value.category} name={table.value.category} label={table.value.category}>
+                            <div class="slds-p-vertical_medium">
+                                <table class="form-table">
+                                    <!-- table header -->
+                                    <thead>
+                                        <tr >
+                                            <template iterator:headercolumn={tableHeaderColumns}>
+                                                <th key={headercolumn.value.id} class="slds-text-align_center" style={headercolumn.value.size}>{headercolumn.value.label}</th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <!-- table body -->
+                                    <tbody>
+                                        <!-- table row -->
+                                        <template iterator:evaluateitem={table.value.items}>
+                                            <tr key={evaluateitem.value.Id} >
+                                                <!-- table row data -->
+                                                <!-- No. -->
+                                                <td
+                                                    lwc:if={evaluateitem.value.isFirstRow}
+                                                    rowspan={evaluateitem.value.rowSpan}
+                                                    class="slds-text-align_center group-color">{evaluateitem.value.KOR_Evaluation_Form__r.KOR_Evaluation_No__c}
+                                                </td>
+                                                <!-- Evaluation Items -->
+                                                <td
+                                                    lwc:if={evaluateitem.value.isFirstRow}
+                                                    rowspan={evaluateitem.value.rowSpan}
+                                                    class="slds-text-align_center group-color korean-text">
+                                                    <strong>{evaluateitem.value.KOR_Evaluation_Form__r.KOR_Evaluation_Items__c}</strong>
+                                                </td>
+                                                <!-- Evaluation Details -->
+                                                <td
+                                                    lwc:if={evaluateitem.value.isFirstRow}
+                                                    rowspan={evaluateitem.value.rowSpan}
+                                                    class="slds-text-align_center korean-text">{evaluateitem.value.KOR_Evaluation_Form__r.KOR_Evaluation_Details__c}
+                                                </td>
+                                                <!-- Evaluation Items -->
+                                                <td class="korean-text">{evaluateitem.value.KOR_Evaluation_Items__c}</td>
+                                                <!-- Points Allocation -->
+                                                <td class="slds-text-align_center slds-text-link point"
+                                                    data-point={evaluateitem.value.KOR_Points_Allocation__c}
+                                                    data-category={table.value.category}
+                                                    data-evaluation-form-item-id={evaluateitem.value.Id}
+                                                    data-evaluation-form-id={evaluateitem.value.KOR_Evaluation_Form__c}
+                                                    onclick={handlePointClick}>{evaluateitem.value.KOR_Points_Allocation__c}</td>
+                                                <!-- Points Input -->
+                                                <td
+                                                    lwc:if={evaluateitem.value.isFirstRow}
+                                                    rowspan={evaluateitem.value.rowSpan}
+                                                    class="slds-text-align_center slds-text-heading_small point-input"
+                                                    data-category-point-input={table.value.category}
+                                                    data-point-input-id={evaluateitem.value.KOR_Evaluation_Form__c}>
+                                                    {evaluateitem.value.point}
+                                                </td>
+                                                <!-- Comment -->
+                                                <td
+                                                    lwc:if={evaluateitem.value.isFirstRow}
+                                                    rowspan={evaluateitem.value.rowSpan}
+                                                    class="slds-text-align_center">
+                                                    <lightning-textarea
+                                                        variant="label-hidden"
+                                                        data-category={table.value.category}
+                                                        data-evaluation-form-id={evaluateitem.value.KOR_Evaluation_Form__c}
+                                                        value={evaluateitem.value.comment}
+                                                        onchange={handleCommentChange}
+                                                        disabled={evaluateitem.value.disableComment}
+                                                    ></lightning-textarea>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                        <!-- total -->
+                                        <tr>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td class="slds-text-align_center total"><strong>{labels.lbTotal}</strong></td>
+                                            <td class="slds-text-align_center slds-text-heading_small total point-input">{table.value.totalPoint}</td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </lightning-accordion-section>
+                    </template>
+
+                    <!-- case evaluation -->
+                    <lightning-accordion-section name='overall-evaluation' label={labels.lbOverallEvaluation} lwc:if={datatableList.length}>
+                        <div class="slds-p-vertical_medium">
+                            <table class="form-table" lwc:if={caseFieldData.KOR_Evaluation_Comments__c}>
+                                <tbody>
+                                    <!-- comment -->
+                                    <tr>
+                                        <td class="slds-text-align_center group-color" style='width: 20%;'>
+                                            <strong>{caseFieldData.KOR_Evaluation_Comments__c.label}</strong>
+                                        </td>
+                                        <td style='width: 80%;'>
+                                            <lightning-textarea
+                                                name="KOR_Evaluation_Comments__c"
+                                                value={caseFieldData.KOR_Evaluation_Comments__c.value}
+                                                variant="label-hidden"
+                                                onchange={handleCaseFieldChange}
+                                            ></lightning-textarea>
+                                        </td>
+                                    </tr>
+                                    <!-- improvement -->
+                                    <tr>
+                                        <td class="slds-text-align_center group-color">
+                                            <strong>{caseFieldData.KOR_Evaluation_Improvement__c.label}</strong>
+                                        </td>
+                                        <td>
+                                            <lightning-textarea
+                                                name="KOR_Evaluation_Improvement__c"
+                                                value={caseFieldData.KOR_Evaluation_Improvement__c.value}
+                                                variant="label-hidden"
+                                                onchange={handleCaseFieldChange}
+                                            ></lightning-textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </lightning-accordion-section>
+                </lightning-accordion>
+            </div>
+
+            <!-- FOOTER -->
+            <div slot="footer">
+                <!-- cancel button -->
+                <lightning-button
+                    variant="neutral"
+                    label={labels.lbCancel}
+                    onclick={handleCancel}
+                ></lightning-button>
+                <!-- save button -->
+                <lightning-button
+                    variant="brand"
+                    label={labels.lbSave}
+                    onclick={verifyCompletelyEvaluating}
+                    class="slds-m-left_xx-small"
+                ></lightning-button>
+            </div>
+        </lightning-quick-action-panel>
+
+        <!-- spinner -->
+		<lightning-spinner
+            lwc:if={isLoading}
+            alternative-text="Loading..."
+            variant="brand">
+        </lightning-spinner>
+
+        <!-- confirm modal -->
+        <c-kor_outbound-call-monitoring-modal
+            message-title={labels.lbConfirm}
+            message-body={labels.lbConfirmMessage}
+            message-variant="info"
+            labels={labels}
+            lwc:if={showConfirmModal}
+            oncancel={handleNotConfirm}
+            onconfirm={handleConfirm}
+        ></c-kor_outbound-call-monitoring-modal>
+    </div>
+</template>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Recording_URL__c</fullName>
+    <description>녹취 자료입니다.
+Recording url</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISBLANK(KOR_Call_ID__c),
+    &quot;&quot;,
+    HYPERLINK(
+        &quot;https://devunicef.metahub.co.kr/call_logs/dummy?uid=&quot; &amp; 
+        KOR_Call_ID__c &amp; 
+        &quot;&amp;cmd=playWav&amp;userid=&quot; &amp; 
+        Owner:User.KOR_CTI_ID__c,
+ IF(
+      BEGINS( TEXT($User.LanguageLocaleKey) , &quot;ko&quot;),
+      &quot;CTI 녹취 자료&quot;,  /* Tiếng Hàn */
+      &quot;CTI Recording File&quot;   /* Tiếng Anh hoặc ngôn ngữ khác */
+    ),
+    &quot;_blank&quot;
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Recording URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

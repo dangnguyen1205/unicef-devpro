@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Evidence_Type__c</fullName>
+    <description>If Payment Method is &apos;CMS&apos;, the Evidence Type is stored. | US019
+결제수단이 &apos;자동이체&apos;인 경우, 금융결제원 자동이체 신청 증빙파일 유형을 저장합니다.| US019</description>
+    <label>Evidence Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ACS</fullName>
+                <default>false</default>
+                <label>ACS</label>
+            </value>
+            <value>
+                <fullName>Sign</fullName>
+                <default>false</default>
+                <label>Sign</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

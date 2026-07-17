@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Request_Interval__c</fullName>
+    <description>Displays the &apos;Request Interval&apos; of the requested certificate. | US072
+요청한 증명서의 &apos;요청단위&apos;를 표시합니다. | US072</description>
+    <externalId>false</externalId>
+    <formula>IF( TEXT( $User.LanguageLocaleKey ) = &quot;ko&quot;,
+			CASE( TEXT( KOR_Certificate_Issuerance_History__r.KOR_Request_Interval__c ),
+								&quot;Day&quot;, &quot;일자별&quot;,
+								&quot;Month&quot;, &quot;월별&quot;,
+								&quot;Year&quot;, &quot;연도별&quot;,
+								&quot;Gift&quot;, &quot;Donation&quot;,
+								&quot;&quot;),
+			TEXT( KOR_Certificate_Issuerance_History__r.KOR_Request_Interval__c )
+			)</formula>
+    <label>Request Interval</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

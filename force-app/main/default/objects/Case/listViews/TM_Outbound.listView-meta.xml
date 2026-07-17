@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TM_Outbound</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>sescore__Campaign__c</columns>
+    <columns>NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>KOR_Contact_Status__c</columns>
+    <columns>KOR_Attempt_Count__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>KOR_Call_Number__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>sescore__Type__c</field>
+        <operation>equals</operation>
+        <value>TM Outbound</value>
+    </filters>
+    <label>TM Outbound</label>
+</ListView>

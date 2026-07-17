@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Year_Period</fullName>
+    <active>true</active>
+    <description>시작 일자, 종료 일자를 연도와 맞게 입력해주세요.</description>
+    <errorConditionFormula>IF( NOT( ISBLANK( TEXT( KOR_Year__c ))),
+			 OR( AND( NOT(ISBLANK( StartDate )), TEXT(YEAR( StartDate )) != TEXT( KOR_Year__c )),
+							 AND( NOT(ISBLANK( EndDate )), TEXT(YEAR( EndDate )) != TEXT( KOR_Year__c ))),
+			FALSE)</errorConditionFormula>
+    <errorMessage>Please enter the start date and end date according to the year.</errorMessage>
+</ValidationRule>

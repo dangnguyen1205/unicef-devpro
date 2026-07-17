@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Sub_Source_Channel__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Name of the Sub-Source from which Pledge details are received | 105262</description>
+    <label>Sub Source Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Source_Channel__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Sub_Source_Channel</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>Inbound</controllingFieldValue>
+            <valueName>01.전화접수</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inbound</controllingFieldValue>
+            <valueName>02.우편접수</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inbound</controllingFieldValue>
+            <valueName>03.협력도시</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Inbound</controllingFieldValue>
+            <valueName>04.기타행사</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web</controllingFieldValue>
+            <valueName>41.홈페이지-PC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web</controllingFieldValue>
+            <valueName>42.홈페이지-모바일</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web</controllingFieldValue>
+            <valueName>43.후원자앱</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Outbound</controllingFieldValue>
+            <valueName>11.TM-IMC-TP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Outbound</controllingFieldValue>
+            <valueName>12.TM-MPC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Outbound</controllingFieldValue>
+            <valueName>13.TM-웹</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Outbound</controllingFieldValue>
+            <valueName>14.#2004</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DRTV-Inbound</controllingFieldValue>
+            <valueName>21.DRTV-전화</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DRTV-Inbound</controllingFieldValue>
+            <valueName>22.KCU</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DRTV-Inbound</controllingFieldValue>
+            <valueName>23.엘리펀</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DRTV-Inbound</controllingFieldValue>
+            <valueName>24.DRTV-웹</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>31.도움과 나눔-서울</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>32.도움과 나눔-부산</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>33.KCU-부산</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>37.F2F-서울유니세프</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>38.F2F-부산유니세프</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>39.F2F-대전유니세프</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3A.J-커뮤니케이션</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3B.가온누리</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3C.대구</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3D.대전</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3E.광주-비채</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3F.salesworks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3G.임팩트워커스</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3H.엠버글로우</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3I.(주)밸류링크코리아-서울</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3J.(주)밸류링크코리아-대전</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3K.(주)밸류링크코리아-부산</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3L.(주)밸류링크코리아-프로젝트</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3M.라이프워시퍼</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3N.관계협력(후원4팀)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3O.(주)공유</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3P.프로젝트엔</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3Q.하이퀄리티</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3R.KDA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3S.아이비마케팅</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3T.슈퍼마케팅</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3W.F2F 웹</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Face to Face</controllingFieldValue>
+            <valueName>3Z.거리모금 행사</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Telethon</controllingFieldValue>
+            <valueName>81.텔레톤-전화</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Telethon</controllingFieldValue>
+            <valueName>82.텔레톤-웹</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>자원봉사</controllingFieldValue>
+            <valueName>91.자원봉사</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

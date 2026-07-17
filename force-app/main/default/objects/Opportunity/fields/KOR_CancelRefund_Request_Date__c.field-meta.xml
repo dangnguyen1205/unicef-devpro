@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CancelRefund_Request_Date__c</fullName>
+    <description>Enter the requested date when canceling/refunding the Donation. | US033
+해당 Donation 취소/환불 시 요청일자를 입력합니다. | US033</description>
+    <label>Cancel/Refund Request Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,204 @@
+<!--
+* ==================================================================================
+*   File Name   : KOR_CertificateView_PF.vfp
+*   Author      : Hoyeon.Park
+*   Date        : 2025.07.11
+*   Description : 후원금 납입 영수증
+*   Modification Log
+* ==================================================================================
+*   Ver     Date          Author          Modification
+* ==================================================================================
+*   1.0     2025.07.11    Hoyeon.Park     Create
+* ==================================================================================
+-->
+<apex:page standardController="Contact"
+           recordSetVar="contacts"
+           extensions="KOR_CertificatePDFController" 
+           action="{!getCertificatePFList}" 
+           contentType="text/html;charset=UTF-8"
+           language="ko"
+           showHeader="false"
+           sidebar="false"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           renderAs="PDF"
+           readOnly="true"
+           cache="true">
+
+    <html>
+        <head>
+            <style>
+                /* {position: absolute;
+                top: 0;} */
+                @page {
+                    size: A4;
+                    margin: 0mm 0mm ;
+
+                }
+                @media print {
+                    .page {
+                    margin: 0mm;
+                    border: initial;
+                    border-radius: initial;
+                    width: 100%;
+                    min-height: initial;
+                    box-shadow: initial;
+                    background: initial;
+                    page-break-before: auto;
+                    }
+                }
+                body {
+                    font-family: Arial Unicode MS;
+                    margin: 0;
+                    padding: 0;
+                }
+                .logoBox {
+                    width: 100%;
+                    height: 200px;
+                    padding: 10px;
+                    margin: auto;
+                }
+                .logoBox img{
+                    width: 300px;
+                    height: 130px;
+                    float: right;
+                    margin-right: 30px;
+                }
+                .pdfContainer {
+                    margin: 0;
+                }
+                .receiptTitle {
+                    font-size: 30px;
+                    text-align: center;
+                    width: 300px;
+                    margin: auto;
+                    margin-bottom: 20px;
+                }
+                .donorName {
+                    text-align: right;
+                    margin-right: 70px;
+                }
+                .certiContent {
+                    border-bottom: 1px solid black;
+                    font-size: 18px;
+                    line-height: 2;
+                    min-height: 300px;
+                    margin: 30px auto;
+                    width: 80%;
+                }
+                .infoContainer {
+                    height: 180px;
+                    width: 80%;
+                    margin: 40px auto;
+                    padding: 0;
+                }
+                .infoItem {
+                    text-align: center;
+                    margin: 20px auto;
+                    padding: 0;
+                }
+                .itemTitle {
+                    display: inline-block;
+                    font-size: 18px;
+                    text-align: left;
+                    width: 20%;
+                    margin: 0;
+                }
+                .itemContent {
+                    display: inline-block;
+                    font-size: 18px;
+                    text-align: left;
+                    width: 75%;
+                    margin: 0;
+                }
+                .issueDate {
+                    font-size: 24px;
+                    text-align: center;
+                    margin: 20px auto;
+                }
+                .orgName {
+                    font-size: 30px;
+                    text-align: center;
+                    width: 100%;
+                    margin-top: 20px;
+                }
+                .stampSealBox img {
+                    width: 90px;
+                    height: 90px;
+                    position: relative;
+                    left: 485px;
+                    bottom: 65px;
+                }
+                .footer {
+                    position: fixed;
+                    bottom: 40px;
+                    left: 5%;
+                    width: 90%;
+                }
+                .issueNum {
+                    border-bottom: 1px solid gray;
+                    text-align: left;
+                    padding-left: 15px;
+                    padding-bottom: 5px;
+                    width: 100%;
+                    margin: auto;
+                }
+
+            </style>
+            <meta http-equiv="Content-Type" content="text/html" charset="UTF-8"/>
+        </head>
+
+        <body>
+            <apex:repeat value="{!listCertificatePF}" var="certi">	
+                <div class="page">
+                    <div class="pdfContainer">
+                        <!--상단 브랜드 로고-->
+                        <div class="logoBox">
+                            <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Certificate_Logo_KR.png')}" />
+                        </div>
+                        <div class="receiptTitle">후원금 납입 영수증</div>
+                        <div class="certiContent">
+                            {!certi.certiContent}<br />
+                            어린이에게 보내 주신 후원자님의 관심과 사랑에 감사를 드립니다. 여러분의 후원금은
+                            어린이의 생명과 건강을 보호하고 미래를 발전시키는데 큰 힘이 될 것입니다. 유니세프는
+                            어린이를 사랑하는 전세계 후원자들의 도움으로 가난과 질병으로 고통받는 어린이들을
+                            도와주고 있습니다. 앞으로도 변함없이 유니세프 사업을 지원해 주실 것을 부탁드리며,
+                            보내 주신 후원금 내역을 다음과 같이 알려 드립니다.
+                        </div>
+                        <div class="infoContainer">
+                            <div class="infoItem">
+                                <span class="itemTitle">▢ 후원자명 : </span>
+                                <span class="itemContent">{!certi.donorName}</span>
+                            </div>
+                            <div class="infoItem">
+                               <span class="itemTitle">▢ 후원금액 : </span>
+                               <span class="itemContent">
+                                   <apex:outputText value="{0, number, #,##0}">
+                                       <apex:param value="{!certi.totalAmount}" />
+                                   </apex:outputText>
+                                   &nbsp;원
+                               </span>
+                            </div>
+                            <div class="infoItem">
+                                <span class="itemTitle">▢ 후원종류 : </span>
+                                <span class="itemContent">세계어린이지원</span>
+                            </div>
+                            <div class="infoItem">
+                               <span class="itemTitle">▢ 후원일자 : </span>
+                               <span class="itemContent">{!YEAR(certi.startDate_DT)}년 {!MONTH(certi.startDate_DT)}월 ~ {!YEAR(certi.endDate_DT)}년 {!MONTH(certi.endDate_DT)}월까지</span>
+                            </div>
+                        </div>
+                        <div class="issueDate">{!certi.issueDate}년월일</div>
+                        <div class="orgName">유니세프 한국위원회</div>
+                        <div class="stampSealBox">
+                            <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Seal_Stamp.png')}" />
+                        </div>
+                        <div class="footer">
+                            <div class="issueNum">문서번호 : {!certi.issueNumber}</div>
+                        </div>
+                    </div>
+                </div>
+            </apex:repeat>
+		</body>
+	</html>
+</apex:page>

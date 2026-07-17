@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Relationship_to_Depositor__c</fullName>
+    <description>If the payment method is &apos;CMS&apos; and the ownership type is &apos;Other&apos;, enter the relationship with the account holder (type of other person). | US019
+결제방식이 &apos;자동이체&apos;이고 본인/타인 구분이 &apos;타인&apos;인 경우 예금주와의 관계(타인 종류)를 입력합니다. | US019</description>
+    <label>Relationship to Depositor</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Parent</fullName>
+                <default>false</default>
+                <label>Parent</label>
+            </value>
+            <value>
+                <fullName>Relative</fullName>
+                <default>false</default>
+                <label>Relative</label>
+            </value>
+            <value>
+                <fullName>Acquaintance</fullName>
+                <default>false</default>
+                <label>Acquaintance</label>
+            </value>
+            <value>
+                <fullName>Teacher</fullName>
+                <default>false</default>
+                <label>Teacher</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

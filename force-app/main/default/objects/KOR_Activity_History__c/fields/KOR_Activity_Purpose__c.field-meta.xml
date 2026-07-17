@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Activity_Purpose__c</fullName>
+    <description>Select the purpose of the activity (communication) with the donorr or the method of sending it, etc | US006
+후원자와 활동(커뮤니케이션) 목적 또는 발송 방법 등 선택 | US006</description>
+    <label>Activity Purpose</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Activity_Category__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Consultation</fullName>
+                <default>false</default>
+                <label>Consultation</label>
+            </value>
+            <value>
+                <fullName>In Person Meeting</fullName>
+                <default>false</default>
+                <label>In Person Meeting</label>
+            </value>
+            <value>
+                <fullName>Event</fullName>
+                <default>false</default>
+                <label>Event</label>
+            </value>
+            <value>
+                <fullName>Campaign</fullName>
+                <default>false</default>
+                <label>Campaign</label>
+            </value>
+            <value>
+                <fullName>Reward</fullName>
+                <default>false</default>
+                <label>Reward</label>
+            </value>
+            <value>
+                <fullName>Call</fullName>
+                <default>false</default>
+                <label>Call</label>
+            </value>
+            <value>
+                <fullName>SMS</fullName>
+                <default>false</default>
+                <label>SMS</label>
+            </value>
+            <value>
+                <fullName>DM</fullName>
+                <default>false</default>
+                <label>DM</label>
+            </value>
+            <value>
+                <fullName>EDM</fullName>
+                <default>false</default>
+                <label>EDM</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Consultation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>In Person Meeting</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Event</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Campaign</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Reward</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>SMS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>DM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>EDM</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Legacy</controllingFieldValue>
+            <controllingFieldValue>Major Donor</controllingFieldValue>
+            <controllingFieldValue>In-Memory</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

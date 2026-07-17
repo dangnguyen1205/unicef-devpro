@@ -1,0 +1,39 @@
+{
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "65c8ac88-c199-4471-835d-1c8a10a71900",
+  "label" : "Report 관련 목록",
+  "regions" : [ {
+    "id" : "653d74af-49a9-419c-b14b-19dfbf47ea25",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "a81606f0-b47d-4bf4-945a-d9998766291d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7831b601-b827-4048-8937-3c9d62e7d1c9",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "6b65ff9a-58ce-4abf-be01-954cb29cb3af",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-00O"
+}

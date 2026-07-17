@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Campaign__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Only Level 3 campaigns with the campaign type of &apos;Engagement Campaign&apos; can be entered.</inlineHelpText>
+    <label>Campaign</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Only Level 3 campaigns with the campaign type of &apos;Engagement Campaign&apos; can be entered.</errorMessage>
+        <filterItems>
+            <field>Campaign.KOR_Campaign_Type__c</field>
+            <operation>equals</operation>
+            <value>참여캠페인</value>
+        </filterItems>
+        <filterItems>
+            <field>Campaign.sescore__Campaign_Level__c</field>
+            <operation>contains</operation>
+            <value>3</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Campaign</referenceTo>
+    <relationshipLabel>Activity History</relationshipLabel>
+    <relationshipName>Activity_History_Campaign</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

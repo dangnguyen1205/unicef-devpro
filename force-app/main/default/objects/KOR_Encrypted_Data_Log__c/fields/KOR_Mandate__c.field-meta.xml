@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Mandate__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Mandate</label>
+    <referenceTo>sescore__Mandate__c</referenceTo>
+    <relationshipLabel>Encrypted Data Log</relationshipLabel>
+    <relationshipName>Encrypted_Data_Log</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

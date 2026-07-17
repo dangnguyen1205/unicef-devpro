@@ -1,0 +1,20 @@
+<aura:component implements="lightning:isUrlAddressable,
+                            flexipage:availableForAllPageTypes,
+                            force:appHostable,
+                            force:hasRecordId,
+                            force:lightningQuickActionWithoutHeader,
+                            lightning:actionOverride">
+    <aura:attribute name="recordId" type="String" default="" />
+    <aura:attribute name="focusedTabId" type="String" default="" />
+    <aura:attribute name="parentTabId" type="String" default="" />
+    <lightning:workspaceAPI aura:id="workspace" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <c:kor_cancelRefundProcess
+        recordId="{!v.recordId}"
+        parentTabId="{!v.parentTabId}"
+        focusedTabId="{!v.focusedTabId}"
+        onclosequickaction="{!c.closeQuickAction}"
+    ></c:kor_cancelRefundProcess>
+</aura:component>

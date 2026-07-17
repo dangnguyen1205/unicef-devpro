@@ -1,0 +1,7 @@
+<!--
+ - Created by Tony on 2025-06-05.
+ -->
+
+<aura:event type="APPLICATION" description="SoftphoneToOwnEvent">
+    <aura:attribute name="attr" type="Object" />
+</aura:event>

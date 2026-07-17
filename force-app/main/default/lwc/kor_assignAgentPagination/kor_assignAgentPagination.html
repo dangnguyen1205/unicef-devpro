@@ -1,0 +1,78 @@
+<template>
+    <div class="container" lwc:if={showPaging}>
+        <!-- previous -->
+        <lightning-button
+            class="box slds-m-right_small"
+            name="previous"
+            variant="neutral"
+            label="Prev"
+            title="Previous"
+            onclick={handlePrevious}
+            disabled={disablePreviousButton}
+        ></lightning-button>
+
+        <div class="grow-item">
+            <span>page</span>
+            <div class="input-group">
+                <lightning-button
+                    label={currentPage}
+                    onclick={openPagePicker}
+                    class="slds-m-horizontal_xx-small"
+                ></lightning-button>
+
+                <!-- PAGE PICKER -->
+                <div class="page-picker" lwc:ref="pagepicker" onclick={handlePagePickerClick}>
+                    <div class="page-picker-container">
+                        <!-- page number -->
+                        <lightning-input
+                            style="width: 6rem;"
+                            type="number"
+                            variant="label-hidden"
+                            value={currentPageDraft}
+                            step="any"
+                            onchange={handlePageChangeManually}
+                        ></lightning-input>
+
+                        <lightning-button-group class="slds-m-horizontal_xx-small">
+                            <!-- [-] button -->
+                            <lightning-button-icon
+                                icon-name="utility:dash"
+                                alternative-text="Decrease"
+                                title="Decrease"
+                                onclick={handlePageNumberDecrease}
+                            ></lightning-button-icon>
+
+                            <!-- [+] button  -->
+                            <lightning-button-icon
+                                icon-name="utility:add"
+                                alternative-text="Increase"
+                                title="Increase"
+                                onclick={handlePageNumberIncrease}
+                            ></lightning-button-icon>
+                        </lightning-button-group>
+
+                        <!-- [go to page] button -->
+                        <lightning-button
+                            name="submit"
+                            variant="brand"
+                            label="Go"
+                            onclick={handleGoToPage}
+                        ></lightning-button>
+                    </div>
+                </div>
+            </div>
+            <span>of {totalPages}</span>
+        </div>
+
+        <!-- next -->
+        <lightning-button
+            class="box slds-m-left_small"
+            name="next"
+            variant="neutral"
+            label="Next"
+            title="Next"
+            onclick={handleNext}
+            disabled={disableNextButton}
+        ></lightning-button>
+    </div>
+</template>

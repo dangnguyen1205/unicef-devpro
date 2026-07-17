@@ -1,0 +1,47 @@
+<template>
+    <!-- CARD -->
+    <lightning-card title={commonLabels.lbNASFileUploadHeader} icon-name="utility:share_file" class="card-file-upload slds-is-relative">
+        <!-- card action -->
+         <lightning-button
+            disabled={disableUploadButton}
+            label={commonLabels.lbUpload}
+            onclick={handleUploadFileOnNAS}
+            class="slds-m-left_xx-small"
+            slot="actions"
+        ></lightning-button>
+
+        <!-- card body -->
+        <div class="slds-p-around_medium card-file-body">
+            <div class="center-wrapper">
+                <div>
+                    <!-- file uploader -->
+                    <lightning-input
+                        type="file"
+                        name="fileUploader"
+                        variant="label-hidden"
+                        accept={allowedFiletypes}
+                        onchange={handleFileChange}
+                        class="inline-block"
+                        disabled={isValidationStatusNotSuccess}
+                    ></lightning-input>
+                    <lightning-helptext content={commonLabels.msgUploadHelpText} class="inline-block slds-m-left_xx-small"></lightning-helptext>
+                </div>
+
+                <!-- file detail -->
+                <p lwc:if={fileName} class="slds-m-top_small">{commonLabels.lbFileName} <span class="file-info"> {fileName}</span></p>
+                <p lwc:if={fileSizeInKB}>{commonLabels.lbFileSize} <span class="file-info">{fileSizeInKB}</span></p>
+                <p lwc:if={isNotValidFileType} class="slds-text-color_error">{commonLabels.msgFileTypeNotValid}</p>
+                <p lwc:if={isFileSizeExceeded} class="slds-text-color_error">{commonLabels.msgFileSizeExceeded}</p>
+                <p lwc:if={isValidationStatusNotSuccess} class="slds-text-color_error">{commonLabels.msgVerifyAccount}</p>
+            </div>
+        </div>
+
+        <!-- spinner -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </lightning-card>
+</template>

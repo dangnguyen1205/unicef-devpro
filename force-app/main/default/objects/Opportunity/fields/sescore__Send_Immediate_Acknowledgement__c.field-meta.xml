@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Send_Immediate_Acknowledgement__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Triggered email send of an acknowledgement - this can be set by either a web donation journey via API or by a user speaking to a donor who wishes to send an immediate acknowledgement in a MOTO scenario | 79929</description>
+    <inlineHelpText>Triggered email send of an acknowledgement - this can be set by either a web donation journey via API or by a user speaking to a donor who wishes to send an immediate acknowledgement in a MOTO scenario</inlineHelpText>
+    <label>Send Immediate Acknowledgement</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

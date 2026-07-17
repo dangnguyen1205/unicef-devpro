@@ -1,0 +1,84 @@
+<template>
+    
+     <div class="slds-is-relative">
+        <template if:true={isShowSpinner}>
+            <lightning-spinner size="x-small"></lightning-spinner>
+        </template>
+
+        <lightning-modal-body class="slds-p-around_none">
+            <div class="custom-scrollarea slds-scrollable slds-p-around_none">
+                <lightning-layout>
+                    <lightning-layout-item padding="around-small" size="6" class="slds-p-bottom_none">
+                        <lightning-input type="text" lwc:ref="receiverName" variant="label-inline" label="수신자명" value={contactInfo.contactName} class="slds-m-bottom_none"></lightning-input>
+                        <lightning-input if:false={isAlimtalk} type="text" lwc:ref="senderName"   variant="label-inline" label="발신자명" value="유니세프한국위원회" class="slds-m-bottom_none" disabled></lightning-input>
+                        <!-- 메인 카테고리 목록 -->
+                        <lightning-select name="mainCategory"
+                                          class="slds-m-bottom_none"
+                                          label="대분류"
+                                          variant="label-inline"
+                                          lwc:ref="mainCategory"
+                                          options={listMainCategory}
+                                          onchange={handleCategoryChange}
+                                          required>
+                        </lightning-select>
+                        <lightning-select name="template"
+                                          class="slds-m-bottom_none"
+                                          label="템플릿"
+                                          variant="label-inline"
+                                          lwc:ref="templateCode"
+                                          value={tempateCode}
+                                          options={listTemplateOption}
+                                          onchange={handleTemplateChange}
+                                          required>
+                        </lightning-select>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small" size="6" class="slds-p-bottom_none">
+                        <lightning-input type="text" lwc:ref="receiverContact" variant="label-inline" label="수신번호/주소" value={receiverContact} class="slds-m-bottom_none"></lightning-input>
+                        <lightning-input if:false={isAlimtalk} type="text" lwc:ref="senderContact"   variant="label-inline" label="발신번호/주소" value={senderContact} class="slds-m-bottom_none" disabled></lightning-input>
+                        <!-- 서브 카테고리 목록 -->
+                        <lightning-select name="subCategory"
+                                          class="slds-m-bottom_none"
+                                          label="중분류"
+                                          variant="label-inline"
+                                          lwc:ref="subCategory"
+                                          options={listSubCatetoryOptions}
+                                          onchange={handleCategoryChange}
+                                          required>
+                        </lightning-select>
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-tabset>
+                    <lightning-tab label="알림톡" value="Alimtalk" onactive={handleTemplateInitialize}>  
+                        <div>
+                            <lightning-textarea value={refinedTemplateBody} disabled="true" lwc:ref="messageBody" class="customTextarea" ></lightning-textarea>
+                            <div if:true={isTemplateVariableExist} class="slds-box slds-m-top_small slds-p-around_small ">
+                                <template for:each={listValueMapper} for:item="data">
+                                    <lightning-input key={data.api} type="text" label={data.api} value={data.value} onchange={handleChangeVariable} variant="label-inline" class="slds-m-bottom_none"></lightning-input>
+                                </template>
+                            </div>
+                        </div>
+                    </lightning-tab> 
+                    <lightning-tab label="SMS" value="SMS"  onactive={handleTemplateInitialize}>  
+                        <div>
+                            <lightning-textarea value={refinedTemplateBody} lwc:ref="messageBody" class="customTextarea"></lightning-textarea>
+                        </div>
+                    </lightning-tab>
+                    <lightning-tab label="이메일" value="Email" onactive={handleTemplateInitialize}>  
+                        <div>
+                            <lightning-input type="text" lwc:ref="messageTitle" class="" placeholder="메일 제목"></lightning-input>
+                        </div>
+                        <div>
+                            <lightning-textarea value={refinedTemplateBody} lwc:ref="messageBody" class="customTextarea"></lightning-textarea>
+                        </div>
+                    </lightning-tab>
+                </lightning-tabset>
+            </div>
+        </lightning-modal-body>
+        <lightning-modal-footer>
+            <lightning-button-group>
+                <lightning-button variant="neutral" label="취소" onclick={handleClose}></lightning-button>
+                <lightning-button variant="brand" label="발송"   onclick={handleSend} disabled={isNotSendableStatus}></lightning-button>
+            </lightning-button-group>
+        </lightning-modal-footer>
+    </div>
+</template>

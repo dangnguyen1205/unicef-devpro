@@ -1,0 +1,199 @@
+<!--
+* ==================================================================================
+*   File Name   : KOR_CertificateView_PB.vfp
+*   Author      : Hoyeon.Park
+*   Date        : 2025.07.10
+*   Description : 개인 후원 확인서
+*   Modification Log
+* ==================================================================================
+*   Ver     Date          Author          Modification
+* ==================================================================================
+*   1.0     2025.07.10    Hoyeon.Park     Create
+* ==================================================================================
+-->
+<apex:page standardController="Contact"
+           recordSetVar="contacts"
+           extensions="KOR_CertificatePDFController"
+           action="{!getCertificatePBList}"
+           showheader="false"
+           contentType="text/html;charset=UTF-8"
+           renderAS="PDF"
+           sidebar="false"
+           standardStylesheets="false"
+           applyHtmlTag="false"
+           applyBodyTag="false"
+           readonly="true"
+           cache="true">
+
+    <html>
+        <head>
+            <style>
+                /* {position: absolute;
+                top: 0;} */
+                @page {
+                    size: A4;
+                    margin: 0mm 0mm ;
+
+                }
+                @media print {
+                    .page {
+                    margin: 0mm;
+                    border: initial;
+                    border-radius: initial;
+                    width: 100%;
+                    min-height: initial;
+                    box-shadow: initial;
+                    background: initial;
+                    page-break-before: auto;
+                    }
+                }
+                body {
+                    font-family: Arial Unicode MS;
+                    margin: 0;
+                    padding: 0;
+                }
+                .pdfContainer {
+                    height: 100%;
+                    width: 78%;
+                    margin: auto;
+                }
+                .logoBox {
+                    width: 100%;
+                    height: 200px;
+                    padding: 10px;
+                    margin: auto;
+                }
+                .logoBox img{
+                    width: 300px;
+                    height: 130px;
+                    float: right;
+                    margin-right: 30px;
+                }
+                .certiTitle {
+                    font-size: 30px;
+                    text-align: center;
+                    width: 100%;
+                    margin: 20px 0px;
+                }
+                .infoContainer {
+                    display: inline-block;
+                    width: 100%;
+                    margin-top: 30px;
+                    padding: 0;
+                }
+                .infoItem {
+                    width: 100%;
+                    margin-top: 10px;
+                }
+                .itemTitle {
+                    display: inline-block;
+                    font-size: 18px;
+                    width: 20%;
+                    text-align: left;
+                    margin: 0;
+                }
+                .itemContent {
+                    display: inline-block;
+                    font-size: 18px;
+                    width: 78%;
+                    text-align: left;
+                    margin: 0;
+                }
+                .certiContent {
+                    font-size: 20px;
+                    line-height: 2;
+                    margin: 30px auto;
+                    width: 100%;
+                    min-height: 200px;
+                }
+                .issueDate {
+                    font-size: 26px;
+                    text-align: center;
+                }
+                .orgName {
+                    font-size: 28px;
+                    text-align: center;
+                    width: 100%;
+                    margin-top: 20px;
+                }
+                .stampSealBox img {
+                    width: 90px;
+                    height: 90px;
+                    position: relative;
+                    left: 410px;
+                    bottom: 65px;
+                }
+                .footer {
+                    position: fixed;
+                    bottom: 40px;
+                    left: 5%;
+                    width: 90%;
+                }
+                .issueNum {
+                    border-bottom: 1px solid gray;
+                    text-align: left;
+                    padding-left: 15px;
+                    padding-bottom: 5px;
+                    width: 100%;
+                    margin: auto;
+                }
+            </style>
+            <meta http-equiv="Content-Type" content="text/html" charset="UTF-8"/>
+        </head>
+        <body>
+            <apex:repeat value="{!listCertificateCM}" var="certi">
+                <!--상단 브랜드 로고-->
+                <div class="logoBox">
+                    <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Certificate_Logo_KR.png')}" />
+                </div>
+                <div class="pdfContainer">
+                    <div class="certiTitle">후원 확인서</div>
+                    <div class="infoContainer">
+                        <div class="infoItem">
+                            <span class="itemTitle">후원자명</span>
+                            <span class="itemContent">{!certi.donorName}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">회원번호</span>
+                            <span class="itemContent">{!certi.donorNumber}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">주민등록번호</span>
+                            <span class="itemContent">{!certi.donorRegNo}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">주소</span>
+                            <span class="itemContent">{!certi.donorAddress}</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">후원기간</span>
+                            <span class="itemContent">{!YEAR(certi.startDate)}년 {!MONTH(certi.startDate)}월 ~ {!YEAR(certi.endDate)}년 {!MONTH(certi.endDate)}월까지</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">후원종류</span>
+                            <span class="itemContent">???</span>
+                        </div>
+                        <div class="infoItem">
+                            <span class="itemTitle">후원금액</span>
+                            <span class="itemContent">
+                                <apex:outputText value="{0, number, #,##0}">
+                                       <apex:param value="{!certi.totalAmount}" />
+                               </apex:outputText>
+                               &nbsp;원
+                            </span>
+                        </div>
+                    </div>
+                    <div class="certiContent">{!certi.certiMemo}</div>
+                    <div class="issueDate">{!Year(DATEVALUE(certi.issueDate))}년 {!MONTH(DATEVALUE(certi.issueDate))}월 {!DAY(DATEVALUE(certi.issueDate))}일</div>
+                    <div class="orgName">유니세프 한국위원회</div>
+                    <div class="stampSealBox">
+                        <apex:image url="{!URLFOR($Resource.KOR_Certificate_Library, 'Unicef_Seal_Stamp.png')}" />
+                    </div>
+                    <div class="footer">
+                        <div class="issueNum">문서번호 : {!certi.issueNumber}</div>
+                    </div>
+                </div>
+            </apex:repeat>
+		</body>
+	</html>
+</apex:page>

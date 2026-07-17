@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_External_Fundraiser_Name__c</fullName>
+    <description>Use this field to store external fundraiser information that is not managed by UNICEF. This is not to be used for fundraisers who are managed by UNICEF. | US044
+유니세프에서 관리하지 않는 외부 모금 활동 정보를 저장하려면 이 필드를 사용하세요. 유니세프에서 관리하는 모금 활동에는 이 필드를 사용할 수 없습니다. | US044</description>
+    <externalId>false</externalId>
+    <label>External Fundraiser Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,152 @@
+<template>
+    <lightning-quick-action-panel header={modalHeader}>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+
+        <c-kor_-modal onconfirm={handleConfirmSave} oncancel={handleCancelSave}></c-kor_-modal>
+
+        <!-- BODY -->
+        <div style="max-height: 60vh;">
+            <!-- Step 1: Select Type -->
+            <template if:true={showTypeSelection}>
+                <!-- <div style="text-align: center;">
+                    <lightning-radio-group
+                        name="evaluationType"
+                        label="Select Evaluation Type"
+                        options={typeOptions}
+                        value={selectedType}
+                        type="radio"
+                        variant="label-hidden"
+                        class="two-columns"
+                        onchange={handleTypeChange}>
+                    </lightning-radio-group>
+                </div> -->
+
+                <div class="picklist">
+                    <template for:each={pathTypePicklist} for:item="pickVal">
+                        <div key={pickVal.value} class="pickval" data-id={pickVal.value} onclick={selectPathTypeHandler}>
+                            {pickVal.label}
+                        </div>
+                    </template>
+                </div>
+                
+            </template>
+
+
+
+
+            <!-- Step 2: Evaluation Table -->
+            <template if:true={showEvaluationTable}>
+
+                    
+                <div class="slds-p-around_small">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="2" width="15%" class="tbl-label">상담원</th>
+                                <th width="10%">{caseOwnerName}</th>
+                                <th width="10%" class="tbl-label">후원자정보</th>
+                                <th colspan="3" width="15%">{caseContactName}</th>
+                                <th class="tbl-label" width="25%">상담일(상담유형)</th>
+                                <th width="25%"><lightning-formatted-date-time value={caseCreatedDate}></lightning-formatted-date-time></th>
+                            </tr>
+                        </thead>
+                    </table>
+                    <br/>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th colspan="4" class="tbl-label">구분</th>
+                                <th rowspan="2" width="5%" class="tbl-label">기준</th>
+                                <th rowspan="2" colspan="2" width="10%" class="tbl-label">배점</th>
+                                <th rowspan="2" width="50%" class="tbl-label">기준항목</th>
+                            </tr>
+                            <tr>
+                                <th width="5%" class="tbl-label">번호</th>
+                                <th width="10%" class="tbl-label">대분류</th>
+                                <th width="10%" class="tbl-label">중분류</th>
+                                <th width="10%" class="tbl-label">소분류</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={evaluationData} for:item="parent">
+                                <template for:each={parent.preList} for:item="pre">
+                                    <template for:each={pre.itemList} for:item="item">
+                                        <template for:each={item.subList} for:item="sub">
+                                            <tr key={sub.itemId}>
+                                                <template if:true={sub.showParentCell}>
+                                                    <td rowspan={parent.rowspan} class="main-category center">{parent.no}</td>
+                                                </template>
+                                                <template if:true={sub.showParentCell}>
+                                                    <td rowspan={parent.rowspan} class="main-category">{parent.mainCategory}</td>
+                                                </template>
+
+                                                <template if:true={sub.showPreCell}>
+                                                    <td rowspan={pre.rowspan} class="main-category">{pre.details}</td>
+                                                </template>
+
+                                                <template if:true={sub.showItemCell}>
+                                                    <td rowspan={item.rowspan} class="sub-category">{item.details}</td>
+                                                </template>
+
+                                                <template if:true={sub.showItemCell}>
+                                                    <td rowspan={item.rowspan} class="sub-category center">{item.criteria}</td>
+                                                </template>
+
+                                                <td class="center">{sub.pointAllocation}</td>
+                                                <td class="center"> <input type="checkbox"
+                                                                        data-id={sub.itemId}
+                                                                        data-parentid={item.id}
+                                                                        checked={sub.isChecked}
+                                                                        data-point={sub.pointAllocation}
+                                                                        onchange={handleCheckboxChange} />
+                                                </td>
+                                                <td>{sub.details}</td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                </template>
+                            </template>
+                        </tbody>
+
+                        <thead>
+                            <tr>
+                                <th class="tbl-label"></th>
+                                <th colspan="4" class="tbl-label">총점</th>
+                                <th colspan="2" class="tbl-label">{totalScore}</th>
+                                <th class="tbl-label"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                    <br/>
+                     <table>
+                        <tbody>
+                            <tr>
+                                <th colspan="2" width="15%" class="tbl-label">평가의견</th>
+                                <td colspan="6" width="85%">
+                                    <lightning-record-edit-form object-api-name="Case">
+                                        <lightning-input-field field-name="KOR_Evaluation_Improvement__c" variant="label-hidden" onchange={handleChangeComment} value={comment}> </lightning-input-field>
+                                    </lightning-record-edit-form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                </div>
+            </template>
+        </div>
+
+        <!-- FOOTER -->
+        <div slot="footer" style="text-align: center;">
+            <template if:true={showTypeSelection}>
+                <lightning-button variant="neutral" label={labels.lbCancel}  onclick={closeModal}></lightning-button>
+                <lightning-button variant="brand" label={labels.lbNext} onclick={handleNext} class="slds-m-left_small" disabled={isNextDisabled}></lightning-button>
+            </template>
+            <template if:true={showEvaluationTable}>
+                <lightning-button variant="neutral" label={labels.lbBack} onclick={handleBack}></lightning-button>
+                <lightning-button variant="brand" label={labels.lbSave} class="slds-m-left_small" onclick={handleSave}></lightning-button>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

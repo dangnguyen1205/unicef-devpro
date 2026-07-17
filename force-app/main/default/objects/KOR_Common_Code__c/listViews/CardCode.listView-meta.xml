@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CardCode</fullName>
+    <columns>NAME</columns>
+    <columns>KOR_Code__c</columns>
+    <columns>KOR_Type__c</columns>
+    <columns>KOR_Description__c</columns>
+    <columns>KOR_Is_Used__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>CREATEDBY_USER</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>KOR_Type__c</field>
+        <operation>equals</operation>
+        <value>KCP_CARD</value>
+    </filters>
+    <filters>
+        <field>KOR_Is_Used__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>카드사 코드</label>
+</ListView>

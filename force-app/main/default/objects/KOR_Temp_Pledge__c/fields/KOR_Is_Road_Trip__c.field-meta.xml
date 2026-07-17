@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Road_Trip__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>F2F를 통해 후원 신청 시 로드트립 캠페인 여부를 관리한다. | US044
+Manage whether the campaign is a road trip campaign when applying for sponsorship through F2F. | US044</description>
+    <label>Is Road Trip</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

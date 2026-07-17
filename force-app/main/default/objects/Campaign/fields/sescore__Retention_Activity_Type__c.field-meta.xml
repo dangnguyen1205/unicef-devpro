@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Retention_Activity_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Retention Activity Type | 94993</description>
+    <externalId>false</externalId>
+    <formula>IF( TEXT(sescore__Campaign_Objective__c) = &apos;Saving&apos;, &apos;Saving&apos;,
+IF(OR( TEXT(sescore__Campaign_Objective__c) = &apos;EC&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;CL&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;ID&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;CT&apos;) ,&apos;Expired Card&apos;,
+IF(OR(TEXT(sescore__Campaign_Objective__c) = &apos;IF&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;EL&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;PF&apos;) ,&apos;Saving Soft&apos;,
+IF(OR(TEXT(sescore__Campaign_Objective__c) = &apos;NL&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;MA&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;AR&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;ER&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;EI&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TR&apos;),&apos;Inform&apos;,
+IF(OR(TEXT(sescore__Campaign_Objective__c) = &apos;WE&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;HB&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TC&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TU&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TI&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TD&apos;,TEXT(sescore__Campaign_Objective__c) = &apos;TS&apos;) ,&apos;Thank&apos;,&apos;&apos;
+)))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Retention Activity Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_FM_Fast_DM_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(  KOR_Certificate_Issuerance_History__r.KOR_Fast_DM_Status__c ,
+					&apos;Waiting&apos;, &apos;대기&apos;,
+					&apos;Cancelled&apos;, &apos;취소&apos;,
+					&apos;Completed&apos;, &apos;완료🟢&apos;,
+					&apos;Failed&apos;, &apos;실패🔴&apos;,
+					&apos;&apos;)</formula>
+    <label>Fast DM Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

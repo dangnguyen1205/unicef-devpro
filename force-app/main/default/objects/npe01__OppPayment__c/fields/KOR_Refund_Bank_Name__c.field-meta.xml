@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Refund_Bank_Name__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Enter the bank name to which the payment will be refunded. | US033
+해당 Payment 환불 시 계좌 입금 대상 은행을 입력합니다. | US033</description>
+    <label>Refund Bank Name</label>
+    <referenceTo>KOR_Common_Code__c</referenceTo>
+    <relationshipLabel>Payments</relationshipLabel>
+    <relationshipName>Payment_RefundBankName</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

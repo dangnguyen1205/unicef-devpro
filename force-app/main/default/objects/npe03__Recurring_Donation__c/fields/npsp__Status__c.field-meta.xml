@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>npsp__Status__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Indicates if this Recurring Donation is actively in use, temporarily suspended, or closed.</description>
+    <inlineHelpText>Indicates if this Recurring Donation is actively in use, temporarily suspended, or closed.</inlineHelpText>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New</fullName>
+                <default>true</default>
+                <label>🔵New</label>
+            </value>
+            <value>
+                <fullName>Verified</fullName>
+                <default>false</default>
+                <label>🔵Verified</label>
+            </value>
+            <value>
+                <fullName>Enrollment_In_Progress</fullName>
+                <default>false</default>
+                <label>🔵Enrollment In Progress</label>
+            </value>
+            <value>
+                <fullName>Enrollment_Rejected</fullName>
+                <default>false</default>
+                <label>🔴Enrollment Rejected</label>
+            </value>
+            <value>
+                <fullName>Active</fullName>
+                <default>false</default>
+                <label>🟢Enrolled - Active</label>
+            </value>
+            <value>
+                <fullName>Enrolled_Manual</fullName>
+                <default>false</default>
+                <label>🟢Enrolled - Manual</label>
+            </value>
+            <value>
+                <fullName>Burnt</fullName>
+                <default>false</default>
+                <label>🔴Burnt</label>
+            </value>
+            <value>
+                <fullName>Rejected_Burnt</fullName>
+                <default>false</default>
+                <label>🔴Rejected - Burnt</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>🔴Rejected</label>
+            </value>
+            <value>
+                <fullName>Cancelled_Burnt</fullName>
+                <default>false</default>
+                <label>🔴Cancelled - Burnt</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>🔴Cancelled</label>
+            </value>
+            <value>
+                <fullName>Paused</fullName>
+                <default>false</default>
+                <label>🔴Paused</label>
+            </value>
+            <value>
+                <fullName>Closed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed</label>
+            </value>
+            <value>
+                <fullName>Enrolled</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Enrolled</label>
+            </value>
+            <value>
+                <fullName>Lapsed</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lapsed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

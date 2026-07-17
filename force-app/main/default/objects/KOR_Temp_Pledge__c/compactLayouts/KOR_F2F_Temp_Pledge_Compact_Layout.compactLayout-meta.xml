@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_F2F_Temp_Pledge_Compact_Layout</fullName>
+    <fields>KOR_Donor_Name__c</fields>
+    <fields>KOR_Campaign__c</fields>
+    <fields>KOR_Status__c</fields>
+    <fields>KOR_Start_Date__c</fields>
+    <fields>KOR_Payment_Method__c</fields>
+    <fields>KOR_Preferred_Payment_Date__c</fields>
+    <fields>KOR_Amount__c</fields>
+    <fields>KOR_Validation_Status__c</fields>
+    <label>F2F Temp Pledge Compact Layout</label>
+</CompactLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Request_for_Additional_Donation__c</fullName>
+    <description>Manage request for additional donation | US054
+추가후원요청 여부 관리 관리 | US054</description>
+    <label>Request for Additional Donation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Additional_Consent</valueSetName>
+    </valueSet>
+</CustomField>

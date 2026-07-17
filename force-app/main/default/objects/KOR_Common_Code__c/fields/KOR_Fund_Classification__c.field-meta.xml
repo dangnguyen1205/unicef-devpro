@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Fund_Classification__c</fullName>
+    <description>This field is used only when the common code type is &apos;Sponsorship Type&apos;, and distinguishes the Fund Classification. | US087
+공통코드 유형이 &apos;후원종류&apos;일 때만 사용하는 필드로, 기금분류를 구분한다. | US087</description>
+    <label>Fund Classification</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Fund_Classification</valueSetName>
+    </valueSet>
+</CustomField>

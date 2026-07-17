@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Case_Interaction_Satisfaction__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Satisfaction value of Supporter based on survey | 78677</description>
+    <label>Case Interaction Satisfaction</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Case_Interaction_Satisfaction</valueSetName>
+    </valueSet>
+</CustomField>

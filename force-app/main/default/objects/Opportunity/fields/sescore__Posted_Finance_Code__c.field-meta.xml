@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Posted_Finance_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This is the finance code that was posted to the finance system. This is updated when the opportunity is posted in case the formula is changed through campaign etc</description>
+    <externalId>false</externalId>
+    <inlineHelpText>This is the finance code that was posted to the finance system. This is updated when the opportunity is posted in case the formula is changed through campaign etc</inlineHelpText>
+    <label>Posted Finance Code</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

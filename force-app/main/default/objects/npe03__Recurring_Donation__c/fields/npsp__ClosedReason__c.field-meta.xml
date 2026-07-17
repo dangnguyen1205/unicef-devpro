@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>npsp__ClosedReason__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The reason this Recurring Donation has its current Status value.</description>
+    <inlineHelpText>The reason this Recurring Donation has its current Status value.</inlineHelpText>
+    <label>Status Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>411.군대 및 해외거주 이전</fullName>
+                <default>false</default>
+                <label>411.군대 및 해외거주 이전</label>
+            </value>
+            <value>
+                <fullName>412.후원자 사망</fullName>
+                <default>false</default>
+                <label>412.후원자 사망</label>
+            </value>
+            <value>
+                <fullName>413.경제적부담</fullName>
+                <default>false</default>
+                <label>413.경제적부담</label>
+            </value>
+            <value>
+                <fullName>413A.경제적부담-취준생, 학생 등</fullName>
+                <default>false</default>
+                <label>413A.경제적부담-취준생, 학생 등</label>
+            </value>
+            <value>
+                <fullName>414.단순변심</fullName>
+                <default>false</default>
+                <label>414.단순변심</label>
+            </value>
+            <value>
+                <fullName>415.가족반대</fullName>
+                <default>false</default>
+                <label>415.가족반대</label>
+            </value>
+            <value>
+                <fullName>416.계획중단(계획기간만료)</fullName>
+                <default>false</default>
+                <label>416.계획중단(계획기간만료)</label>
+            </value>
+            <value>
+                <fullName>417.건강사유</fullName>
+                <default>false</default>
+                <label>417.건강사유</label>
+            </value>
+            <value>
+                <fullName>419.명의변경</fullName>
+                <default>false</default>
+                <label>419.명의변경</label>
+            </value>
+            <value>
+                <fullName>41A.사유확인거부/사유확인불가</fullName>
+                <default>false</default>
+                <label>41A.사유확인거부/사유확인불가</label>
+            </value>
+            <value>
+                <fullName>41B.기타 개인사정</fullName>
+                <default>false</default>
+                <label>41B.기타 개인사정</label>
+            </value>
+            <value>
+                <fullName>41C.오등록(중복 및 일시후원 등)</fullName>
+                <default>false</default>
+                <label>41C.오등록(중복 및 일시후원 등)</label>
+            </value>
+            <value>
+                <fullName>421.타단체후원</fullName>
+                <default>false</default>
+                <label>421.타단체후원</label>
+            </value>
+            <value>
+                <fullName>422.신뢰도하락(투명성의심)</fullName>
+                <default>false</default>
+                <label>422.신뢰도하락(투명성의심)</label>
+            </value>
+            <value>
+                <fullName>424.단체관련기타불만</fullName>
+                <default>false</default>
+                <label>424.단체관련기타불만</label>
+            </value>
+            <value>
+                <fullName>424A.후원접수관련 불만(F2F,DRTV 등)</fullName>
+                <default>false</default>
+                <label>424A.후원접수관련 불만(F2F,DRTV 등)</label>
+            </value>
+            <value>
+                <fullName>424B.리워드캠페인관련 불만</fullName>
+                <default>false</default>
+                <label>424B.리워드캠페인관련 불만</label>
+            </value>
+            <value>
+                <fullName>424C.중단누락</fullName>
+                <default>false</default>
+                <label>424C.중단누락</label>
+            </value>
+            <value>
+                <fullName>424D.후원자서비스 불만(문자,행사 등)</fullName>
+                <default>false</default>
+                <label>424D.후원자서비스 불만(문자,행사 등)</label>
+            </value>
+            <value>
+                <fullName>425E.다른 캠페인으로 변경</fullName>
+                <default>false</default>
+                <label>425E.다른 캠페인으로 변경</label>
+            </value>
+            <value>
+                <fullName>445.업그레이드(증액) 캠페인 불만</fullName>
+                <default>false</default>
+                <label>445.업그레이드(증액) 캠페인 불만</label>
+            </value>
+            <value>
+                <fullName>448.기타 아웃바운드 캠페인 불만</fullName>
+                <default>false</default>
+                <label>448.기타 아웃바운드 캠페인 불만</label>
+            </value>
+            <value>
+                <fullName>461.금융거래해지(사용자해지)</fullName>
+                <default>false</default>
+                <label>461.금융거래해지(사용자해지)</label>
+            </value>
+            <value>
+                <fullName>463.기타사유(시스템)</fullName>
+                <default>false</default>
+                <label>463.기타사유(시스템)</label>
+            </value>
+            <value>
+                <fullName>465.리젝션 처리</fullName>
+                <default>false</default>
+                <label>465.리젝션 처리</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

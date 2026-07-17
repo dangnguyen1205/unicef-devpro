@@ -1,0 +1,5 @@
+.description {
+    padding-bottom: var(--lwc-spacingSmall, 0.75rem);
+    padding-left: var(--lwc-spacingLarge, 1.5rem);
+    color: var(--slds-g-color-neutral-base-65, #747474);
+}

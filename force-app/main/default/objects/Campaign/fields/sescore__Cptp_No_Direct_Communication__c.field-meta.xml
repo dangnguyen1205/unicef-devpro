@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Cptp_No_Direct_Communication__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Corporate Pathway to Pledge (CPTP) | 77790</description>
+    <label>CPTP No Direct Communication</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

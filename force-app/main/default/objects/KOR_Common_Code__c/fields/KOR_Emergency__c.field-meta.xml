@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Emergency__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field is used only when the common code type is &apos;Sponsorship Type&apos;, and distinguishes whether it is emergency relief or not. | US087
+공통코드 유형이 &apos;후원종류&apos;일 때만 사용하는 필드로, 긴급구호 여부를 구분한다. | US087</description>
+    <label>Emergency</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

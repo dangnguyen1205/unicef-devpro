@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Project__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Lookup to ??? Value on Campaing object.</description>
+    <externalId>false</externalId>
+    <formula>Campaign.sescore__Project_Campaign__r.sescore__Campaign_Code__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Project</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,74 @@
+{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005JO000002FPszYAG",
+      "createdByName": "Thanh Dang",
+      "createdDate": "1970-01-01T00:00:00.000Z",
+      "fileName": "unfiled$public",
+      "fullName": "unfiled$public",
+      "id": "",
+      "lastModifiedById": "005JO000002FPszYAG",
+      "lastModifiedByName": "Thanh Dang",
+      "lastModifiedDate": "1970-01-01T00:00:00.000Z",
+      "manageableState": "unmanaged",
+      "namespacePrefix": "",
+      "type": "EmailFolder"
+    },
+    {
+      "createdById": "005JO000001qLauYAE",
+      "createdByName": "안혜지",
+      "createdDate": "2025-09-08T03:56:33.000Z",
+      "fileName": "email/et4ae5__ExactTarget",
+      "fullName": "et4ae5__ExactTarget",
+      "id": "00lJO000000Jj7xYAC",
+      "lastModifiedById": "005JO000001qLauYAE",
+      "lastModifiedByName": "안혜지",
+      "lastModifiedDate": "2025-09-08T03:56:33.000Z",
+      "manageableState": "installed",
+      "namespacePrefix": "et4ae5",
+      "type": "EmailFolder"
+    },
+    {
+      "createdById": "005dJ000000ajUsQAI",
+      "createdByName": "Nonprofit Success Pack",
+      "createdDate": "2025-04-28T06:03:39.000Z",
+      "fileName": "email/npsp__NPSP_Email_Templates",
+      "fullName": "npsp__NPSP_Email_Templates",
+      "id": "00ldJ0000008UduQAE",
+      "lastModifiedById": "005dJ000000ajUsQAI",
+      "lastModifiedByName": "Nonprofit Success Pack",
+      "lastModifiedDate": "2025-04-28T06:03:39.000Z",
+      "manageableState": "installed",
+      "namespacePrefix": "npsp",
+      "type": "EmailFolder"
+    },
+    {
+      "createdById": "005dJ000000amu9QAA",
+      "createdByName": "George Slater",
+      "createdDate": "2025-04-30T15:54:11.000Z",
+      "fileName": "email/sescore__Core_Template",
+      "fullName": "sescore__Core_Template",
+      "id": "00ldJ0000008XTSQA2",
+      "lastModifiedById": "005dJ000000amu9QAA",
+      "lastModifiedByName": "George Slater",
+      "lastModifiedDate": "2025-04-30T15:54:11.000Z",
+      "manageableState": "installed",
+      "namespacePrefix": "sescore",
+      "type": "EmailFolder"
+    },
+    {
+      "createdById": "005JO000001ORbxYAG",
+      "createdByName": "히엔",
+      "createdDate": "2025-11-11T07:08:14.000Z",
+      "fileName": "email/KOR_High_value_sponsorship_team",
+      "fullName": "KOR_High_value_sponsorship_team",
+      "id": "00lJO000000PvazYAC",
+      "lastModifiedById": "005JO000001ORbxYAG",
+      "lastModifiedByName": "히엔",
+      "lastModifiedDate": "2025-11-11T07:08:14.000Z",
+      "manageableState": "unmanaged",
+      "type": "EmailFolder"
+    }
+  ]
+}

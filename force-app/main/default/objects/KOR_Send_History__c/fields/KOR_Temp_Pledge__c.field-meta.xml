@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Temp_Pledge__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>When sending a text message from Temp Pledge, enter the Temp Pledge name. | US056
+Temp Pledge에서 문자 발송 시 Temp Pledge 이름을 입력합니다. | US056</description>
+    <label>Temp Pledge</label>
+    <referenceTo>KOR_Temp_Pledge__c</referenceTo>
+    <relationshipName>Send_History</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

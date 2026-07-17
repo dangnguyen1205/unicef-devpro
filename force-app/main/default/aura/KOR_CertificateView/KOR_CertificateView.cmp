@@ -1,0 +1,24 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" controller="KOR_CertificatePDFController" access="global">
+    
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    
+    <aura:attribute name="isUrlRendered" type="Boolean" default="false"/>
+    <aura:attribute name="isShowSpinner" type="Boolean" default="true"/>
+    <aura:attribute name="certificatePageUrl_vf" type="String" default=""/>
+    <aura:html tag="style">
+        .slds-modal__container {
+            overflow: auto !important;
+        }
+        
+        @media (min-width: 48em) {
+            .slds-modal__container {
+                width: 970px !important;
+                max-width: 970px !important;
+                min-width: 400px !important;
+            }
+        }
+    </aura:html>
+    <aura:if isTrue="{!v.isUrlRendered}" >
+        <iframe src="{!v.certificatePageUrl_vf}" class="slds-align_absolute-center" frameBorder="0" height="900" width="950" aura:id="vfIFrame" onload="{!c.handleIFrameOnload}"/>
+    </aura:if>
+</aura:component>

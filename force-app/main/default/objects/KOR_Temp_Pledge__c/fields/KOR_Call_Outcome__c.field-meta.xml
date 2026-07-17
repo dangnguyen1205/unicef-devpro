@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Call_Outcome__c</fullName>
+    <description>Field for managing the purpose of calls when receiving sponsorship application calls or consultation calls from Temp Pledge | US054
+Temp Pledge에서 후원신청 전화나 상담업무 전화 왔을 때 통화 목적 관리하는 필드 | US054</description>
+    <label>Call Outcome</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>KOR_Call_Purpose__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pledge Donation</fullName>
+                <default>false</default>
+                <label>Pledge Donation</label>
+            </value>
+            <value>
+                <fullName>One-Off Donation</fullName>
+                <default>false</default>
+                <label>One-Off Donation</label>
+            </value>
+            <value>
+                <fullName>Sponsorship on hold</fullName>
+                <default>false</default>
+                <label>Sponsorship on hold</label>
+            </value>
+            <value>
+                <fullName>Consultation Ended(Inquiry)</fullName>
+                <default>false</default>
+                <label>Consultation Ended(Inquiry)</label>
+            </value>
+            <value>
+                <fullName>Hang Up During Response</fullName>
+                <default>false</default>
+                <label>Hang Up During Response</label>
+            </value>
+            <value>
+                <fullName>Message to Phone Number</fullName>
+                <default>false</default>
+                <label>Message to Phone Number</label>
+            </value>
+            <value>
+                <fullName>Phone Number Verbal Information</fullName>
+                <default>false</default>
+                <label>Phone Number Verbal Information</label>
+            </value>
+            <value>
+                <fullName>Request for Record Confirmation</fullName>
+                <default>false</default>
+                <label>Request for Record Confirmation</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Immediate Hang Up</fullName>
+                <default>false</default>
+                <label>Immediate Hang Up</label>
+            </value>
+            <value>
+                <fullName>Call Failed (Outcall)</fullName>
+                <default>false</default>
+                <label>Call Failed (Outcall)</label>
+            </value>
+            <value>
+                <fullName>Consultation Ended(Consultation Unavailable)</fullName>
+                <default>false</default>
+                <label>Consultation Ended(Consultation Unavailable)</label>
+            </value>
+            <value>
+                <fullName>Consultation Ended(Other)</fullName>
+                <default>false</default>
+                <label>Consultation Ended(Other)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Consultation Unavailable</controllingFieldValue>
+            <valueName>Immediate Hang Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Consultation Unavailable</controllingFieldValue>
+            <valueName>Call Failed (Outcall)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sponsorship Consultation Unavailable</controllingFieldValue>
+            <valueName>Consultation Ended(Consultation Unavailable)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>ARS Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Method Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Amount Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Period Inquiry</controllingFieldValue>
+            <controllingFieldValue>UNICEF Group Inquiry</controllingFieldValue>
+            <controllingFieldValue>Campaign(Reward) Inquiry</controllingFieldValue>
+            <controllingFieldValue>Other Sponsorship Inquiry</controllingFieldValue>
+            <valueName>Pledge Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>ARS Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Method Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Amount Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Period Inquiry</controllingFieldValue>
+            <controllingFieldValue>UNICEF Group Inquiry</controllingFieldValue>
+            <controllingFieldValue>Campaign(Reward) Inquiry</controllingFieldValue>
+            <controllingFieldValue>Other Sponsorship Inquiry</controllingFieldValue>
+            <valueName>One-Off Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>ARS Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Method Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Amount Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Period Inquiry</controllingFieldValue>
+            <controllingFieldValue>UNICEF Group Inquiry</controllingFieldValue>
+            <controllingFieldValue>Campaign(Reward) Inquiry</controllingFieldValue>
+            <controllingFieldValue>Other Sponsorship Inquiry</controllingFieldValue>
+            <valueName>Sponsorship on hold</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>ARS Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Method Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Amount Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Period Inquiry</controllingFieldValue>
+            <controllingFieldValue>UNICEF Group Inquiry</controllingFieldValue>
+            <controllingFieldValue>Campaign(Reward) Inquiry</controllingFieldValue>
+            <controllingFieldValue>Other Sponsorship Inquiry</controllingFieldValue>
+            <valueName>Consultation Ended(Inquiry)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>One-Off Donation Inquiry</controllingFieldValue>
+            <controllingFieldValue>ARS Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Method Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Amount Inquiry</controllingFieldValue>
+            <controllingFieldValue>Sponsorship Period Inquiry</controllingFieldValue>
+            <controllingFieldValue>UNICEF Group Inquiry</controllingFieldValue>
+            <controllingFieldValue>Campaign(Reward) Inquiry</controllingFieldValue>
+            <controllingFieldValue>Other Sponsorship Inquiry</controllingFieldValue>
+            <valueName>Hang Up During Response</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Consultation Ended(Other)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Headquarters Transfer Related Inquiry</controllingFieldValue>
+            <valueName>Message to Phone Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Headquarters Transfer Related Inquiry</controllingFieldValue>
+            <valueName>Phone Number Verbal Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Headquarters Transfer Related Inquiry</controllingFieldValue>
+            <valueName>Request for Record Confirmation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Headquarters Transfer Related Inquiry</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

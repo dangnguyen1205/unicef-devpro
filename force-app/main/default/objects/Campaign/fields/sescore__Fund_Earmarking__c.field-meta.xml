@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Fund_Earmarking__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This Field Contains Information About How The Raised Funds Will Be Allocated In Accordance With UNICEF&apos;s Global Earmarking Policy | 86483</description>
+    <label>Fund Earmarking</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Fund_Earmarking_List</valueSetName>
+    </valueSet>
+</CustomField>

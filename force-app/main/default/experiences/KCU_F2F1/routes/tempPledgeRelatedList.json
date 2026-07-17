@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "032e4f2f-7e4a-410a-9d87-55467569086d",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "Temp_Pledge_Related_List__c",
+  "id" : "ca55a940-7fde-4270-95fd-a2b603d90485",
+  "label" : "Temp Pledge Related List",
+  "objectApiName" : "KOR_Temp_Pledge__c",
+  "routeType" : "relatedlist-a1v",
+  "type" : "route",
+  "urlPrefix" : "kor-temp-pledge"
+}

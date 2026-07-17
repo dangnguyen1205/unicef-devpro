@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__UTM_Marketing_Tactic__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The parameter identifies the tactic used in your marketing efforts | 156949</description>
+    <externalId>false</externalId>
+    <label>UTM Marketing Tactic</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

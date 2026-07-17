@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_L3_Required</fullName>
+    <active>true</active>
+    <description>캠페인 레벨이 L3인 경우, Aim, 연도, Objective, Channel, 캠페인 유형, 담당부서 필수값 처리</description>
+    <errorConditionFormula>AND( sescore__Campaign_Level__c == &apos;Level 3&apos;,
+	 			OR( ISBLANK(TEXT(sescore__Aim__c)),
+								 ISBLANK(TEXT(KOR_Year__c)),
+		 					 ISBLANK(TEXT(sescore__Campaign_Objective__c)),
+			 				 ISBLANK(TEXT(sescore__Channel__c)),
+				 			 ISBLANK(TEXT(KOR_Campaign_Type__c)),
+								 ISBLANK(TEXT( KOR_Department__c ))
+							)
+				)</errorConditionFormula>
+    <errorMessage>If the campaign level is 3, the Aim, Year, Objective, Channel, Campaign Type are required.</errorMessage>
+</ValidationRule>

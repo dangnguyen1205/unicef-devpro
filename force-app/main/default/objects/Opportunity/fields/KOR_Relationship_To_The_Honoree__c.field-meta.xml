@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Relationship_To_The_Honoree__c</fullName>
+    <description>Field to enter when donation type is &apos;Legacy&apos; | US006
+후원금 유형이 &apos;유산기부&apos; 일 때 추모대상자와의 관계 입력하는 필드 | US00</description>
+    <externalId>false</externalId>
+    <label>Relationship to the Honoree</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Cancel_Channel__c</fullName>
+    <label>Cancel Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>STCH01</fullName>
+                <default>false</default>
+                <label>01.금융거래해지</label>
+            </value>
+            <value>
+                <fullName>STCH11</fullName>
+                <default>false</default>
+                <label>11.인바운드 콜센터</label>
+            </value>
+            <value>
+                <fullName>STCH21</fullName>
+                <default>false</default>
+                <label>21.아웃: On-Hold 1 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH22</fullName>
+                <default>false</default>
+                <label>22.아웃: On-Hold 3탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH24</fullName>
+                <default>false</default>
+                <label>24.리젝션 처리</label>
+            </value>
+            <value>
+                <fullName>STCH25</fullName>
+                <default>false</default>
+                <label>25.아웃: On-Hold 7 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH32</fullName>
+                <default>false</default>
+                <label>32.아웃: 업그레이드콜 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH34</fullName>
+                <default>false</default>
+                <label>34.아웃: 기타콜 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH35</fullName>
+                <default>false</default>
+                <label>35.아웃: 해피콜 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH55</fullName>
+                <default>false</default>
+                <label>36.F2F 위탁사: 해피콜 탈퇴요청</label>
+            </value>
+            <value>
+                <fullName>STCH51</fullName>
+                <default>false</default>
+                <label>51.일대일게시판</label>
+            </value>
+            <value>
+                <fullName>STCH52</fullName>
+                <default>false</default>
+                <label>52.일대일게시판+아웃TM</label>
+            </value>
+            <value>
+                <fullName>STCH53</fullName>
+                <default>false</default>
+                <label>53.이메일</label>
+            </value>
+            <value>
+                <fullName>STCH54</fullName>
+                <default>false</default>
+                <label>54.이메일+아웃TM</label>
+            </value>
+            <value>
+                <fullName>STCH56</fullName>
+                <default>false</default>
+                <label>56.후원기간설정</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Approval_Number__c</fullName>
+    <description>Approval number of the card company (KCP, Naver Pay) returned when payment is successful | US024
+결제 성공 시 리턴되는 카드사(KCP, 네이버페이)의 승인번호 | US024</description>
+    <externalId>false</externalId>
+    <inlineHelpText>NHN KCP - 거래번호(tno), 네이버페이 - 결제번호(paymentId)</inlineHelpText>
+    <label>Approval Number</label>
+    <length>100</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

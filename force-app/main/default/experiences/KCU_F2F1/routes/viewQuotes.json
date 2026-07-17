@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "dc67097a-ca62-4c75-acd5-311ace473944",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "View_Quote_List",
+  "id" : "78875bff-09ec-4c66-8cf8-9264ab881971",
+  "label" : "View Quotes",
+  "routeType" : "quote-list",
+  "type" : "route",
+  "urlPrefix" : "quote-list"
+}

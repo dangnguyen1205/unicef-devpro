@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Sub_Channel__c</fullName>
+    <deprecated>false</deprecated>
+    <description>(Deprecated.) This Field Contains A Sub-categorisation Of The Campaign&apos;s Channel And Is A Dependent Picklist | 86483</description>
+    <label>DEPRECATED: Sub-Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Campaign_Sub_Channel_List</valueSetName>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_No_Action_Required__c</fullName>
+    <description>TM Outbound 상담유형의 처리필요없다라는 것입니다.
+This is a &quot;No Action Required&quot; case for the TM Outbound consultation type.</description>
+    <label>No Action Required</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Duplicate TM Campaign</fullName>
+                <default>false</default>
+                <label>Duplicate TM Campaign</label>
+            </value>
+            <value>
+                <fullName>Already Resolved</fullName>
+                <default>false</default>
+                <label>Already Resolved</label>
+            </value>
+            <value>
+                <fullName>Refusal/Stop Already Recorded</fullName>
+                <default>false</default>
+                <label>Refusal/Stop Already Recorded</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

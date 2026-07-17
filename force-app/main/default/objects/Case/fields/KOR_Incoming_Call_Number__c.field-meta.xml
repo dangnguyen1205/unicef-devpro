@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Incoming_Call_Number__c</fullName>
+    <description>The phone number captured when the donor&apos;s call was missed or queued for callback.
+후원자의 전화가 부재중이거나 콜백 대기열에 등록되었을 때 수집된 전화번호입니다.</description>
+    <label>Incoming Call Number</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Phone</type>
+</CustomField>

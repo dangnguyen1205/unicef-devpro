@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_GA_Code__c</fullName>
+    <description>If the campaign is Level 3, manage the GA code for that campaign. | US077
+캠페인 Level 3인 경우 해당 캠페인의 GA 코드를 관리합니다. | US077</description>
+    <externalId>false</externalId>
+    <label>GA Code</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

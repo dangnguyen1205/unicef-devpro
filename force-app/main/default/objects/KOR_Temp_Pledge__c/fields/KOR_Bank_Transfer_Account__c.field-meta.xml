@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Bank_Transfer_Account__c</fullName>
+    <description>If the processing task is &apos;one-off donation&apos;, select a bank transfer account | US051
+처리업무가 &apos;일시후원&apos;일 경우 무통장입금계좌 선택 | US051</description>
+    <label>Bank Transfer Account</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>국민은행 343-25-0003-316</fullName>
+                <default>false</default>
+                <label>국민은행 343-25-0003-316</label>
+            </value>
+            <value>
+                <fullName>우리은행 124-04-107761</fullName>
+                <default>false</default>
+                <label>우리은행 124-04-107761</label>
+            </value>
+            <value>
+                <fullName>농협 355-0023-5078-33</fullName>
+                <default>false</default>
+                <label>농협 355-0023-5078-33</label>
+            </value>
+            <value>
+                <fullName>하나은행 272-810016-46404</fullName>
+                <default>false</default>
+                <label>하나은행 272-810016-46404</label>
+            </value>
+            <value>
+                <fullName>외환은행 631000397535</fullName>
+                <default>false</default>
+                <label>외환은행 631000397535</label>
+            </value>
+            <value>
+                <fullName>신한은행 140-009-903764</fullName>
+                <default>false</default>
+                <label>신한은행 140-009-903764</label>
+            </value>
+            <value>
+                <fullName>우체국(전용계좌) 010777-01-000384</fullName>
+                <default>false</default>
+                <label>우체국(전용계좌) 010777-01-000384</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

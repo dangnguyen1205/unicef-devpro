@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Overdue_Pledge_Reject</fullName>
+    <availability>online</availability>
+    <description>정기후원을 장기미납 순으로 정해진 처리 건수 만큼 중단 시킨다.</description>
+    <displayType>massActionButton</displayType>
+    <height>600</height>
+    <linkType>page</linkType>
+    <masterLabel>Overdue Pledge Reject</masterLabel>
+    <openType>sidebar</openType>
+    <page>KOR_OverduePledgeRejectionList</page>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+</WebLink>

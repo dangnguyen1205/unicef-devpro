@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Campaign_Level_Max</fullName>
+    <active>true</active>
+    <description>캠페인 레벨은 L3까지만 생성 가능</description>
+    <errorConditionFormula>sescore__Campaign_Level__c == &apos;Level 4&apos;</errorConditionFormula>
+    <errorMessage>Campaigns can only be created up to Level 3.</errorMessage>
+</ValidationRule>

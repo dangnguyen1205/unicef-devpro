@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Immediate_Payment__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>DRTV/F2F를 통해 후원 신청 시 즉시결제 희망 여부를 관리한다. | US044
+Manage your preference for immediate payment when applying for sponsorship through DRTV/F2F. | US044</description>
+    <label>Is Immediate Payment</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

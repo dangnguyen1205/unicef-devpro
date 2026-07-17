@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Payment_Method__c</fullName>
+    <description>Display the &apos;Payment Method&apos; of the donation included in the certificate issuance application period. | US072
+증명서 발급신청 기간에 포함되는 후원금의 &apos;결제방식&apos;을 표시합니다. | US072</description>
+    <externalId>false</externalId>
+    <formula>IF( TEXT( $User.LanguageLocaleKey ) = &quot;ko&quot;,
+			CASE( TEXT(KOR_Donation__r.sescore__Payment_Method__c),
+								&quot;CMS&quot;, &quot;자동이체&quot;,
+								&quot;Card&quot;, &quot;신용카드&quot;,
+								&quot;Naver Pay&quot;, &quot;네이버페이&quot;,
+								&quot;Giro&quot;, &quot;지로&quot;,
+								&quot;ATS&quot;, &quot;ATS&quot;,
+								&quot;VAccount&quot;, &quot;가상계좌&quot;,
+								&quot;Deposit Unicef Account&quot;, &quot;무통장입금&quot;,
+								&quot;Cash&quot;, &quot;현금&quot;,
+								&quot;&quot;),
+			TEXT(KOR_Donation__r.sescore__Payment_Method__c)
+			)</formula>
+    <label>Payment Method</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

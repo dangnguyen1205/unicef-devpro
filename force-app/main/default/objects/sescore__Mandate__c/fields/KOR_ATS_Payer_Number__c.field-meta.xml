@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ATS_Payer_Number__c</fullName>
+    <description>Enter your ATS payer number (As-Is KCU-ID) | US-108
+ATS 납부자번호를 입력합니다. (As-Is KCU-ID) | US-108</description>
+    <externalId>false</externalId>
+    <inlineHelpText>KCU-ID</inlineHelpText>
+    <label>ATS Payer Number</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

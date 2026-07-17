@@ -1,0 +1,54 @@
+.center {
+    text-align: center;
+}
+
+table, td, th {
+  border: 1px solid;
+  padding: 10px;
+}
+
+th {
+    text-align: center;
+    font-weight: bold;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.tbl-label {
+  background: lightgray;
+}
+
+.tbl-result {
+  background: #FFE6E9;
+}
+
+.two-columns {
+  width: 50%;
+  margin: auto;
+}
+
+.picklist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pickval {
+    width: 32%;
+    border: 1px solid var(--lwc-colorBorder,rgb(229, 229, 229));
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    margin: 10px;
+}
+
+.is-active {
+    background-color: antiquewhite;
+    border-color: burlywood !important;
+}

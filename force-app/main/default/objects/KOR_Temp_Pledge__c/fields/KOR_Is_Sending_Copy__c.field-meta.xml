@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Sending_Copy__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>F2F를 통해 후원 신청 시 약정서 사본 수신 여부를 관리한다. | US044
+Manage whether to receive a copy of the agreement when applying for sponsorship through F2F. | US044</description>
+    <label>Is Sending Copy</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>KOR_Interface_id__c</columns>
+    <columns>KOR_Transaction_No__c</columns>
+    <columns>KOR_Request_Count__c</columns>
+    <columns>KOR_Response_Count__c</columns>
+    <columns>KOR_Request_Date__c</columns>
+    <columns>KOR_Run_Result__c</columns>
+    <columns>KOR_Run_Time_Second__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>

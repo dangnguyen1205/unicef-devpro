@@ -1,0 +1,159 @@
+<template>
+    <!-- PAGE HEADER -->
+    <div class="slds-page-header" data-class="page-header">
+        <!-- HEADER ROW -->
+        <div class="slds-page-header__row">
+            <!-- TITLE -->
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <!-- ICON -->
+                    <div class="slds-media__figure">
+                        <lightning-icon
+                            icon-name="custom:custom53"
+                            alternative-text={objectLabelPlural}
+                            title={objectLabelPlural}
+                        ></lightning-icon>
+                    </div>
+                    <!-- BODY -->
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <!-- title -->
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span>{objectLabelPlural}</span>
+                                    <span class="slds-page-header__title slds-truncate listview-title" title="All">All</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ACTIONS -->
+            <div class="slds-page-header__col-actions">
+                <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                        <lightning-button-group>
+                            <!-- new button -->
+                            <lightning-button
+                                label={customLabels.kor_ann_lbNew}
+                                onclick={handleNew}
+                                lwc:if={isCreateable}
+                            ></lightning-button>
+                            <!-- delete button -->
+                            <lightning-button
+                                label={customLabels.kor_ann_lbDelete}
+                                onclick={handleDelete}
+                                lwc:if={isDeletable}
+                            ></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- HEADER ROW -->
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-meta slds-p-top_medium">
+                <p class="slds-page-header__meta-text slds-text-body--small">
+                    <span>{listviewInfo}</span>
+                    <span lwc:if={sortByLabel}> • {customLabels.kor_ann_lbSortBy} {sortByLabel}</span>
+                    <template lwc:if={isKoreanLanguage}>
+                        <span> • <lightning-relative-date-time value={now}></lightning-relative-date-time> {customLabels.kor_ann_lbUpdated}</span>
+                    </template>
+                    <template lwc:else>
+                        <span> • Update <lightning-relative-date-time value={now}></lightning-relative-date-time></span>
+                    </template>
+                </p>
+            </div>
+            <!-- header controls -->
+            <div class="slds-page-header__col-controls">
+                <div class="slds-page-header__controls">
+                    <!-- important -->
+                    <div class="slds-page-header__control">
+                        <div class="slds-dropdown-trigger slds-dropdown-trigger_click">
+                            <lightning-combobox
+                                name="importanceFilter"
+                                variant="label-inline"
+                                label={importanceLabel}
+                                options={importanceOptions}
+                                value="none"
+                                onchange={handleImportanceChange}
+                                class="importance-combobox"
+                            ></lightning-combobox>
+                        </div>
+                    </div>
+                    <!-- search -->
+                    <div class="slds-page-header__control">
+                        <div class="slds-dropdown-trigger slds-dropdown-trigger_click">
+                           <lightning-input
+                                name="enter-search"
+                                variant="label-hidden"
+                                type="search"
+                                placeholder={customLabels.kor_ann_txtSearchName}
+                                oncommit={handleSearchInputCommit}
+                            ></lightning-input>
+                        </div>
+                    </div>
+                    <!-- refresh -->
+                    <div class="slds-page-header__control">
+                        <div class="slds-dropdown-trigger slds-dropdown-trigger_click">
+                            <lightning-button-icon
+                                icon-name="utility:refresh"
+                                alternative-text="refresh"
+                                title="refresh"
+                                variant="border-filled"
+                                onclick={handleRefreshListview}
+                            ></lightning-button-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE BODY -->
+    <div class="slds-card slds-is-relative page-body">
+        <!-- datatable -->
+        <template lwc:if={announcementData.length}>
+            <c-kor_announcement-custom-type-datatable
+                key-field="Id"
+                columns={columns}
+                data={announcementData}
+                column-widths-mode="auto"
+                sorted-by={sortedBy}
+                onsort={doSort}
+                sorted-direction={sortedDirection}
+                show-row-number-column
+                lwc:ref="announcementTable"
+            ></c-kor_announcement-custom-type-datatable>
+            <!-- enable-infinite-loading={enableInfiniteLoading}
+            onloadmore={loadMoreData} -->
+
+            <!-- load more button -->
+            <div class="slds-p-vertical_medium slds-align_absolute-center" lwc:if={hasMoreRecords}>
+                <lightning-button
+                    name="loadMoreAnnouncements"
+
+                    label={customLabels.kor_ann_lbViewMore}
+                    title={customLabels.kor_ann_lbViewMore}
+                    onclick={loadMoreData}
+                ></lightning-button>
+            </div>
+
+        </template>
+        <!-- no content illustration -->
+        <template lwc:else>
+            <c-kor_illustrations illustration-name="noContent" illustration-size="large"></c-kor_illustrations>
+            <div class="slds-size--1-of-1 slds-align--absolute-center slds-p-top--small">
+                <p class="slds-text-body_regular slds-text-heading_small slds-text-align--center">{messageBody}</p>
+            </div>
+        </template>
+
+        <!-- spinner -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </div>
+</template>

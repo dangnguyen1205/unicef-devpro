@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Sbrm_Status__c</fullName>
+    <deprecated>false</deprecated>
+    <description>SBRM Status is based on Pledge Status and combination of number of installments, Pledge and Installment frequency, Last Expected Payment Date, Next Expected Payment Date and On Hold date | 78650 | 177416</description>
+    <externalId>false</externalId>
+    <formula>IF((CONTAINS(TEXT(npsp__Status__c), &quot;Burnt&quot;) || TEXT(npsp__Status__c) = &quot;Enrollment_Rejected&quot;), &quot;Pre-debit Attrited&quot;,
+  IF((TEXT(npsp__Status__c) = &quot;Rejected&quot; || TEXT(npsp__Status__c) = &quot;Cancelled&quot;), &quot;Attrited&quot;,
+    IF(((TEXT(npsp__Status__c) = &quot;Active&quot; || TEXT(npsp__Status__c) = &quot;Enrolled_Manual&quot;) &amp;&amp; npe03__Total_Paid_Installments__c = 0) || TEXT(npsp__Status__c) = &quot;New&quot; || TEXT(npsp__Status__c) = &quot;Verified&quot; || TEXT(npsp__Status__c) = &quot;Enrollment_In_Progress&quot;, &quot;Awaiting Fulfilment&quot;,
+      IF(sescore__Active_On_Hold_Sbrm__c = true, &quot;Active Onhold&quot;,
+        IF(((TEXT(npsp__Status__c) = &quot;Active&quot; || TEXT(npsp__Status__c) = &quot;Enrolled_Manual&quot;) &amp;&amp; ((npsp__InstallmentFrequency__c &gt; 1 || sescore__Pledge_Frequency__c != &quot;Monthly&quot;) &amp;&amp; sescore__Next_Expected_Payment_Date_Sbrm__c &gt;= DATE(YEAR(ADDMONTHS(TODAY(), 1)), MONTH(ADDMONTHS(TODAY(), 1)), 1) &amp;&amp; npe03__Last_Payment_Date__c &lt; DATE(YEAR(TODAY()), MONTH(TODAY()), 1)) || (TEXT(npsp__Status__c) = &quot;Paused&quot;)), &quot;Active Not Due&quot;,
+          IF((TEXT(npsp__Status__c) = &quot;Active&quot; || TEXT(npsp__Status__c) = &quot;Enrolled_Manual&quot;) &amp;&amp; npe03__Total_Paid_Installments__c &gt;= 1 &amp;&amp; MONTH(sescore__Next_Expected_Payment_Date_Sbrm__c) = MONTH(TODAY()) || MONTH(npe03__Last_Payment_Date__c) = MONTH(TODAY()), &quot;Active Paid&quot;,
+            &quot;No criteria met&quot;)
+        )
+      )
+    )
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>SBRM Status is based on Pledge Status and combination of number of installments, Pledge and Installment frequency, Last Expected Payment Date, Next Expected Payment Date and On Hold date</inlineHelpText>
+    <label>SBRM Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

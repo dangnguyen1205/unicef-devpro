@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Birthdate_text__c</fullName>
+    <description>Matching Rule과 Duplicate Rule에서 후원자의 생년월일을 비교하기 위해 시스템에서 업데이트 해주는 필드</description>
+    <externalId>false</externalId>
+    <label>Birthdate (text2)</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

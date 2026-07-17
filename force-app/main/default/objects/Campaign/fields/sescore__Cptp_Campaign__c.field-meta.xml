@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Cptp_Campaign__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Classifies the campaign as a CPTP activity | 77790</description>
+    <inlineHelpText>To identify a CPTP Campaign for CPTP Income allocation in reporting</inlineHelpText>
+    <label>CPTP Campaign</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

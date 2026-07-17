@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <masterLabel>KOR Contact Potential Duplicates</masterLabel>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+              <object>Contact</object>
+            </objects>
+
+            <property
+                label="Icon name"
+                name="iconName"
+                type="String"
+                placeholder="name of SLDS icon (e.g standard:merge)"
+                default="standard:merge"
+                description="Name of the SLDS icon." />
+
+            <!-- <property
+                label="Max Row"
+                name="maxRowSelect"
+                type="Integer"
+                default="2"
+                max="3"
+                min="2"
+                description="Number of records to-be merged" /> -->
+
+            <property
+                label="Show duplicates in toast message "
+                name="showDuplicatesInToast"
+                type="Boolean" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

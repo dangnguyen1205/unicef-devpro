@@ -1,0 +1,251 @@
+<template>
+    <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open">
+
+        <!-- MODAL CONTAINER -->
+        <div class="slds-modal__container custom-modal__container">
+            <!-- modal close button -->
+            <button class="slds-button slds-button_icon slds-modal__close">
+                <lightning-button-icon
+                    icon-name="utility:close"
+                    alternative-text="close"
+                    title="Close"
+                    size="medium"
+                    onclick={handleCloseQuickAction}
+                ></lightning-button-icon>
+            </button>
+
+            <!-- MODAL HEADER -->
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">결제정보 {realParentTabId}</h1>
+            </div>
+
+            <!-- MODAL BODY -->
+            <div class="slds-modal__content slds-p-around_medium custom-modal-body" id="modal-content-id-1">
+                <!-- FIELD SECTION 1 -->
+                <div class="slds-size_1-of-1 slds-grid slds-p-bottom_small">
+                    <!-- LEFT COLUMN -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- total count -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>총 건수</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{totalPaymentCount}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- payment method -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>결제방식</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.Payment_Method__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- approval number -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>승인번호</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.KOR_Approval_Number__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- RIGHT COLUMN -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- total cancel amount -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>합산 취소금액</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.KOR_CancelRefund_Amount__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- reference -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>주문번호</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.KOR_Payment_Reference__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- current date -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>취소요청일자</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <lightning-formatted-date-time value={currentDate}></lightning-formatted-date-time></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FIELD SECTION 2 -->
+                <div class="slds-size_1-of-1 slds-grid slds-p-bottom_small">
+                    <!-- COLUMN -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- total count -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>취소/환불 요청 사유</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.KOR_CancelRefund_Request_Reason__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- input reason -->
+                <div class="slds-size_1-of-1 slds-m-bottom_small slds-p-horizontal_small">
+                    <lightning-input
+                        label="취소/환불 승인 비고"
+                        required
+                        message-when-value-missing={missingReasonMessage}
+                        lwc:ref="cancelReasonInput"
+                    ></lightning-input>
+                </div>
+
+                <!-- FIELD SECTION 3 -->
+                <div class="slds-size_1-of-1 slds-grid slds-p-bottom_small">
+                    <!-- LEFT COLUMN -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- status -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>상태</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{recordValue.KOR_Status__c}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- is statement recieve -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>취소/환불 사유서 접수여부:</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <lightning-input type="checkbox" variant="label-hidden" checked={recordValue.KOR_Is_CancelRefund_Statement__c} disabled></lightning-input>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <!-- RIGHT COLUMN -->
+                    <div class="flex-width">
+                        <div class="slds-col slds-p-horizontal_small">
+                            <!-- current user -->
+                            <div class="slds-grid slds-col slds-has-flexi-truncate">
+                                <div class="slds-grid slds-size_1-of-1 label-stacked">
+                                    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly slds-form-element_stacked">
+                                        <div class="slds-form-element__label">
+                                            <span>취소/환불 담당자</span>
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-form-element__static slds-grow">
+                                                <span>{userName}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- spinner -->
+                <div if:true={showSpinner}>
+                    <lightning-spinner
+                        alternative-text="Loading..."
+                        variant="brand">
+                    </lightning-spinner>
+                </div>
+            </div>
+
+            <!-- MODAL FOOTER -->
+            <div class="slds-modal__footer">
+                <span lwc:if={showValidationMessage} class="slds-text-color_error slds-m-right_x-small">{validationErrorMessage}<span lwc:if={showDonationLink} class="custom-text-link" onclick={navigateToDonation}>{donationName}</span></span>
+                <lightning-button
+                    name="processButton"
+                    variant="brand"
+                    label="처리"
+                    onclick={handleProcessButton}
+                    disabled={isDisableProcessButton}
+                ></lightning-button>
+            </div>
+        </div>
+    </section>
+
+    <!-- <div class="slds-backdrop slds-backdrop_open" role="presentation"></div> -->
+</template>

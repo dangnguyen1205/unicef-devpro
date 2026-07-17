@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Rdm_Sub_Channel__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Used for extraction of RDM reports only | 111353</description>
+    <externalId>false</externalId>
+    <formula>IF(BEGINS(TEXT(Campaign.sescore__Channel__c), &quot;F2F&quot;),
+	TEXT(Campaign.sescore__Channel__c),
+	IF(BEGINS(TEXT(Campaign.sescore__Channel__c),&quot;DM&quot;),
+		IF(ISPICKVAL(sescore__Response_Channel__c, &quot;Self-fold BRE Flyers&quot;),
+			&quot;DM self-fold BRE flyers&quot;,
+			TEXT(Campaign.sescore__Channel__c)
+		),
+		IF(ISPICKVAL(Campaign.sescore__Channel__c, &quot;TM Outbound&quot;),
+			IF(Campaign.sescore__Cptp_Campaign__c,
+				&quot;TM Outbound CPTP&quot;,
+				CASE(TEXT(Campaign.sescore__Aim__c),
+					&quot;CON&quot;,&quot;TM Outbound Conversion&quot;,
+					&quot;ACQ&quot;,&quot;TM Outbound Cold&quot;,
+					&quot;REA&quot;,&quot;TM Outbound Reactivation&quot;,
+					&quot;VMAX&quot;,&quot;TM Outbound Cross-Selling&quot;,null
+				)
+			),
+			IF(ISPICKVAL(Campaign.sescore__Channel__c, &quot;TM Inbound&quot;),
+				&quot;TM Inbound&quot;,
+				IF(BEGINS(TEXT(Campaign.sescore__Channel__c), &quot;Digital Organic&quot;),
+					CASE(TEXT(sescore__Response_Channel__c),
+						&quot;Digital Organic Direct&quot;,&quot;Digital Organic Direct&quot;,
+						&quot;Digital Organic Search&quot;,&quot;Digital Organic Search Engine Optimization (SEO)&quot;,
+						&quot;Digital Organic Social&quot;,&quot;Digital Organic social organic&quot;,
+						&quot;Digital Organic Referral&quot;,&quot;Digital Organic Referral&quot;,
+						IF(NOT(ISBLANK(TEXT(sescore__Response_Channel__c))),
+							&quot;Digital Organic Other&quot;,
+							null
+							)
+						),
+						IF(ISPICKVAL(Campaign.sescore__Channel__c, &quot;Digital Promoted (Paid)&quot;),
+							CASE(TEXT(sescore__Response_Channel__c),
+								&quot;Digital Organic Direct&quot;,&quot;Digital Paid Search Engine Marketing (SEM)&quot;,
+								&quot;Digital Paid Display Advertising&quot;,&quot;Digital Paid Display Advertising&quot;,
+								&quot;Digital Paid Rewards&quot;,&quot;Digital Paid Rewards&quot;,
+								&quot;Email&quot;,&quot;Digital Paid Email&quot;,
+								&quot;Digital Paid Social&quot;,&quot;Digital Paid Social&quot;,null
+							),
+						CASE(TEXT(Campaign.sescore__Channel__c),
+							&quot;Telethon&quot;,&quot;Telethon&quot;,
+							&quot;SMS&quot;,&quot;SMS&quot;,
+							&quot;DRTV&quot;,
+							CASE(TEXT(sescore__Response_Channel__c),
+								&quot;TM Inbound Agency&quot;,&quot;DRTV TM Inbound&quot;,
+								&quot;TM Inbound Donor Service&quot;,&quot;DRTV TM Inbound Donor Service&quot;,
+								&quot;TM Outbound Call Back&quot;,&quot;DRTV TM Outbound Call Back&quot;,
+								&quot;TM Outbound&quot;,&quot;DRTV TM Outbound Conversion&quot;,
+								&quot;SMS&quot;,&quot;DRTV SMS&quot;,
+								&quot;Email&quot;,&quot;DRTV Email&quot;,
+								IF(AND(NOT(ISBLANK(sescore__Utm_Medium__c)),sescore__Utm_Medium__c&lt;&gt;&quot;email&quot;),
+									&quot;DRTV Web&quot;,null
+								)
+							),
+							IF(NOT(ISBLANK(TEXT(Campaign.sescore__Channel__c))),
+								&quot;Other&quot;,
+								null
+							)
+							
+						)	
+
+					)	
+				
+				)
+			)
+		)
+	)
+)</formula>
+    <label>RDM Sub Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Status__c</fullName>
+    <description>Manage out call status. | US054
+아웃콜 상태를 관리합니다. | US054</description>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Unprocessed</fullName>
+                <default>true</default>
+                <label>Unprocessed</label>
+            </value>
+            <value>
+                <fullName>Processing completed</fullName>
+                <default>false</default>
+                <label>Processing completed</label>
+            </value>
+            <value>
+                <fullName>Registration</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Registration</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

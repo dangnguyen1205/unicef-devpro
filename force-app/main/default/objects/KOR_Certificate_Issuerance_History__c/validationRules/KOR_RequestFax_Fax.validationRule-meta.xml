@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_RequestFax_Fax</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND( OR(ISNEW(), ISCHANGED(KOR_Fax__c), ISCHANGED(KOR_Request_Fax__c)), KOR_Request_Fax__c = TRUE),
+			ISBLANK( KOR_Fax__c ),
+			FALSE)</errorConditionFormula>
+    <errorDisplayField>KOR_Fax__c</errorDisplayField>
+    <errorMessage>If Request Fax is checked, please enter Fax.</errorMessage>
+</ValidationRule>

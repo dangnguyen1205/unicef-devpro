@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Fundraiser__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>It will be used to refer the Fundraiser Contact. | 76881</description>
+    <label>Fundraiser</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipLabel>Recurring Donations (Fundraiser)</relationshipLabel>
+    <relationshipName>Fundraiser_Recurring_Donations</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

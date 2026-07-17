@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Payment_Submethod__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Controlled by Payment Method | 78656</description>
+    <label>Payment Submethod</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Payment_Method__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Payment_Submethods_Donation</valueSetName>
+    </valueSet>
+</CustomField>

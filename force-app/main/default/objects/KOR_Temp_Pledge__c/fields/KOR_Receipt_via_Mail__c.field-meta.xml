@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Receipt_via_Mail__c</fullName>
+    <description>Manage consent from receipt via mail | US054
+영수증 우편 수신 동의 관리 | US054</description>
+    <label>Receipt via Mail</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Additional_Consent</valueSetName>
+    </valueSet>
+</CustomField>

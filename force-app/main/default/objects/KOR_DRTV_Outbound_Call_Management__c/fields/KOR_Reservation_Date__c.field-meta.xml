@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Reservation_Date__c</fullName>
+    <description>On a reservation call, enter the completion date. | US054
+예약콜 시, 완료일시를 입력합니다, | US054</description>
+    <label>Reservation Date</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

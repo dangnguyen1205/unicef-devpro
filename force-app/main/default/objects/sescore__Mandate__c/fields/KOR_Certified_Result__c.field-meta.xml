@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Certified_Result__c</fullName>
+    <description>If Payment Method is &apos;CMS&apos;, the Certified Result is stored. | US019
+결제수단이 &apos;자동이체&apos;인 경우, 금융결제원 자동이체 인증결과를 저장합니다.| US019</description>
+    <externalId>false</externalId>
+    <label>Certified Result</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

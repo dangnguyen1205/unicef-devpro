@@ -1,0 +1,90 @@
+<!--************************************************************************************
+* File Name        : KOR_Mandates_Issue_Batchkey
+* Author            : sj.Kang
+* Date                : 2025-06-20
+* Tester            :
+* Description        : 카드배치키 발급 Button
+* Modification Log
+* ===================================================================================
+* Ver      Date            Author          Modification
+* ===================================================================================
+*  1.0      2025-06-20        sj.Kang            Create
+* **********************************************************************************-->
+
+<aura:component access="global" controller="KOR_Mandates_Issue_BatchkeyController" implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" description="KOR_Mandates_Issue_Batchkey">
+    <lightning:workspaceAPI  aura:id="workspace"/>
+
+    <aura:attribute name="objMandates" type="sescore__Mandate__c" description="결제수단"/>
+    <aura:attribute name="isShowSpinner" type="Boolean" default="false" />
+    <aura:attribute name="maskedCardNumber" type="String" default="" />
+    <aura:attribute name="isIssuanceButton" type="Boolean" default="true" />
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    <aura:attribute name="cancelLabel" type="String" default="취소" />
+
+    <aura:html tag="style">
+        .slds-modal__container{
+        min-width: 30px !important;
+        max-width: 50% !important;
+        padding: 0 20px;
+        }
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content {
+        overflow-y: hidden !important;
+        height: unset !important;
+        max-height: unset !important;
+        }
+    </aura:html>
+
+    <div class="loading_wheel">
+        <aura:if isTrue="{!v.isShowSpinner}">
+            <lightning:spinner variant="brand" size="medium" />
+        </aura:if>
+    </div>
+
+    <div class="slds-col modal-body scrollable slds-p-around--medium">
+        <!-- Modal Header -->
+        <div class="slds-modal__header">
+            <lightning:buttonIcon iconName="utility:close" size="large" alternativeText="Close" variant="bare-inverse" class="slds-modal__close" onclick="{!c.fnModalCancel}" />
+            <h2 class="title slds-text-heading--medium">
+                <label>자동결제 배치키 발급</label>
+            </h2>
+        </div>
+        <div>
+            <div class="slds-modal__content slds-p-around_large">
+                <div class="slds-form">
+                    <div class="slds-form__row">
+                        <div class="slds-grid slds-size_1-of-1">
+                            <div class="slds-form__item">
+                                <lightning:input type="text" label="후원자명"  value="{!v.objMandates.sescore__Contact__r.Name}" variant="label-inline" readonly="true"/>
+                            </div>
+                            <div class="slds-form__item">
+                                <lightning:input type="text" label="카드사"  value="{!v.objMandates.KOR_Bank_Card_Name__r.Name}" variant="label-inline" readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-form__row">
+                        <div class="slds-grid slds-size_1-of-1">
+                            <div class="slds-form__item">
+                                <lightning:input type="text" label="카드번호"  value="{!v.maskedCardNumber}" variant="label-inline" readonly="true"/>
+                            </div>
+                            <div class="slds-form__item">
+                                <lightning:input type="text" label="생년월일/사업자번호"  value="{!v.objMandates.KOR_Resident_Registration_Number__c}" variant="label-inline" readonly="true"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-col modal-footer slds-modal__footer">
+            <lightning:button variant="neutral" label="{!v.cancelLabel}" onclick="{!c.fnCancel}" disabled="{!v.isShowSpinner}"/>
+            <lightning:button variant="brand" label="발급" onclick="{!c.fnIssuance}" disabled="{!v.isIssuanceButton}"/>
+        </div>
+    </div>
+
+</aura:component>

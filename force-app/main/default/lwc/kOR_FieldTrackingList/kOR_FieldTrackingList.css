@@ -1,0 +1,15 @@
+.customDataTable {
+    position: 'relative';
+    width: 100% !important;
+    overflow: auto;
+    white-space: nowrap;
+}
+
+.customHeaderAligment {
+    align-items: anchor-center !important;
+}
+
+.customFooter { 
+    width: 100% !important;
+    cursor: pointer;
+}

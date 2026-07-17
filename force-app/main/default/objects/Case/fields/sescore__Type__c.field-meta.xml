@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Type of the case | 78677</description>
+    <inlineHelpText>Type of the case</inlineHelpText>
+    <label>Type</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>TM Outbound</fullName>
+                <default>false</default>
+                <label>TM Outbound</label>
+            </value>
+            <value>
+                <fullName>TM Inbound</fullName>
+                <default>false</default>
+                <label>TM Inbound</label>
+            </value>
+            <value>
+                <fullName>Call back</fullName>
+                <default>false</default>
+                <label>Call back</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

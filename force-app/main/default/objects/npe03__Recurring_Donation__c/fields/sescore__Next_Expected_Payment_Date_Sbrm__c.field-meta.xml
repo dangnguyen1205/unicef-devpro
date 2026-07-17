@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Next_Expected_Payment_Date_Sbrm__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This formula is used to calculate the next expected payment date based on the installment period. If the installment period is &apos;Monthly&apos; or &apos;Yearly&apos;, it adds the appropriate number of months to the Last Expected Payment date to find the next payment date. If the installment period is anything other than &apos;Monthly&apos; or &apos;Yearly&apos;, it returns NULL to indicate that the next payment date cannot be calculated | 177416</description>
+    <formula>IF (ISPICKVAL(npe03__Installment_Period__c , &quot;Monthly&quot;), ADDMONTHS(sescore__Last_Expected_Payment_Date_Sbrm__c ,npsp__InstallmentFrequency__c) ,
+IF (ISPICKVAL(npe03__Installment_Period__c , &quot;Yearly&quot;), ADDMONTHS(sescore__Last_Expected_Payment_Date_Sbrm__c ,npsp__InstallmentFrequency__c*12), NULL))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Next Expected Payment Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

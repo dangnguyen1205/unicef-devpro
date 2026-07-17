@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Contact__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>해당 가상계좌를 사용하는 후원자(Contact)와 연결합니다.
+Links the virtual account to the related supporter (Contact).</description>
+    <label>Contact</label>
+    <referenceTo>Contact</referenceTo>
+    <relationshipName>Virtual_Account</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

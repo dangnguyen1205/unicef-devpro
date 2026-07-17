@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Secondary_Token__c</fullName>
+    <deprecated>false</deprecated>
+    <description>In case of having an intermediate tokenization system, this field can be used to store an additional token, which can be used later for portability to another tokenization provider | 98292</description>
+    <externalId>false</externalId>
+    <label>Secondary Token</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

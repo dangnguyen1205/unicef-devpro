@@ -1,0 +1,512 @@
+<!--************************************************************************************
+ * File Name   		: 
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-04
+ * Tester	  		: 
+ * Description 		: 
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-04        sj.Kang            Create
+ * **********************************************************************************-->
+<aura:component description="KOR_ProcessPayment" controller="KOR_PAYM_PayCancelRefundController">
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="isServiceConsole" type="Boolean"/>
+    <aura:attribute name="sObjectName" type="String"/>
+    <aura:attribute name="contactId" type="String"/>
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="campaignId" type="String"/>
+    <aura:attribute name="sponsorshipTypeId" type="String"/>
+    <aura:attribute name="recurringAmount" type="Decimal"/>
+    <aura:attribute name="totalAmount" type="Integer" default="0"/>
+    <aura:attribute name="commonCode" type="Object"/>
+
+
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+
+    <!-- Search Parameter-->
+    <aura:attribute name="dateFrom" type="Date"/>
+    <aura:attribute name="dateTo" type="Date"/>
+
+    <!-- DataTable 용도-->
+    <aura:attribute name="keyField"   type="String" default="Id"/>
+    <aura:attribute name="listColumn" type="List"/>
+    <aura:attribute name="listData"   type="Object"/>
+    <aura:attribute name="sortedBy" type="String" default="Name"/>
+    <aura:attribute name="selectedRows" type="List"/>
+    <aura:attribute name="sortedDirection" type="String" default="asc"/>
+
+    <!-- Mandate radio group 용도-->
+    <aura:attribute name="radioMandateOptions" type="List"/>
+    <aura:attribute name="selectedMandateValue" type="String" />
+    <aura:attribute name="selectedMandate" type="Object"/>
+
+    <aura:attribute name="isNewCreateMandateInfo" type="Boolean" default="true"/>
+
+    <aura:attribute   name="commonCodeId"         type="String"/>
+    <aura:attribute   name="commonCodeName"       type="String"/>
+
+    <aura:attribute name="isModal" type="Boolean" default="false"/>
+    <aura:attribute name="isPossiblePay" type="Boolean" default="false"/>
+    <aura:attribute name="totalCount" type="Integer" />
+
+    <aura:attribute name="tab" type="String" default=""/>
+    <aura:attribute name="isRecord" type="boolean" default="true" />
+    <aura:attribute name="isArsRecord" type="boolean" default="true" />
+    <aura:attribute name="paymentMethod" type="String" default="" />
+
+    <aura:attribute name="isFlowVisible" type="Boolean" default="false"/>
+    <aura:attribute name="overlay" type="Object"/>
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    <aura:attribute name="showFlowModal" type="Boolean" default="false"/>
+    <aura:attribute name="flowStarted" type="Boolean" default="false"/>
+    <lightning:navigation aura:id="nav"/>
+    <lightning:messageChannel type="KOR_SoftPhoneMessageChannel__c" aura:id="softPhoneMessageChannel" onMessage="{!c.handleMessage}"/>
+
+
+    <aura:attribute name="listSelected" type="List"/>
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}"/>
+
+    <aura:if isTrue="{!v.showSpinner}">
+        <div class="custom-spinner-backdrop">
+            <lightning:spinner variant="brand" size="medium" />
+        </div>
+    </aura:if>
+    <lightning:layout verticalAlign="stretch">
+        <lightning:layoutItem size="3" padding="around-small">
+            <div class="custom-picture_box slds-box slds-col modal-body scrollable slds-p-around--medium divContent" style="padding: 0px;">
+                <lightning:layout multipleRows="true">
+                    <lightning:layoutItem size="12" padding="around-small">
+                        <div class="custom-picture_box slds-box" style="position:relative;  height:12rem; ">
+                            <p class="test"><lightning:helptext content="활성 여부가 체크된 자동이체, 신용카드, 네이버페이 결제정보만 보여집니다." />  결제정보 선택 </p>
+
+                            <!-- 새로고침 아이콘 (오른쪽 위) -->
+                            <lightning:buttonIcon iconName="utility:refresh"
+                                    variant="border-filled"
+                                    alternativeText="Refresh"
+                                    class="refresh-icon"
+                                    onclick="{!c.refreshMandateList}" />
+                            <lightning:radioGroup
+                                    name="options"
+                                    label=""
+                                    options="{!v.radioMandateOptions}"
+                                    value="{!v.selectedMandateValue}"
+                                    onchange="{!c.handleRadioChange}"
+                                    type="radio" />
+
+                            <!--<aura:iteration items="{!v.radioMandateOptions}" var="option">
+                                <div class="{!'option-label ' + ((v.selectedOption == 'label2' || v.selectedOption == 'label3') && v.selectedOption == option.value ? 'bold' : '')}">
+                                    <lightning:input type="radio"
+                                                     name="결제수단 선택"
+                                                     label="{!option.label}"
+                                                     value="{!option.value}"
+                                                     checked="{!v.selectedOption == option.value}"
+                                                     onchange="{!c.handleOptionChange}" />
+                                </div>
+                            </aura:iteration>-->
+                        </div>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem size="12" padding="around-small">
+                        <div class="custom-picture_box slds-box" style="position:relative;  height:33rem;padding:2px">
+                            <aura:if isTrue="{!!v.isNewCreateMandateInfo}">
+                                <lightning:layout multipleRows="true"  horizontalAlign="center">
+                                    <lightning:layoutItem >
+                                        <lightning:button variant="brand" label="ARS" onclick="{!c.handleOpenArs}" />&nbsp;
+                                    </lightning:layoutItem>
+                                    <aura:if isTrue="{!v.selectedMandate.PaymentMethod == 'CMS'}">
+                                        <lightning:layoutItem>
+                                            <lightning:button variant="brand" label="검증" onclick="{!c.fnSearch}"/>&nbsp;
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem>
+                                            <lightning:button variant="brand" label="부분녹취" onclick="{!c.handleOpenRecord}" />&nbsp;
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem>
+                                            <lightning:button variant="brand" label="즉시결제 활성화" onclick="{!c.handleTempPayment}" />&nbsp;
+                                        </lightning:layoutItem>
+                                    </aura:if>
+                                    
+                                    <aura:if isTrue="{!v.tab == 'Record'}">
+                                        <lightning:layoutItem size="12" class="slds-m-top_medium"></lightning:layoutItem>
+                                        <lightning:layoutItem>
+                                            <aura:if isTrue="{!v.isArsRecord}">
+                                                <lightning:button variant="brand" label="ARS 녹취 시작" onclick="{!c.fnArsRecord}" disabled="{!!v.isRecord}"/>&nbsp;
+                                                <aura:set attribute="else">
+                                                    <lightning:button variant="brand" label="ARS 녹취 종료" onclick="{!c.fnArsEndRecord}" disabled="{!!v.isRecord}"/>&nbsp;
+                                                </aura:set>
+                                            </aura:if>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem>
+                                            <aura:if isTrue="{!v.isRecord}">
+                                                <lightning:button variant="brand" label="부분녹취 시작" onclick="{!c.fnRecord}" disabled="{!!v.isArsRecord}"/>&nbsp;
+                                                <aura:set attribute="else">
+                                                    <lightning:button variant="brand" label="부분녹취 종료" onclick="{!c.fnEndRecord}" disabled="{!!v.isArsRecord}"/>&nbsp;
+                                                </aura:set>
+                                            </aura:if>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem>
+                                            <lightning:button variant="brand" label="재호출" onclick="{!c.fnReGetFileName}"/>&nbsp;
+                                        </lightning:layoutItem>
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.tab == 'Ars'}">
+                                        <lightning:layoutItem size="12" class="slds-m-top_medium"></lightning:layoutItem>
+                                        <aura:if isTrue="{!v.selectedMandate.PaymentMethod == 'CMS'}">
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="계좌 및 생년" name="uniA3000_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="계좌번호" name="uniA3001_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="생년/사업자번호" name="uniA3002_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.selectedMandate.PaymentMethod == 'Card'}">
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="생년/사업자번호" name="uniA3002_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="카드유효기간" name="uniA4002_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="카드번호, 생년월일, 카드유효기간" name="uniA4000_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            <lightning:layoutItem>
+                                                <lightning:button variant="brand" label="카드번호" name="uniA4001_Start" onclick="{!c.fnArs}" />&nbsp;
+                                            </lightning:layoutItem>
+                                            
+                                        </aura:if>
+                                    </aura:if>
+                                </lightning:layout>
+                            </aura:if>
+                            <aura:if isTrue="{!and(v.isNewCreateMandateInfo,v.selectedMandate)}">
+                                <lightning:layout multipleRows="true"  horizontalAlign="center">
+                                    <lightning:layoutItem>
+                                        <lightning:button variant="brand" label="즉시결제 활성화" onclick="{!c.handlePayment}" />&nbsp;
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                            </aura:if>
+
+                            <div style="height:20rem; overflow-y: auto; margin-top:12px;">
+                                <lightning:layout multipleRows="true">
+                                    <aura:if isTrue="{!v.selectedMandate.PaymentMethod == 'CMS'}">
+                                        <c:DN_Lookup
+                                                aura:id="commonCodeLookup"
+                                                fieldLabel="은행/카드사명"
+                                                objectName="KOR_Common_Code__c"
+                                                fieldSet="['Name','KOR_Code__c']"
+                                                limit="3"
+                                                comparisonField="['Name', 'KOR_Code__c']"
+                                                primaryDisplayField="Name"
+                                                alternateDisplayField="Name"
+                                                lightningIconName="custom:custom6"
+                                                selectedId="{!v.commonCodeId}"
+                                                selectedLabel="{!v.commonCodeName}"
+                                                selectedObject="{!v.commonCode}"
+                                                compact="true"
+                                                required="false"
+                                                minimumCharacter="2"
+                                                readOnly="{!v.isNewCreateMandateInfo}"
+                                                whereCondition="AND (KOR_Type__c = 'BankCode' or KOR_Type__c = 'KCP_CARD') AND KOR_Is_Used__c = true"
+                                        />
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="카드번호/계좌번호"
+                                                             value="{!v.selectedMandate.EncrypteAccountOrCardNumber}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="예금주/소유자명"
+                                                             value="{!v.selectedMandate.HolderName}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="휴대폰번호"
+                                                             value="{!v.selectedMandate.HolderMobile}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="생년월일/사업자번호"
+                                                             value="{!v.selectedMandate.ResidentRegistrationNumber}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input label="(즉시) 증빙파일 URL"
+                                                                 value="{!v.selectedMandate.ImmediateEvidencePath}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem>
+                                            <!-- <lightning:layoutItem size="12">
+                                                <lightning:input label="(즉시) 동의 일시"
+                                                                 type="datetime"
+                                                                 value="{!v.selectedMandate.ImmediateConsentDateTime}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem> -->
+                                            <!-- <lightning:layoutItem size="12">
+                                                <lightning:input label="(즉시) 계좌 결제 키"
+                                                                 value="{!v.selectedMandate.ImmediateCMSKey}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem> -->
+                                            <!-- <lightning:layoutItem size="12">
+                                                <lightning:input label="(즉시) 회원 키"
+                                                                 value="{!v.selectedMandate.ImmediateCMSMemberId}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem> -->
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input label="증빙파일 URL"
+                                                                 value="{!v.selectedMandate.EvidencePath}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem>
+                                        </lightning:layoutItem>
+                                    </aura:if>
+                                    
+                                    <aura:if isTrue="{!OR(v.selectedMandate.PaymentMethod == 'Card',v.selectedMandate.PaymentMethod == 'Naver Pay')}">
+                                        <c:DN_Lookup
+                                                aura:id="commonCodeLookup"
+                                                fieldLabel="은행/카드사명"
+                                                objectName="KOR_Common_Code__c"
+                                                fieldSet="['Name','KOR_Code__c']"
+                                                limit="3"
+                                                comparisonField="['Name', 'KOR_Code__c']"
+                                                primaryDisplayField="Name"
+                                                alternateDisplayField="Name"
+                                                lightningIconName="custom:custom6"
+                                                selectedId="{!v.commonCodeId}"
+                                                selectedLabel="{!v.commonCodeName}"
+                                                compact="true"
+                                                required="false"
+                                                minimumCharacter="2"
+                                                selectedObject="{!v.commonCode}"
+                                                readOnly="{!v.isNewCreateMandateInfo}"
+                                                whereCondition="AND (KOR_Type__c = 'BankCode' or KOR_Type__c = 'KCP_CARD') AND KOR_Is_Used__c = true"
+                                        />
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="카드번호/계좌번호"
+                                                             value="{!v.selectedMandate.EncrypteAccountOrCardNumber}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="생년월일/사업자번호"
+                                                             value="{!v.selectedMandate.ResidentRegistrationNumber}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"/>
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="12">
+                                            <lightning:input label="카드 유효기간"
+                                                             value="{!v.selectedMandate.yyyymm}"
+                                                             variant="label-inline"
+                                                             disabled="{!v.isNewCreateMandateInfo}"
+                                                             placeholder="예: 202509"
+                                                             pattern="[0-9]{6}"
+                                                             messageWhenPatternMismatch="YYYYMM 형식(6자리 숫자)으로 입력해주세요." />
+                                        </lightning:layoutItem>
+                                        <aura:if isTrue="{!v.selectedMandate.isNew == 'false'}">
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input label="결제 Key"
+                                                                 value="{!v.selectedMandate.CardToken}"
+                                                                 variant="label-inline"
+                                                                 disabled="true"/>
+                                            </lightning:layoutItem>
+                                        </aura:if>
+                                    </aura:if>
+
+
+
+                                </lightning:layout>
+                            </div>
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </lightning:layoutItem>
+        <lightning:layoutItem size="9" padding="horizontal-small">
+            <div class="slds-col modal-body scrollable slds-p-around--medium divContent" style="z-index:9002 !important;padding-top:12px !important;padding-left:0px !important">
+                <div>
+                    <!--test >> -->
+                    <!--<lightning:button variant="brand" label="utillitybar 보내기" onclick="{!c.handleClick}"/>
+
+
+                    <lightning:button label="Send to Softphone UtilityBar" onclick="{! c.handleClick2 }"/>
+                    <lightning:messageChannel  type="softphoneUpdateChannel__c"
+                        aura:id="softphoneUpdateChannel"/>
+
+                        <lightning:messageChannel type="SampleMessageChannel__c"
+                                      aura:id="sampleMessageChannel" onMessage="{!c.handleMessage}"/>
+
+                        <c:softphonePublisher aura:id="lwcPublisher"/>
+                    <lightning:button label="Send to Softphone UtilityBar" onclick="{!c.handleSend}"/> -->
+                    <!--test >> -->
+                        <div class="slds-page-header__col-title">
+                            <div class="custom-picture_box slds-box slds-media" >
+                                <div class="slds-media__body">
+                                    <lightning:layout>
+                                        <lightning:layoutItem size="3" padding="horizontal-small">
+                                            <lightning:input name="startdate" type="date" label="원청구일 시작일" value="{!v.dateFrom}"
+                                                             />
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem size="3" padding="horizontal-small">
+                                            <lightning:input name="endDate" type="date" label="원청구일 종료일" value="{!v.dateTo}"
+                                                             />
+                                        </lightning:layoutItem>
+                                        <lightning:layoutItem alignmentBump="left">
+                                            <lightning:button variant="brand" label="검색" onclick="{!c.fnSearch}"/>
+                                            <lightning:button variant="brand" label="후원금 생성" onclick="{!c.fnCreateDonationFlow}"/>
+                                        </lightning:layoutItem>
+                                    </lightning:layout>
+                                </div>
+                            </div>
+                        </div>
+                    <!--<div class="slds-page-header">
+                    </div>-->
+                </div>
+
+                <div style="position:relative"><!--class="divContentDetail"-->
+                    <div>
+                        <lightning:layout multipleRows="true">
+                            <lightning:layoutItem size="12">
+                                <div class="custom-picture_box slds-box" style="height: 42rem;">
+                                    <lightning:datatable
+                                        aura:id = "targetListRows"
+                                        keyField="{!v.keyField}"
+                                        columns="{!v.listColumn}"
+                                        data="{!v.listData}"
+                                        selectedRows="{!v.selectedRows}"
+                                        onrowselection="{!c.fnSelected}"
+                                        hideCheckboxColumn="false"
+                                        showRowNumberColumn="true"
+                                        sortedBy="{!v.sortedBy}"
+                                        sortedDirection="{!v.sortedDirection}"
+                                        onsort="{!c.fnColumnSorting}"
+                                    />
+                                </div>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </div>
+                </div>
+            </div>
+        </lightning:layoutItem>
+    </lightning:layout>
+    <div class="slds-col modal-footer slds-modal__footer">
+        <lightning:button variant="neutral" label="취소" onclick="{!c.fnCancel}"/>
+        <lightning:button variant="brand" label="결제" onclick="{!c.fnModal}"/>
+    </div>
+
+
+    <aura:if isTrue="{!v.showFlowModal}">
+        <section role="dialog" tabindex="-3" class="slds-modal slds-fade-in-open slds-modal_large" style="z-index:9002 !important;">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">후원금 생성</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" onclick="{!c.closeFlowModal}">
+                        <lightning:icon iconName="utility:close" size="small"/>
+                    </button>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" style="min-height:320px">
+                    <lightning:flow aura:id="giftFlow" onstatuschange="{!c.onFlowStatusChange}"/>
+                </div>
+                <!--<footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" label="닫기" onclick="{!c.closeCustomModal}"/>
+                </footer>-->
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    <aura:if isTrue="{!v.isModal}">
+        <section role="dialog" tabindex="-3" class="slds-modal slds-fade-in-open slds-modal_small" style="z-index:9002 !important;">
+            <aura:if isTrue="{!v.showSpinner}">
+                <div class="custom-spinner-backdrop" style="z-index:9999 !important;">
+                    <lightning:spinner variant="brand" size="medium" />
+                </div>
+            </aura:if>
+            <div class="slds-align_absolute-center slds-modal__container">
+                <div class="cuCheckModalCSS">
+                    <div class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close" size="large" alternativeText="Close" variant="bare-inverse" class="slds-modal__close" onclick="{!c.fnModalCancel}" />
+                        <h2 class="title slds-text-heading--medium">
+                            <label>결제정보</label>
+                        </h2>
+                    </div>
+
+                    <div class="slds-modal__content scrollable" style="padding:15px;">
+                        <lightning:layout multipleRows="true">
+
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <lightning:input label="총 건수" value="{!v.totalCount}" disabled="true"/>
+                            </lightning:layoutItem>
+
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <lightning:input label="총 결제금액" value="{!v.totalAmount}" disabled="true"/>
+                            </lightning:layoutItem>
+
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <lightning:input label="결제방식" value="{!v.selectedMandate.PaymentMethod}" disabled="true"/>
+                            </lightning:layoutItem>
+
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <c:DN_Lookup
+                                        aura:id="commonCodeLookup"
+                                        fieldLabel="은행/카드사명"
+                                        objectName="KOR_Common_Code__c"
+                                        fieldSet="['Name','KOR_Code__c']"
+                                        limit="3"
+                                        comparisonField="['Name', 'KOR_Code__c']"
+                                        primaryDisplayField="Name"
+                                        alternateDisplayField="Name"
+                                        lightningIconName="custom:custom6"
+                                        selectedId="{!v.commonCodeId}"
+                                        selectedLabel="{!v.commonCodeName}"
+                                        compact="false"
+                                        required="false"
+                                        minimumCharacter="2"
+                                        readOnly="true"
+                                        whereCondition="AND (KOR_Type__c = 'BankCode' or KOR_Type__c = 'KCP_CARD') AND KOR_Is_Used__c = true"
+                                />
+                            </lightning:layoutItem>
+
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <lightning:input label="카드번호/계좌번호" value="{!v.selectedMandate.EncrypteAccountOrCardNumber}" disabled="true"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <lightning:input label="생년월일/사업자번호" value="{!v.selectedMandate.ResidentRegistrationNumber}" disabled="true"/>
+                            </lightning:layoutItem>
+                            <aura:if isTrue="{!or(v.selectedMandate.PaymentMethod == 'Card',v.selectedMandate.PaymentMethod == 'Naver Pay')}">
+                                <lightning:layoutItem size="6" padding="horizontal-small">
+                                    <lightning:input label="카드 유효기간" value="{!v.selectedMandate.yyyymm}" disabled="true"/>
+                                </lightning:layoutItem>
+                                <aura:if isTrue="{!v.selectedMandate.isNew == 'false'}">
+                                    <lightning:layoutItem size="6" padding="horizontal-small">
+                                        <lightning:input label="카드 배치키" value="{!v.selectedMandate.CardToken}" disabled="true"/>
+                                    </lightning:layoutItem>
+                                </aura:if>
+
+                                <aura:set attribute="else">
+                                    <lightning:layoutItem size="6" padding="horizontal-small">
+                                        <lightning:input label="계좌 즉시결제키" value="{!v.selectedMandate.ImmediateCMSKey}" disabled="true"/>
+                                    </lightning:layoutItem>
+                                </aura:set>
+                            </aura:if>
+
+
+                        </lightning:layout>
+                    </div>
+
+                    <div class="modal-footer slds-modal__footer">
+                        <lightning:button variant="neutral" label="닫기" onclick="{!c.fnModalCancel}"/>
+                        <lightning:button variant="brand" label="결제" onclick="{!c.fnPayment}" disabled="{!v.isPossiblePay}"/>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" style="z-index:9001 !important;"></div>
+    </aura:if>
+
+</aura:component>

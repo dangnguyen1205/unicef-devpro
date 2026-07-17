@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CloseDate__c</fullName>
+    <description>정기결제 시, 원청구일을 저장합니다. 
+When processing a recurring payment, store the original billing date.</description>
+    <label>CloseDate</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

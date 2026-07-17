@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_First_Donation_Won__c</fullName>
+    <description>동일 TM 유형이라도 우선순위로 그룹화 기능 | KS-421 
+Grouping by Priority within Same TM Type | KS-421</description>
+    <label>First Donation Won</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

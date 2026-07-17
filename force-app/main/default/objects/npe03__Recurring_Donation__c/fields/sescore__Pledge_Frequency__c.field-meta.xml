@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Pledge_Frequency__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Formula to calculate to pledge frequency | 78650</description>
+    <externalId>false</externalId>
+    <formula>IF(npsp__InstallmentFrequency__c = 1 &amp;&amp; ISPICKVAL(npe03__Installment_Period__c, &quot;Monthly&quot;), &quot;Monthly&quot;,
+IF(npsp__InstallmentFrequency__c = 2 &amp;&amp; ISPICKVAL(npe03__Installment_Period__c, &quot;Monthly&quot;), &quot;Bi-Monthly&quot;,
+IF(npsp__InstallmentFrequency__c = 3 &amp;&amp; ISPICKVAL(npe03__Installment_Period__c, &quot;Monthly&quot;), &quot;Quarterly&quot;,
+IF(npsp__InstallmentFrequency__c = 6 &amp;&amp; ISPICKVAL(npe03__Installment_Period__c, &quot;Monthly&quot;), &quot;Half Yearly&quot;,
+&quot;Yearly&quot;
+)
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Pledge Frequency</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

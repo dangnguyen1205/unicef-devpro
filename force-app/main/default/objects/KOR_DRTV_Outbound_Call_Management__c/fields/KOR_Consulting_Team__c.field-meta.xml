@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Consulting_Team__c</fullName>
+    <defaultValue>&quot;상담1팀&quot;</defaultValue>
+    <description>Enter your consultin team. | US054
+담당자 소속 상담팀을 입력합니다. | US054</description>
+    <externalId>false</externalId>
+    <label>Consulting Team</label>
+    <length>20</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

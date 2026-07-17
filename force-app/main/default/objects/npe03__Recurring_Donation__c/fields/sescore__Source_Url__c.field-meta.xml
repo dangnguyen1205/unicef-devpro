@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Source_Url__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Deprecated.  Use Source_Url_Full__c instead | 87498</description>
+    <externalId>false</externalId>
+    <label>DEPRECATED: Source URL</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

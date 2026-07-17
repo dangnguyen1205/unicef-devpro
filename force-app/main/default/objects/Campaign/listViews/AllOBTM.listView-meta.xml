@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllOBTM</fullName>
+    <columns>CAMPAIGN.NAME</columns>
+    <columns>CAMPAIGN.STATUS</columns>
+    <columns>CAMPAIGN.RECORDTYPE</columns>
+    <columns>sescore__Campaign_Level__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CAMPAIGN.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Campaign.TM_Outbound</value>
+    </filters>
+    <label>모든 TM Outbound 캠페인 (삭제예정)</label>
+</ListView>

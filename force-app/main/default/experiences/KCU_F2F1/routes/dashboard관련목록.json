@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "09d5fc6e-5810-499e-a0a8-bed2efaceac1",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "relatedlist_01Z",
+  "id" : "1e6e2299-0e87-427b-9a8c-2c89897820d3",
+  "label" : "Dashboard 관련 목록",
+  "routeType" : "relatedlist-01Z",
+  "type" : "route",
+  "urlPrefix" : "dashboard"
+}

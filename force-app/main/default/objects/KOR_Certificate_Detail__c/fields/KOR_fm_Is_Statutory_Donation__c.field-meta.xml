@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Is_Statutory_Donation__c</fullName>
+    <description>Display the &apos;Is Statutory Donation&apos; of the donation included in the certificate issuance application period. | US072
+증명서 발급신청 기간에 포함되는 후원금의 &apos;법정/지정 구분&apos;을 표시합니다. | US072</description>
+    <externalId>false</externalId>
+    <formula>CASE( KOR_Donation__r.KOR_Is_Statutory_Donation__c,
+						&quot;Statutory&quot;, &quot;법정&quot;,
+						&quot;Designated&quot;, &quot;지정&quot;,
+						&quot;Other&quot;, &quot;기타&quot;,
+						&quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Statutory Donation</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

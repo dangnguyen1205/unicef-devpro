@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Bank_Card_Holder_Name__c</fullName>
+    <description>If the payment method is CMS/Card, enter the Bank Account/Card Holder Name. | US019
+결제수단이 자동이체/신용카드인 경우 은행 예금주명/카드 소유자명을 입력합니다. | US019</description>
+    <externalId>false</externalId>
+    <inlineHelpText>If the payment method is CMS and the Ownership Type is Other, the Contact Name and the Bank Account / Card Holder Name must be the same.</inlineHelpText>
+    <label>Bank Account / Card Holder Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

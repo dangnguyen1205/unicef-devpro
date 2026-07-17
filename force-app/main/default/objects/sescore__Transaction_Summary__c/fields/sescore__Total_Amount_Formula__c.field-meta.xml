@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Total_Amount_Formula__c</fullName>
+    <deprecated>false</deprecated>
+    <formula>IF( CONTAINS( sescore__Group_ID__c , &apos;CREDIT&apos;) ,  (sescore__Total_Amount__c)*-1 , sescore__Total_Amount__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

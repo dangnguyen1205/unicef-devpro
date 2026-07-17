@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Content_Type__c</fullName>
+    <label>Content Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>text/xml</fullName>
+                <default>false</default>
+                <label>text/xml</label>
+            </value>
+            <value>
+                <fullName>application/json</fullName>
+                <default>false</default>
+                <label>application/json</label>
+            </value>
+            <value>
+                <fullName>application/xml</fullName>
+                <default>false</default>
+                <label>application/xml</label>
+            </value>
+            <value>
+                <fullName>multipart/form-data</fullName>
+                <default>false</default>
+                <label>multipart/form-data</label>
+            </value>
+            <value>
+                <fullName>application/vnd.oracle.adf.resourceitem+json</fullName>
+                <default>false</default>
+                <label>application/vnd.oracle.adf.resourceitem+json</label>
+            </value>
+            <value>
+                <fullName>application/x-www-form-urlencoded</fullName>
+                <default>false</default>
+                <label>application/x-www-form-urlencoded</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

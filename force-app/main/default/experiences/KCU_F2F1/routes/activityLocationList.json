@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "f155eb31-53e6-4f5b-8987-056792d62a6d",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "Activity_Location_List__c",
+  "id" : "309a130f-93ea-48f4-a1b0-ba2a5fefe6a9",
+  "label" : "Activity Location List",
+  "objectApiName" : "KOR_F2F_Activity_Location__c",
+  "routeType" : "list-a2G",
+  "type" : "route",
+  "urlPrefix" : "kor-f2f-activity-location"
+}

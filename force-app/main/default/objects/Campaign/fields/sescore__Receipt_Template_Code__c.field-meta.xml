@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Receipt_Template_Code__c</fullName>
+    <deprecated>false</deprecated>
+    <description>To indicate template of receipt in that campaign | 105734</description>
+    <externalId>false</externalId>
+    <inlineHelpText>To indicate template of receipt in that campaign</inlineHelpText>
+    <label>Receipt Template Code</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

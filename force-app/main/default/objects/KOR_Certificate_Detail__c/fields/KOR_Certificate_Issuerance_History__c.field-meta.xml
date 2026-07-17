@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Certificate_Issuerance_History__c</fullName>
+    <description>해당 증명서 발급 요청 레코드</description>
+    <label>Certificate Issuerance History</label>
+    <referenceTo>KOR_Certificate_Issuerance_History__c</referenceTo>
+    <relationshipName>Certificate_Detail</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

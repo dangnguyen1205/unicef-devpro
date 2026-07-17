@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Account_Card_Number__c</fullName>
+    <description>If the payment method is CMS/Card, enter the account number/card number. This field is encrypted and can only be viewed by users who have been granted the &apos;View Encrypted Data&apos; Permission Set. | US091
+결제수단이 자동이체/신용카드인 경우 계좌번호/카드번호를 입력합니다. 해당 필드는 암호화되어 &apos;View Encrypted Data&apos; Permission Set이 부여된 사용자만 조회가 가능합니다. | US091</description>
+    <inlineHelpText>&apos;취소/환불&apos; 레코드 유형인 경우, 취소/환불 계좌정보를 입력하세요.</inlineHelpText>
+    <label>Bank Account Number / Card Number</label>
+    <length>50</length>
+    <maskChar>asterisk</maskChar>
+    <maskType>lastFour</maskType>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>EncryptedText</type>
+</CustomField>

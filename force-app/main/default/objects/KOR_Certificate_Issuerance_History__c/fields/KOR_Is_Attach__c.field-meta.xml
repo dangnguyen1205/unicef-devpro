@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Attach__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Manages whether a business registration certificate is attached. | US072
+사업자등록증 첨부 여부를 관리합니다. | US072</description>
+    <label>Is Attach</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

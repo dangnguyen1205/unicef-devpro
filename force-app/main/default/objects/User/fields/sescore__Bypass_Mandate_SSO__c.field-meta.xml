@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Bypass_Mandate_SSO__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>If checked, this user should not have to use single sign-on to log in | 159538</description>
+    <inlineHelpText>If checked, this user should not have to use single sign-on to log in</inlineHelpText>
+    <label>Bypass Mandate SSO</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

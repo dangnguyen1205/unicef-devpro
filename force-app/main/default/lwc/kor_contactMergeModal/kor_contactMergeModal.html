@@ -1,0 +1,149 @@
+<template>
+    <div class="slds-is-relative">
+        <!-- MODAL HEADER -->
+        <lightning-modal-header label={labels.lbPotentialDuplicate}></lightning-modal-header>
+        <!-- MODAL BODY -->
+        <div class="slds-modal__content modal-content" part="modal-body" style="overflow-y: auto;">
+        <!-- <lightning-modal-body> -->
+            <!-- step name -->
+            <div class="slds-p-around_x-large slds-text-align_center">
+                <h3 class="slds-text-heading_medium slds-p-bottom_small">{currentStepName}</h3>
+                <div>{currentStepDetail}</div>
+            </div>
+            <!-- VIEW DUPLICATE -->
+            <div lwc:if={isViewDuplicateStep}>
+                <!-- guide message -->
+                <div class="slds-text-body_regular slds-text-align_center tag-line slds-p-vertical_x-large slds-p-horizontal_small">
+                    <span style="opacity: .6;">{msgMergeGuide}</span>
+                </div>
+                <p class="slds-text-title_caps slds-p-horizontal_small slds-p-bottom_small">{totalCount}</p>
+                <!-- duplicate records table -->
+                <lightning-datatable
+                    key-field="Id"
+                    data={dupicateContacts}
+                    columns={columns}
+                    max-row-selection={maxRowSelect}
+                    selected-rows={selectedIds}
+                    onrowselection={handleRowSelection}
+                ></lightning-datatable>
+            </div>
+            <!-- COMPARE RECORDS -->
+            <div lwc:if={isCompareRecordStep} class="slds-m-bottom_xx-large">
+                <!-- confict table -->
+                <table class="conflict-table">
+                    <!-- table head -->
+                    <thead>
+                        <!-- record name -->
+                        <tr>
+                            <td></td>
+                            <template iterator:contact={selectedRows}>
+                                <td key={contact.value.Id}>
+                                    <p>{contact.value.Name}</p>
+                                    <a
+                                        data-id={contact.value.Id}
+                                        onclick={handleSelectAll}
+                                        class="slds-text-link"
+                                        >
+                                        {labels.lbSelectAll}
+                                    </a>
+                                </td>
+                            </template>
+                        </tr>
+                    </thead>
+                    <!-- table body -->
+                    <tbody>
+                        <!-- select principal -->
+                        <!-- <tr class="conflict-row">
+                            <th class="fieldLabel">{labels.lbPrincipalRecord}</th>
+                            <template iterator:contact={selectedRows}>
+                                <td key={contact.value.Id}>
+                                    <span class="slds-radio">
+                                        <input type="radio" id={contact.value.Id} name="principal" value={contact.value.Id} data-id={contact.value.Id} />
+                                        <label class="slds-radio__label" for={contact.value.Id}>
+                                            <span class="slds-radio_faux"></span>
+                                            <span class="slds-form-element__label">{labels.lbUseAsPrincipal}</span>
+                                        </label>
+                                    </span>
+                                </td>
+                            </template>
+                        </tr> -->
+                        <!-- fields -->
+                        <template iterator:column={comparedColumns}>
+                            <tr class="conflict-row" key={column.value}>
+                                <!-- field label -->
+                                <th class="fieldLabel">
+                                    <c-kor_contact-merge-field-label field-api-name={column.value} field-labels={comparedColumnsLabel}></c-kor_contact-merge-field-label>
+                                </th>
+                                <!-- field values -->
+                                <template iterator:contact={selectedRowsDisplay}>
+                                    <td key={contact.value.Id} class="fieldValue">
+                                        <c-kor_contact-merge-field-value-options
+                                            data-id={contact.value.Id}
+                                            data-name={column.value}
+                                            record={contact.value}
+                                            field-api-name={column.value}
+                                            onfieldvalueselected={handleFieldValueSelected}
+                                            priority-fields={priorityFields}
+                                            different-field-value-map={differentFieldValueMap}
+                                        ></c-kor_contact-merge-field-value-options>
+                                    </td>
+                                </template>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+            <!-- CONFIRM MERGING -->
+            <div lwc:if={isConfirmMergingStep}>
+                <div class="slds-text-align_center slds-m-top_large">{labels.msgCantUndoMerge}</div>
+            </div>
+        </div>
+        <!-- </lightning-modal-body> -->
+        <!-- MODAL FOOTER -->
+        <lightning-modal-footer>
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                <div class="slds-col slds-size_1-of-12 slds-text-align_left">
+                    <!-- back button -->
+                    <lightning-button
+                        lwc:if={showBackButton}
+                        label="Back"
+                        onclick={handlePreviousStep}
+                    ></lightning-button>
+                </div>
+                <div class="slds-col slds-size_10-of-12">
+                    <!-- progress bar -->
+                    <lightning-progress-indicator current-step={currentStep} type="base" variant="base">
+                        <lightning-progress-step label={labels.lbViewDuplicatesStep} value="1"></lightning-progress-step>
+                        <lightning-progress-step label={labels.lbCompareRecordsStep} value="2"></lightning-progress-step>
+                        <lightning-progress-step label={labels.lbConfirmMergeStep} value="3"></lightning-progress-step>
+                    </lightning-progress-indicator>
+                </div>
+                <div class="slds-col slds-size_1-of-12">
+                    <!-- next button -->
+                    <lightning-button
+                        lwc:if={showNextButton}
+                        label="Next"
+                        variant="brand"
+                        disabled={disableNextButton}
+                        onclick={handleNextStep}
+                    ></lightning-button>
+                    <!-- merge button -->
+                    <lightning-button
+                        lwc:if={showMergeButton}
+                        label="Merge"
+                        variant="brand"
+                        onclick={handleMerge}
+                    ></lightning-button>
+                </div>
+            </div>
+        </lightning-modal-footer>
+
+         <!-- spinner -->
+        <div if:true={showSpinner}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                variant="brand">
+            </lightning-spinner>
+        </div>
+    </div>
+</template>

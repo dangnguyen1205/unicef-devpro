@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Virtual_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>가상계좌 입금일 경우, 가상계좌(Lookup(KOR_Virtual_Account__c) 를 저장한다.
+In the case of a virtual account deposit, store the virtual account (Lookup(KOR_Virtual_Account__c)).</description>
+    <label>Virtual Account</label>
+    <referenceTo>KOR_Virtual_Account__c</referenceTo>
+    <relationshipLabel>Billing-Deposit Master</relationshipLabel>
+    <relationshipName>Billing_Deposit_Master</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

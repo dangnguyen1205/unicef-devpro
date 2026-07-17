@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Use_YN__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>해당 가상계좌가 현재 사용 중인지 여부를 표시합니다.
+Indicates whether the virtual account is currently active.</description>
+    <label>Use YN</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

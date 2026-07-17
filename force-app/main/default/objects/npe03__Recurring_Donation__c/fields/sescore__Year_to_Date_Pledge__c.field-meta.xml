@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Year_to_Date_Pledge__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Year to Date Pledge is true when the first donation date is before or equal to the current day of the year, no matter whether it is for current, past or future year | 131605</description>
+    <formula>OR(
+    MONTH(sescore__First_Donation_Date__c)&lt; MONTH(TODAY()),
+    AND(
+         MONTH(sescore__First_Donation_Date__c) = MONTH(TODAY()),
+         DAY(sescore__First_Donation_Date__c) &lt;= DAY(TODAY()) 
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Year to Date Pledge is true when the first donation date is before or equal to the current day of the year, no matter whether it is for current, past or future year</inlineHelpText>
+    <label>Year to Date Pledge</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

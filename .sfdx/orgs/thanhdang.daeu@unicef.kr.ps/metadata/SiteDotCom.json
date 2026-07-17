@@ -1,0 +1,41 @@
+{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005JO000001OTtCYAW",
+      "createdByName": "황유빈",
+      "createdDate": "2025-07-23T04:14:28.000Z",
+      "fileName": "siteDotComSites/KCU_DRTV_Management_Portal1.site",
+      "fullName": "KCU_DRTV_Management_Portal1",
+      "id": "0DMJO0000000ebm4AA",
+      "lastModifiedById": "005JO000001OTtCYAW",
+      "lastModifiedByName": "황유빈",
+      "lastModifiedDate": "2025-09-19T05:19:35.000Z",
+      "type": "SiteDotCom"
+    },
+    {
+      "createdById": "005JO000001ORbxYAG",
+      "createdByName": "히엔",
+      "createdDate": "2025-09-18T06:21:41.000Z",
+      "fileName": "siteDotComSites/BankDepositGiftMapping1.site",
+      "fullName": "BankDepositGiftMapping1",
+      "id": "0DMJO0000000hbG4AQ",
+      "lastModifiedById": "005JO000001ORbxYAG",
+      "lastModifiedByName": "히엔",
+      "lastModifiedDate": "2025-09-18T06:21:48.000Z",
+      "type": "SiteDotCom"
+    },
+    {
+      "createdById": "005JO000001OTtCYAW",
+      "createdByName": "황유빈",
+      "createdDate": "2025-07-27T08:38:31.000Z",
+      "fileName": "siteDotComSites/KCU_F2F1.site",
+      "fullName": "KCU_F2F1",
+      "id": "0DMJO0000000ef04AA",
+      "lastModifiedById": "005JO000001OTtCYAW",
+      "lastModifiedByName": "황유빈",
+      "lastModifiedDate": "2025-09-07T06:59:57.000Z",
+      "type": "SiteDotCom"
+    }
+  ]
+}

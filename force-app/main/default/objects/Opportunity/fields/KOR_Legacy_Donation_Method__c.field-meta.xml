@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Legacy_Donation_Method__c</fullName>
+    <description>A field for entering the donation method for donations of a legacy donation type | US006
+기부 유형이 유산기부인 후원금에 대해 기부방법을 입력하는 필드 | US006</description>
+    <label>Legacy Donation Method</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Legacy_Method</valueSetName>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

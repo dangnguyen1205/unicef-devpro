@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Sub_Source_Channel__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Name of the Sub-Source from which Case details are received | 105262</description>
+    <label>Sub Source Channel</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Source_Channel__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Sub_Source_Channel</valueSetName>
+    </valueSet>
+</CustomField>

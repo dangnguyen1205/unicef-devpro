@@ -1,0 +1,23 @@
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.file-info {
+    color: var(--slds-g-link-color, #1B96FF);
+}
+
+.card-file-upload {
+    --slds-c-card-body-spacing-blockend: 0;
+    --slds-c-card-color-background: var(--slds-g-color-neutral-base-95, rgb(243, 243, 243));
+}
+
+.card-file-body {
+    background-color: var(--slds-g-color-neutral-base-100, #FFFFFF);
+}
+
+.inline-block {
+    display: inline-block;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Retry_End_Date__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The date after which no further automated retry attempts will be made for this Opportunity | 87944</description>
+    <inlineHelpText>The date after which no further automated retry attempts will be made for this Opportunity</inlineHelpText>
+    <label>Retry End Date</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

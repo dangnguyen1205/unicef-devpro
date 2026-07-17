@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Business_Registration_Number__c</fullName>
+    <description>Enter your business registration number when applying for sponsorship | US054
+후원신청 시 사업자등록번호 입력 | US054</description>
+    <externalId>false</externalId>
+    <label>Business Registration Number</label>
+    <length>20</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

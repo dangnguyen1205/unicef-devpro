@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Donor_Type__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Organization Pledge Donations | 77115</description>
+    <inlineHelpText>Indicates If Donation Came From Organization</inlineHelpText>
+    <label>Donor Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Account</fullName>
+                <default>false</default>
+                <label>Account</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

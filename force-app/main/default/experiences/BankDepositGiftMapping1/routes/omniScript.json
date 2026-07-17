@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "df26dad6-40ac-498a-9da4-d2853f174651",
+  "appPageId" : "a95a3de1-ee73-4b8b-934f-0e002957759e",
+  "configurationTags" : [ ],
+  "devName" : "Omniscript",
+  "id" : "732456f1-ec21-407a-8117-f7aa23be135b",
+  "label" : "OmniScript",
+  "pageAccess" : "UseParent",
+  "routeType" : "omniscript",
+  "type" : "route",
+  "urlPrefix" : "omniscript"
+}

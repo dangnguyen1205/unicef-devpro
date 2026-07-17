@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Ggp_Page_Id__c</fullName>
+    <deprecated>false</deprecated>
+    <description>ID or page name of GGP donation page from where transaction was initiated | 97620</description>
+    <externalId>false</externalId>
+    <inlineHelpText>ID or page name of GGP donation page from where transaction was initiated</inlineHelpText>
+    <label>GGP Page Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CaseChild</fullName>
+    <availability>online</availability>
+    <description>Case Hierachy</description>
+    <displayType>button</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <height>600</height>
+    <linkType>url</linkType>
+    <masterLabel>새 하위 케이스</masterLabel>
+    <openType>sidebar</openType>
+    <protected>false</protected>
+    <url>/lightning/o/Case/new?defaultFieldValues=ParentId={!Case.Id},Subject=Sub-case+of+{!Case.CaseNumber},ContactId={!Case.ContactId},AccountId={!Case.AccountId},sescore__Type__c={!Case.sescore__Type__c}</url>
+</WebLink>

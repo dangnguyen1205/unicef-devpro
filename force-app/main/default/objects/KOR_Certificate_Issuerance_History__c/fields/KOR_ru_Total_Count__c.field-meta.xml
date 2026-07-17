@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ru_Total_Count__c</fullName>
+    <description>Displays the total number of Donations associated with the certificate. | US072
+증명서와 관련된 Donation의 총 개수를 표시합니다. | US072</description>
+    <label>Total Donation Count</label>
+    <summaryForeignKey>KOR_Certificate_Detail__c.KOR_Certificate_Issuerance_History__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

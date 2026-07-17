@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_English_Name</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(AND( OR(ISNEW(),
+											ISCHANGED( KOR_Certificate_Type__c ),
+											ISCHANGED( KOR_English_Name__c )
+										),
+							 OR( TEXT( KOR_Certificate_Type__c ) = &apos;EA&apos;,
+											 TEXT( KOR_Certificate_Type__c ) = &apos;EB&apos;,
+											 TEXT( KOR_Certificate_Type__c ) = &apos;EC&apos;,
+											 TEXT( KOR_Certificate_Type__c ) = &apos;EF&apos;,
+											 TEXT( KOR_Certificate_Type__c ) = &apos;EG&apos;)
+							),
+			ISBLANK( KOR_English_Name__c ),
+			FALSE)</errorConditionFormula>
+    <errorDisplayField>KOR_English_Name__c</errorDisplayField>
+    <errorMessage>For English certificates, please enter your English name.</errorMessage>
+</ValidationRule>

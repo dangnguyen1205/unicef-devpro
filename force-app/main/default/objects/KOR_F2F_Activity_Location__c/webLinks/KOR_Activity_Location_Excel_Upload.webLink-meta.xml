@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Activity_Location_Excel_Upload</fullName>
+    <availability>online</availability>
+    <description>엑셀 파일을 업로드하여 대면모금 활동장소 레코드를 생성한다.</description>
+    <displayType>massActionButton</displayType>
+    <height>600</height>
+    <linkType>page</linkType>
+    <masterLabel>Activity Location Upload</masterLabel>
+    <openType>sidebar</openType>
+    <page>KOR_Excel_Upload_Activity_Location</page>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+</WebLink>

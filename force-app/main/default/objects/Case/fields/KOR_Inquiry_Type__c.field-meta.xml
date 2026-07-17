@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Inquiry_Type__c</fullName>
+    <description>홈페이지 문의 유형입니다. | KS-268
+This is an inquiry type from the homepage.| KS-268</description>
+    <label>Inquiry Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Individual Sponsorship</fullName>
+                <default>false</default>
+                <label>Individual Sponsorship</label>
+            </value>
+            <value>
+                <fullName>Bracelets, Rings</fullName>
+                <default>false</default>
+                <label>Bracelets, Rings</label>
+            </value>
+            <value>
+                <fullName>Promotion &amp; Information Inquiry</fullName>
+                <default>false</default>
+                <label>Promotion &amp; Information Inquiry</label>
+            </value>
+            <value>
+                <fullName>Volunteer Work</fullName>
+                <default>false</default>
+                <label>Volunteer Work</label>
+            </value>
+            <value>
+                <fullName>Recruitment / Careers</fullName>
+                <default>false</default>
+                <label>Recruitment / Careers</label>
+            </value>
+            <value>
+                <fullName>Child Rights &amp; Child-Friendly Programs</fullName>
+                <default>false</default>
+                <label>Child Rights &amp; Child-Friendly Programs</label>
+            </value>
+            <value>
+                <fullName>School Campaigns</fullName>
+                <default>false</default>
+                <label>School Campaigns</label>
+            </value>
+            <value>
+                <fullName>Breastfeeding</fullName>
+                <default>false</default>
+                <label>Breastfeeding</label>
+            </value>
+            <value>
+                <fullName>Corporate Sponsorship</fullName>
+                <default>false</default>
+                <label>Corporate Sponsorship</label>
+            </value>
+            <value>
+                <fullName>Coin Donation / Coin Collection</fullName>
+                <default>false</default>
+                <label>Coin Donation / Coin Collection</label>
+            </value>
+            <value>
+                <fullName>Sponsoring Hospitals</fullName>
+                <default>false</default>
+                <label>Sponsoring Hospitals</label>
+            </value>
+            <value>
+                <fullName>Legacy/In Memory</fullName>
+                <default>false</default>
+                <label>Legacy/In Memory</label>
+            </value>
+            <value>
+                <fullName>Foundations / Non-profits / Institutions &amp; Organizations</fullName>
+                <default>false</default>
+                <label>Foundations / Non-profits / Institutions &amp; Organizations</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

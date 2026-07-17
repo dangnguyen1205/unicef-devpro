@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Naver_Chain_Id__c</fullName>
+    <description>Naver Pay chain ID required for Naver Pay payment
+네이버페이 결제시 필요한 네이버페이 chain Id</description>
+    <externalId>false</externalId>
+    <label>Naver Chain Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

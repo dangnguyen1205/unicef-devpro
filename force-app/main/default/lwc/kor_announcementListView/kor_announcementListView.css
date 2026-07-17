@@ -1,0 +1,17 @@
+.listview-title {
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.1s ease;
+}
+
+.listview-title:hover {
+    border-bottom: 1px solid;
+}
+
+.importance-combobox {
+    min-width: 19rem;
+    padding-top: 0px;
+}
+
+.page-body {
+    height: calc(100% - var(--header-height));
+}

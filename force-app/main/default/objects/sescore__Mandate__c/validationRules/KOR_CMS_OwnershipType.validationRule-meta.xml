@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_CMS_OwnershipType</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISBLANK( TEXT(KOR_Ownership_Type__c)),
+				 TEXT( sescore__Payment_Method__c ) = &apos;CMS&apos;)</errorConditionFormula>
+    <errorDisplayField>KOR_Ownership_Type__c</errorDisplayField>
+    <errorMessage>If the payment method is &apos;CMS&apos;, you must enter &apos;Ownership Type&apos;.</errorMessage>
+</ValidationRule>

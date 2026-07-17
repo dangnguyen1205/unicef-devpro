@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_DRTV_Temp_Pledge_Compact_Layout</fullName>
+    <fields>KOR_Donor_Name__c</fields>
+    <fields>KOR_Campaign__c</fields>
+    <fields>KOR_Advertising_Channel__c</fields>
+    <fields>KOR_Processing_Task__c</fields>
+    <fields>KOR_Payment_Method__c</fields>
+    <fields>KOR_Amount__c</fields>
+    <fields>KOR_Call_Type__c</fields>
+    <fields>KOR_Validation_Status__c</fields>
+    <label>DRTV Temp Pledge Compact Layout</label>
+</CompactLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Appreciation_Certificate_Plaque__c</fullName>
+    <description>Manage consent from certificates | US054
+감사장/감사패 수신 동의 관리 | US054</description>
+    <label>Appreciation Certificate/Plaque</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Additional_Consent</valueSetName>
+    </valueSet>
+</CustomField>

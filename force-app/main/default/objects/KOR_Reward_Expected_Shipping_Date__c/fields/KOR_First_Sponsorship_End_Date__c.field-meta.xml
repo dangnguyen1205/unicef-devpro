@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_First_Sponsorship_End_Date__c</fullName>
+    <description>Manage the end date of the period in which the scheduled delivery date is specified (the end date of the initial sponsorship date) | US080
+발송예정일이 지정되는 기간의 종료일을 관리한다. (최초후원일 종료일자) | US080</description>
+    <label>First Sponsorship End Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

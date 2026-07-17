@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Outcome__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Outcome of the inbound case | 78677</description>
+    <inlineHelpText>Outcome of the inbound case</inlineHelpText>
+    <label>Outcome</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Reason__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Enquiry answered in person</fullName>
+                <default>false</default>
+                <label>Enquiry answered in person</label>
+            </value>
+            <value>
+                <fullName>Feedback Call</fullName>
+                <default>false</default>
+                <label>Feedback Call</label>
+            </value>
+            <value>
+                <fullName>Sent campaign info</fullName>
+                <default>false</default>
+                <label>Sent campaign info</label>
+            </value>
+            <value>
+                <fullName>Sent entire welcome pack</fullName>
+                <default>false</default>
+                <label>Sent entire welcome pack</label>
+            </value>
+            <value>
+                <fullName>Sent general UNICEF Info</fullName>
+                <default>false</default>
+                <label>Sent general UNICEF Info</label>
+            </value>
+            <value>
+                <fullName>Sent giveaways, goodies</fullName>
+                <default>false</default>
+                <label>Sent giveaways, goodies</label>
+            </value>
+            <value>
+                <fullName>Sent legacy information</fullName>
+                <default>false</default>
+                <label>Sent legacy information</label>
+            </value>
+            <value>
+                <fullName>Sent magazine</fullName>
+                <default>false</default>
+                <label>Sent magazine</label>
+            </value>
+            <value>
+                <fullName>Sent meeting invitation</fullName>
+                <default>false</default>
+                <label>Sent meeting invitation</label>
+            </value>
+            <value>
+                <fullName>Sent other info</fullName>
+                <default>false</default>
+                <label>Sent other info</label>
+            </value>
+            <value>
+                <fullName>Sent signup form</fullName>
+                <default>false</default>
+                <label>Sent signup form</label>
+            </value>
+            <value>
+                <fullName>Forwarded to responsible party</fullName>
+                <default>false</default>
+                <label>Forwarded to responsible party</label>
+            </value>
+            <value>
+                <fullName>Resolved</fullName>
+                <default>false</default>
+                <label>Resolved</label>
+            </value>
+            <value>
+                <fullName>Sent sign up form</fullName>
+                <default>false</default>
+                <label>Sent sign up form</label>
+            </value>
+            <value>
+                <fullName>Upgrade amount</fullName>
+                <default>false</default>
+                <label>Upgrade amount</label>
+            </value>
+            <value>
+                <fullName>Upgrade amount &amp; frequency</fullName>
+                <default>false</default>
+                <label>Upgrade amount &amp; frequency</label>
+            </value>
+            <value>
+                <fullName>Upgrade frequency</fullName>
+                <default>false</default>
+                <label>Upgrade frequency</label>
+            </value>
+            <value>
+                <fullName>Upgrade one off</fullName>
+                <default>false</default>
+                <label>Upgrade one off</label>
+            </value>
+            <value>
+                <fullName>Sent one-off receipt</fullName>
+                <default>false</default>
+                <label>Sent one-off receipt</label>
+            </value>
+            <value>
+                <fullName>Sent Pledge receipt</fullName>
+                <default>false</default>
+                <label>Sent Pledge receipt</label>
+            </value>
+            <value>
+                <fullName>Sent duplicate one-off receipt</fullName>
+                <default>false</default>
+                <label>Sent duplicate one-off receipt</label>
+            </value>
+            <value>
+                <fullName>Sent duplicate Pledge receipt</fullName>
+                <default>false</default>
+                <label>Sent duplicate Pledge receipt</label>
+            </value>
+            <value>
+                <fullName>Sent campaign documentation</fullName>
+                <default>false</default>
+                <label>Sent campaign documentation</label>
+            </value>
+            <value>
+                <fullName>Forwarded to programme responsible</fullName>
+                <default>false</default>
+                <label>Forwarded to programme responsible</label>
+            </value>
+            <value>
+                <fullName>Sent financial information</fullName>
+                <default>false</default>
+                <label>Sent financial information</label>
+            </value>
+            <value>
+                <fullName>Confirmed cancelled</fullName>
+                <default>false</default>
+                <label>Confirmed cancelled</label>
+            </value>
+            <value>
+                <fullName>Confirmed cancelled after specified last debit</fullName>
+                <default>false</default>
+                <label>Confirmed cancelled after specified last debit</label>
+            </value>
+            <value>
+                <fullName>Confirmed cancelled with refund</fullName>
+                <default>false</default>
+                <label>Confirmed cancelled with refund</label>
+            </value>
+            <value>
+                <fullName>Save - no change</fullName>
+                <default>false</default>
+                <label>Save - no change</label>
+            </value>
+            <value>
+                <fullName>Save - downgrade amount</fullName>
+                <default>false</default>
+                <label>Save - downgrade amount</label>
+            </value>
+            <value>
+                <fullName>Save - downgrade frequency</fullName>
+                <default>false</default>
+                <label>Save - downgrade frequency</label>
+            </value>
+            <value>
+                <fullName>Save - holiday</fullName>
+                <default>false</default>
+                <label>Save - holiday</label>
+            </value>
+            <value>
+                <fullName>Save - date changed</fullName>
+                <default>false</default>
+                <label>Save - date changed</label>
+            </value>
+            <value>
+                <fullName>Save - with upgrade</fullName>
+                <default>false</default>
+                <label>Save - with upgrade</label>
+            </value>
+            <value>
+                <fullName>Downgrade</fullName>
+                <default>false</default>
+                <label>Downgrade</label>
+            </value>
+            <value>
+                <fullName>Complaint forwarded to the responsible</fullName>
+                <default>false</default>
+                <label>Complaint forwarded to the responsible</label>
+            </value>
+            <value>
+                <fullName>Sent apologies letter/email</fullName>
+                <default>false</default>
+                <label>Sent apologies letter/email</label>
+            </value>
+            <value>
+                <fullName>Donation Refunded</fullName>
+                <default>false</default>
+                <label>Donation Refunded</label>
+            </value>
+            <value>
+                <fullName>Pledge holiday</fullName>
+                <default>false</default>
+                <label>Pledge holiday</label>
+            </value>
+            <value>
+                <fullName>Pledge downgraded</fullName>
+                <default>false</default>
+                <label>Pledge downgraded</label>
+            </value>
+            <value>
+                <fullName>Donation cancelled</fullName>
+                <default>false</default>
+                <label>Donation cancelled</label>
+            </value>
+            <value>
+                <fullName>Complaint not upheld</fullName>
+                <default>false</default>
+                <label>Complaint not upheld</label>
+            </value>
+            <value>
+                <fullName>Forwarded to the responsible</fullName>
+                <default>false</default>
+                <label>Forwarded to the responsible</label>
+            </value>
+            <value>
+                <fullName>Deliver</fullName>
+                <default>false</default>
+                <label>Deliver</label>
+            </value>
+            <value>
+                <fullName>No Deliver</fullName>
+                <default>false</default>
+                <label>No Deliver</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Upgrade</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Upgrade amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Upgrade</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Upgrade amount &amp; frequency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Upgrade</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Upgrade frequency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - no change</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - holiday</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - date changed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - with upgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <valueName>Downgrade</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Feedback Call</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Whistleblower</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Complaint forwarded to the responsible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Sent apologies letter/email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Donation Refunded</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Pledge holiday</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Pledge downgraded</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Donation cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <controllingFieldValue>Understood Pledge as single Donation</controllingFieldValue>
+            <controllingFieldValue>Double Charged in same month</controllingFieldValue>
+            <controllingFieldValue>Other Overcharging Mistakes</controllingFieldValue>
+            <controllingFieldValue>Too Many Asks</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <controllingFieldValue>Email Comms</controllingFieldValue>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Complaint not upheld</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tax receipt</controllingFieldValue>
+            <valueName>Sent one-off receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tax receipt</controllingFieldValue>
+            <valueName>Sent Pledge receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tax receipt</controllingFieldValue>
+            <valueName>Sent duplicate one-off receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Tax receipt</controllingFieldValue>
+            <valueName>Sent duplicate Pledge receipt</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <valueName>Enquiry answered in person</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent entire welcome pack</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent general UNICEF Info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent giveaways, goodies</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Legacy Info</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent legacy information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent magazine</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent meeting invitation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent other info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent signup form</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Campaign Specific</controllingFieldValue>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>General Fundraising Enquiry</controllingFieldValue>
+            <valueName>Sent campaign documentation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Programme Specific</controllingFieldValue>
+            <valueName>Forwarded to programme responsible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Whistleblower</controllingFieldValue>
+            <controllingFieldValue>Media Enquiry</controllingFieldValue>
+            <valueName>Resolved</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <valueName>Sent financial information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Enquiry</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Special event enquiry</controllingFieldValue>
+            <controllingFieldValue>Website enquiry</controllingFieldValue>
+            <valueName>Sent campaign info</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Media Enquiry</controllingFieldValue>
+            <valueName>Forwarded to responsible party</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Upgrade one off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Deliver</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>No Deliver</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Confirmed cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Confirmed cancelled after specified last debit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Confirmed cancelled with refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - downgrade amount</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <valueName>Save - downgrade frequency</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

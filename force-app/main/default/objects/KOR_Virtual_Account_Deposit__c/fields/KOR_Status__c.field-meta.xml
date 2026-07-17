@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>후원금 입금완료</fullName>
+                <default>false</default>
+                <label>후원금 입금완료</label>
+            </value>
+            <value>
+                <fullName>매핑완료</fullName>
+                <default>false</default>
+                <label>매핑완료</label>
+            </value>
+            <value>
+                <fullName>입금취소</fullName>
+                <default>false</default>
+                <label>입금취소</label>
+            </value>
+            <value>
+                <fullName>후원자 매핑완료</fullName>
+                <default>false</default>
+                <label>후원자 매핑완료</label>
+            </value>
+            <value>
+                <fullName>매핑오류</fullName>
+                <default>false</default>
+                <label>매핑오류</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

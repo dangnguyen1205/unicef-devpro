@@ -1,0 +1,374 @@
+<!--
+Copyright 2016 salesforce.com, inc. All rights reserved.
+Use of this software is subject to the salesforce.com Developerforce Terms of Use and other applicable terms that salesforce.com may make available, as may be amended from time to time. You may not decompile, reverse engineer, disassemble, attempt to derive the source code of, decrypt, modify, or create derivative works of this software, updates thereto, or any part thereof. You may not use the software to engage in any development activity that infringes the rights of a third party, including that which interferes with, damages, or accesses in an unauthorized manner the servers, networks, or other properties or services of salesforce.com or any third party.
+WITHOUT LIMITING THE GENERALITY OF THE FOREGOING, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL SALESFORCE.COM HAVE ANY LIABILITY FOR ANY DAMAGES, INCLUDING BUT NOT LIMITED TO, DIRECT, INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR DAMAGES BASED ON LOST PROFITS, DATA OR USE, IN CONNECTION WITH THE SOFTWARE, HOWEVER CAUSED AND, WHETHER IN CONTRACT, TORT OR UNDER ANY OTHER THEORY OF LIABILITY, WHETHER OR NOT YOU HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+-->
+<apex:page docType="html-5.0" applyBodyTag="false" sidebar="false" showHeader="false" standardStylesheets="false" cache="false" applyHtmlTag="false" controller="KOR_SoftPhoneAdapterController">
+    <apex:includeLightning />
+    <apex:includeScript value="/support/console/46.0/integration.js"/>
+    <apex:includeScript value="{!URLFOR($Resource.MetaHubCTILib, '/opencti.js')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.MetaHubCTILib, '/customEvent.js')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.MetaHubCTILib, '/Stately.js')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.MetaHubCTILib, '/wsApp.js')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.MetaHubCTILib, '/wsCapi.js')}"/>
+    <apex:stylesheet value="{!URLFOR($Resource.MetaHubCTILib, '/app.css')}"/>
+    <body id='body' style="margin: 0; background-color: white;">
+        <div style="display:none">
+            <DIV style='width:100%;font-size:11px;'>
+                <TABLE style="width:100%;text-align:center;border-collapse: collapse;" border="1px solid">
+                <TR>
+                <TH>상담원</TH><TH>전화기</TH><TH>모드</TH><TH>상태</TH><TH>세션</TH><TH>갱신</TH><TH>호타입</TH>
+                </TR>
+                <TR>
+                <TD style='color:blue' onClick='changeAgent()' id='userid'>1600</TD>
+                <TD style='color:blue' onClick='changePhone()' id='phone'>1600</TD>
+                <TD id='mode'>Logout</TD>
+                <TD id='state'>Idle</TD>
+                <TD id='session'>None</TD>
+                <TD id='time'>00:00:00</TD>
+                <TD id='call_type'>Idle</TD>
+                </TR>
+                <TR>
+                <TD colspan="7" id='ws-info'>Using WebSocket (5002)</TD>
+                </TR>
+                </TABLE>
+            </DIV>
+            <BUTTON class="hideButton" id='Login'      onClick="EE('login')"    disabled="true">   로그인   </BUTTON>
+            <BUTTON class="hideButton" id='Logout'     onClick="EE('logout')"   disabled="true">   로그아웃 </BUTTON>
+            <BUTTON class="hideButton" id='NotReady'   onClick="EE('notReady')" disabled="true">   준비 안 됨 </BUTTON>
+            <BUTTON class="hideButton" id='Inbound'    onClick="EE('ibMode')"   disabled="true">   IB모드   </BUTTON>
+            <BUTTON class="hideButton" id='Outbound'   onClick="EE('obMode')"   disabled="true">   OB모드   </BUTTON>
+            <BUTTON class="hideButton" id='Campaign'   onClick="EE('cmMode')"   disabled="true">   캠페인   </BUTTON>
+            
+            <HR/>
+            <LABEL for='tel'>전화번호</LABEL><INPUT id='tel'/>
+            <BUTTON class="hideButton" id='Dial'    onClick="EE('dial')"   disabled="true">   다이얼       </BUTTON>
+            <BUTTON class="hideButton" id='Hangup'  onClick="EE('hangup')" disabled="true">   끊기/거절    </BUTTON>
+            <BUTTON class="hideButton" id='Record'  onClick="EE('record')" disabled="true">   부분녹취 시작</BUTTON>
+            
+            <HR/>
+            <BUTTON class="hideButton" id='Answer'  onClick="EE('answer')" disabled="true">    전화받기 </BUTTON>
+            <BUTTON class="hideButton" id='QPickup'  onClick="EE('qpickup')" disabled="true">    Q당겨받기 </BUTTON>
+            <br/>
+            
+            <HR/>
+            <BUTTON class="hideButton" id="TransferCold"   onClick="EE('transferCold')" disabled="true">   Cold호전환  </BUTTON>
+            <BUTTON class="hideButton" id="TransferWarm"   onClick="EE('transferWarm')" disabled="true">   Warm호전환  </BUTTON>
+            <BUTTON class="hideButton" id="Transfer"       onClick="EE('transfer')"     disabled="true">   Attend호전환</BUTTON>
+            <BUTTON class="hideButton" id="TxComplete"     onClick="EE('txComplete')"   disabled="true">   전환완료    </BUTTON>
+            <BUTTON class="hideButton" id="TxCancel"       onClick="EE('txCancel')"     disabled="true">   전환취소    </BUTTON>
+            <BUTTON class="hideButton" id="TxToggle"       onClick="EE('txToggle')"     disabled="true">   화자전환    </BUTTON>
+            <BUTTON class="hideButton" id="Tx3Connect"     onClick="EE('tx3Connect')"   disabled="true">   3자통화     </BUTTON>
+            <BR/>
+            
+            <HR/>
+            <BUTTON class="hideButton" id="Hold"      onClick="EE('hold')"    disabled="true">   홀드      </BUTTON>
+            <BUTTON class="hideButton" id="Away"      onClick="EE('away')"    disabled="true">   자리비움   </BUTTON>
+            <BUTTON class="hideButton" id="Rest"      onClick="EE('rest')"    disabled="true">   휴식      </BUTTON>
+            <BUTTON class="hideButton" id="Lunch"     onClick="EE('lunch')"   disabled="true">   식사      </BUTTON>
+            <BUTTON class="hideButton" id="Meeting"   onClick="EE('meeting')" disabled="true">   회의      </BUTTON>
+            <BUTTON class="hideButton" id="Seminar"   onClick="EE('seminar')" disabled="true">   교육      </BUTTON>
+            <BUTTON class="hideButton" id="Etc"       onClick="EE('etc')"     disabled="true">   기타      </BUTTON>
+            <BUTTON class="hideButton" id="Board"     onClick="EE('board')"   disabled="true">   게시판    </BUTTON>
+            <BUTTON class="hideButton" id="Chat"      onClick="EE('chat')"    disabled="true">   채팅      </BUTTON>
+            <BUTTON class="hideButton" id='GetState'  onClick="EE('getState')" style="display:none"> 상태체크 </BUTTON>
+            <BR/>
+            
+            <BUTTON class="hideButton" onClick="EE('getTeamAgents')"   style="display:none">  팀멤버   </BUTTON>
+            <BUTTON class="hideButton" onClick="EE('getGroupAgents')"  style="display:none">  그룹멤버 </BUTTON>
+            <BUTTON class="hideButton" onClick="EE('getCenterAgents')" style="display:none">  전체멤버 </BUTTON>
+            
+            
+            <BUTTON class="hideButton" id='QueueAdd'    onClick="EE('queueAdd')"   style="display:none"> 큐로그인   </BUTTON>
+            <BUTTON class="hideButton" id='QueueSub'    onClick="EE('queueSub')"   style="display:none"> 큐로그아웃 </BUTTON>
+            <BUTTON class="hideButton" id='QueueRun'    onClick="EE('queueRun')"   style="display:none"> 큐활성화   </BUTTON>
+            <BUTTON class="hideButton" id='QueuePause'  onClick="EE('queuePause')" style="display:none"> 큐비활성화 </BUTTON>
+            <BUTTON class="hideButton" id='QueueState'  onClick="EE('queueState')" style="display:none"> 큐상태체크 </BUTTON>
+            
+            <HR/>
+            <BUTTON class="hideButton" id='IvrSsn'  onClick="EE('ivrSsn')"     disabled="true"> 주민번호받기 </BUTTON>
+            <BUTTON class="hideButton" id='IvrAcc'  onClick="EE('ivrAccount')" disabled="true"> 계좌번호받기 </BUTTON>
+            <BUTTON class="hideButton" id='IvrRet'  onClick="EE('ivrReturn')"  disabled="true"> IVR전환취소  </BUTTON>
+            <BR/>
+            
+            <DIV style="display:none">
+                <INPUT id='js2vb' size="100"/>  VB로 명령/메시지 전달<BR/>
+                <INPUT id='vb2js' size="100" onchange="vbEvent()"/>  VB에서 메시지 받음<BR/>
+                <DIV id='custEv' style='display:none'></DIV>
+            </DIV>
+            
+            <DIV id='queue-DIV'>
+            </DIV>
+
+        </div>
+    </body>
+    <div id="lightning"></div>
+    <script type="text/javascript">
+
+        const ctiHostname = '{! ctiHostname }';
+
+        var SAMPLEMC = "SampleMessageChannel__c";
+		var SAMPLEMC_SUBSCRIPTION = null;
+
+        sforce.opencti.subscribe({channelName: SAMPLEMC, listener: onPublishMessage, callback: subscribeSampleMCCallback});
+
+        function unsubscribeToSampleMC() {
+			if (SAMPLEMC_SUBSCRIPTION) {
+				sforce.opencti.unsubscribe({subscription: SAMPLEMC_SUBSCRIPTION, callback: lightningMessageServiceCallback});
+				let mcSubscribedToggle = document.querySelector("#opencti_mcSubscribedToggle");
+				mcSubscribedToggle.innerHTML = "false";
+				SAMPLEMC_SUBSCRIPTION = null;
+			}
+		}
+
+		function publishSampleMC(message) {
+			sforce.opencti.publish({channelName: SAMPLEMC, message: message, callback: lightningMessageServiceCallback});
+            console.log('vao day 0: '+message);
+        }
+
+		function lightningMessageServiceCallback(result) {
+			if (result.success) {
+                console.log('vao day 1: '+result);
+				console.log(result.returnValue);
+			} else {
+                console.log('vao day 2: '+result);
+				console.log(result.errors);
+			}
+		}
+
+		function subscribeSampleMCCallback(result) {
+			if (result.success) {
+				SAMPLEMC_SUBSCRIPTION = result.subscription;
+			} else {
+				console.log(result.errors);
+			}
+		}
+
+		function onPublishMessage(message) {
+			let data = message;
+            if (data.type == 'call') {
+                callLightningEvent({
+                    'type' : 'TEST_CALL'
+                });
+            }
+		}
+
+        window.addEventListener('beforeunload', function(event) {
+            WindowClose();
+        });
+
+        if(typeof console==="undefined" || typeof console.log==="undefined"){
+            console = { log:function(){}, error:function(){} };
+        }
+        setTimeout(function(){
+            var wsInfo = document.getElementById('ws-info');
+            if(wsInfo){
+                var msg = '<span style="color:red">[Error] No WebSocket Available!!</span>';
+                if(WebSocket){
+                    if(WebSocket.__flash) msg = '<span style="color:olive">Using Flash WebSocket (5002)</span>';
+                    else msg = '<span style="color:green">Using Native WebSocket (5002)</span>';
+                }
+                wsInfo.innerHTML = msg;
+            }
+        },500);
+        document.addEventListener("init-capi", function(e) {
+            var userid = '{! objUserNm.KOR_CTI_ID__c}';
+            var phone = '{! objUserNm.KOR_CTI_Phone__c}';
+            WindowLoad(userid, phone);
+        });
+        function init(){
+            setTimeout(function(){
+                document.dispatchEvent(new CustomEvent("init-capi"));
+            },100);
+        }
+
+        /*************************************************************/
+        var lightningComponent;
+        $Lightning.use("c:KOR_SoftPhoneAdapterOut", function() {
+            $Lightning.createComponent("c:KOR_SoftPhoneAdapter",
+            {
+                'ctiId' : '{! objUserNm.KOR_CTI_ID__c}',
+                'internalPhoneNo' : '{! objUserNm.KOR_CTI_Phone__c}'
+            },
+            "lightning",
+            function(cmp) {
+                lightningComponent = cmp;
+                $A.eventService.addHandler({ "event": "c:KOR_SoftphoneToVfEvent", "handler" : receiveEvent });
+                function checkResult(result) {
+                    if (result.success) {
+                        console.log('disabled popout success!!');
+                    } else {
+                        console.log('disabled popout faile!!');
+                    }
+                }
+                sforce.console.setCustomConsoleComponentPopoutable(false, checkResult);
+            });
+        });
+        window.onload = function() {
+            init();
+		};
+        //demoAdapter.cmp 에서 이벤트 수신
+        function receiveEvent(event){
+            console.log("################## [VFpage] softphone 이벤트 발생 - CTI 호출 ######################");
+            console.log(JSON.stringify(event.getParam('data')));
+            var data = event.getParam('data');
+            //console.log(data.type);
+            if(data.type == "LOGIN"){
+                CAPI.userid = data.ctiLoginID;
+                CAPI.phone = data.phoneNo;
+                login();
+            }
+            else if(data.type == "AGENT"){
+                if (data.statusType === "NotReady") {
+                    // handle NotReady
+                    var mode = CAPI.mode;
+                    if(['Away', 'Rest', 'Lunch', 'Meeting', 'Seminar', 'Etc'].indexOf(mode) > -1){
+                        eval(mode.toLowerCase() +'()');
+                        return;
+                    }
+                    autoReady();
+                    CAPI.notReady();
+                } else if (data.statusType === "Inbound") {
+                    // handle IB모드
+                    if(CAPI.mode!=='Inbound'){
+                        setMode('Inbound');
+                    }
+                } else if (data.statusType === "Outbound") {
+                    // handle OB모드
+                    if(CAPI.mode!=='Outbound'){
+                        setMode('Outbound');
+                    }
+                } else if (data.statusType === "Campaign") {
+                    // handle 캠페인
+                    if(CAPI.mode!=='Campaign'){
+                        setMode('Campaign');
+                    }
+                } else if (data.statusType === "Away") {
+                    // handle 자리비움
+                    CAPI.away();
+                } else if (data.statusType === "Rest") {
+                    // handle 휴식
+                    CAPI.rest();
+                } else if (data.statusType === "Lunch") {
+                    // handle 식사
+                    CAPI.lunch();
+                } else if (data.statusType === "Meeting") {
+                    // handle 회의
+                    CAPI.meeting();
+                } else if (data.statusType === "Seminar") {
+                    // handle 교육
+                    CAPI.seminar();
+                } else if (data.statusType === "Etc") {
+                    // handle 기타
+                     CAPI.etc();
+                }
+            }
+            //소프트폰 버튼 클릭 시 이벤트 핸들러
+            else if(data.type == "CALL"){
+                
+            }
+            else if(data.type == "CHECK"){
+            }
+            else if(data.type == "LOGOUT"){
+                CAPI.logout();
+            }
+            else if(data.type == "CONNECT"){
+            }
+            else if(data.type == "OBCALL"){
+                var num = data.telNo;
+                if(num===''){
+                    callLightningEvent({
+                        'type' : 'OBCALL',
+                        'result' : false,
+                        'message' : '다이얼 할 전화번호를 입력하세요.'
+                    });
+                    return;
+                }
+                if(CAPI.state!=='Idle'){
+                    callLightningEvent({
+                        'type' : 'OBCALL',
+                        'result' : false,
+                        'message' : '[상태오류] 다이얼할 수 없는 상태입니다.'
+                    });
+                    return;
+                }
+
+                if(typeof num=='undefined'||num==null){
+                    callLightningEvent({
+                        'type' : 'OBCALL',
+                        'result' : false,
+                        'message' : '[Err]고객 전화번호를 입력하세요.'
+                    });
+                    return;
+                }
+
+                dialEx(String(num),{call_type: "Outbound"});
+                callLightningEvent({
+                        'type' : 'OBCALL',
+                        'result' : true,
+                        'callInfo' : data.callInfo
+                });
+                return;
+
+            }
+            else if(data.type == "AnswerCall"){
+                answer();
+            }
+            else if(data.type == "EndCall"){
+                CAPI.hangup();
+            }
+            //호전환
+            else if(data.type == "TRANSFER"){
+                if (data.transferType == 'Cold') {
+                    transferCold(data.txNumber);
+                } else if (data.transferType == 'Warm') {
+                    transfer(data.txNumber);
+                } else if (data.transferType == 'Cancel') {
+                    txCancel();
+                } else if (data.transferType == 'Complete') {
+                    txComplete();
+                } else if (data.transferType == 'Toggle') {
+                    txToggle();
+                } else if (data.transferType == '3Connect') {
+                    tx3Connect();
+                }
+            }
+            //협의
+            else if(data.type == "CONFERENCE"){
+            }
+            //전환
+            else if(data.type == "CONFERENCEACCEPT"){
+            }
+            //전환취소
+            else if(data.type == "CONFERENCECANCEL"){
+            }
+            //monitor
+            else if(data.type == "MONITOR"){
+            }
+            else if(data.type == 'HOLD'){
+                hold();
+            }
+            else if(data.type == 'RECORD'){
+                record();
+            }
+            else if(data.type == 'IVR'){
+                if (data.callType == 'account') {
+                    ivrAccount();
+                } else if (data.callType == 'ssn') {
+                    ivrSsn();
+                } else if (data.callType == 'return') {
+                    ivrReturn();
+                }
+            }
+            else{
+                //CmdRec3();
+            }
+        }
+        //demoAdapter.cmp 로 이벤트 전달
+        function callLightningEvent(data){
+            var lightningEvent = lightningComponent.getEvent("callLcEvent");
+            lightningEvent.setParams({'data' : data});
+            lightningEvent.fire();
+        }
+    </script>
+</apex:page>

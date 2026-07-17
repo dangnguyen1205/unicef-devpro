@@ -1,0 +1,132 @@
+<aura:component implements="force:hasRecordId,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome" controller="KOR_ContactMatchingController">
+    
+    <aura:html tag="style">
+        .slds-modal__content {
+        overflow-y: auto !important;
+        height: 75% !important; max-height: 90% !important; }
+        .slds-modal__container
+        { width: 70%; max-width : 100% !important; }
+        .dt-outer-container {height: 84% !important;}
+    </aura:html>
+    
+    <lightning:workspaceAPI aura:id="ContactMatching"/>
+    
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="searchText" type="String"/>
+    <aura:attribute name="currentSearchText" type="String"/>
+    <aura:attribute name="data" type="Object" />
+    <aura:attribute name="fieldMap" type="Object" />
+    <aura:attribute name="contactId" type="String" />
+    <aura:attribute name="pageNumber" type="Integer" default="1"/>
+    <aura:attribute name="pageSize" type="Integer" default="10"/>
+    <aura:attribute name="totalRecords" type="Integer" default="0"/>
+    <aura:attribute name="maxPage" type="Integer" default="0"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    
+    <aura:attribute name="isModalOpen" type="Boolean" default="false"/>
+    
+    <div class="slds-box slds-theme_default" style="width:100%; height:100%; background-color:#F0F0F0; padding:6px;
+                                                    display:flex; align-items:center; justify-content:flex-end;">
+        <div style="margin-right:10px;">
+            <lightning:button label="후원자 검색" onclick="{!c.fnOpenModal}"/>
+        </div>
+    </div>
+    
+    <aura:if isTrue="{!v.isModalOpen}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-id" aria-modal="true" aria-describedby="modal-content-id"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <div class="slds-media">
+                        <div class="slds-media__body"  style="text-align: center;">
+                            <h2 class="slds-text-heading_medium">후원자 정보 검색</h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <aura:if isTrue="{!v.showSpinner}">
+                        <div class="slds-align_absolute-center">
+                            <lightning:spinner size="small" />
+                        </div>
+                    </aura:if>
+                    
+                    <lightning:layout horizontalAlign="start" verticalAlign="center">
+                        <lightning:layoutItem padding="around-small">
+                            <label style="font-weight: 600; padding-right: 8px; padding-top: 6px;">후원자 정보</label>
+                        </lightning:layoutItem>
+                        
+                        <lightning:layoutItem padding="around-small" flexibility="auto">
+                            <lightning:input name="searchText" variant="label-hidden" value="{!v.searchText}" />
+                        </lightning:layoutItem>
+                        
+                        <lightning:layoutItem padding="around-small">
+                            <lightning:button label="검색" onclick="{!c.fnSearch}" variant="brand" />
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                    <br/>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>{!v.fieldMap.Name}</th>
+                                <th>{!v.fieldMap.AccountId}</th>
+                                <th>{!v.fieldMap.KOR_Donor_Potential_Donor__c}</th>
+                                <th>{!v.fieldMap.KOR_Complaint_Grade__c}</th>
+                                <th>{!v.fieldMap.MobilePhone}</th>
+                                <th>{!v.fieldMap.Email}</th>
+                                <th>{!v.fieldMap.sescore__Gender__c}</th>
+                                <th>{!v.fieldMap.sescore__Age__c}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <aura:iteration items="{!v.data}" var="row" indexVar="index">
+                                <tr>
+                                    <td>
+                                        <lightning:input type="checkbox"
+                                                         name="{!index}"
+                                                         checked="{!row.isChecked}"
+                                                         onchange="{!c.handleCheckboxClick}"/>
+                                    </td>
+                                    <td>
+                                        <lightning:button label="{!row.Name}"
+                                                          variant="base"
+                                                          name="{!index}"
+                                                          onclick="{!c.fnViewContact}" />
+                                    </td>
+                                    <td>
+                                        <lightning:button label="{!row.Account.Name}"
+                                                          variant="base"
+                                                          name="{!index}"
+                                                          onclick="{!c.fnViewAccount}" />
+                                    </td>
+                                    <td>{!row.KOR_Donor_Potential_Donor__c}</td>
+                                    <td>{!row.KOR_Complaint_Grade__c}</td>
+                                    <td>{!row.MobilePhone}</td>
+                                    <td>{!row.Email}</td>
+                                    <td>{!row.sescore__Gender__c}</td>
+                                    <td>{!row.sescore__Age__c}</td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                    <aura:if isTrue="{!v.maxPage > 1}">
+                        <div style="text-align: center;padding: 15px;">
+                            <lightning:button label="&lt;" onclick="{!c.previousPage}" disabled="{!v.pageNumber == 1}" />
+                            <lightning:button label="{!v.pageNumber + ' / ' + v.maxPage }" variant="brand" />
+                            <lightning:button label="&gt;" onclick="{!c.nextPage}" disabled="{!v.pageNumber >= v.maxPage}" />
+                    </div>
+                    </aura:if>
+                </div>
+                
+                <div class="slds-modal__footer" style="padding: 5px;text-align: center;">
+                    <lightning:button label="취소" onclick="{!c.fnCancel}" />
+                    <lightning:button label="선택" variant="brand" onclick="{!c.fnLinkToCase}" />
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+</aura:component>

@@ -1,0 +1,185 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId,forceCommunity:availableForAllPageTypes" controller="KOR_CONT_AddressSearchController" access="global">
+    
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    <aura:import library="lightning:confirm" property="LightningConfirm" />
+
+    <aura:attribute name="isShowSpinner"   type="Boolean" default="true"/>
+    <aura:attribute name="isModalOpen"     type="Boolean" default="false"/>
+    <aura:attribute name="isEditable"      type="Boolean" default="false" />
+    <aura:attribute name="isOpenEditing"   type="Boolean" default="false" />
+    <aura:attribute name="isAddressSelect" type="Boolean" default="false"/>
+    <aura:attribute name="isAddressSearch" type="Boolean" default="false"/>
+    <aura:attribute name="searchResult"    type="Object"  default="{}" />
+    <aura:attribute name="fieldLabelMap"   type="Object"  default="{}" />
+    <aura:attribute name="addressInfo"     type="Object" default="" />
+    
+    <!-- 주소 검색 필드 조회값 동적 적용을 위한 개체 및 필드 API 관련 Attribute -->
+    <aura:attribute name="zipCodeApiName"  type="String" default="KOR_Zip_Code__c" />
+    <aura:attribute name="addressApiName"  type="String" default="KOR_Address__c" />
+    <aura:attribute name="addressDetailApiName" type="String" default="KOR_Detail_Address__c" />
+    <aura:attribute name="deliveryCodeApiName"  type="String" default="KOR_Delivery_Area_Code__c" />
+
+    <aura:attribute name="fieldMap" type="Object" default="{}" />
+    
+    <aura:html tag="style">
+        @media (min-width: 48em) {
+            .slds-modal_small .slds-modal__container {
+                max-width: {!!if(v.isAddressSearch) ? '700px' : '500px'};
+                min-width: {!!if(v.isAddressSearch) ? '700px' : '500px'};
+            }
+        }
+    </aura:html>
+
+    <div>
+        <article class="slds-card slds-card_boundary related_list_card_border_top forceRelatedListCardDesktop">
+            <div class="slds-is-relative">  
+                <aura:if isTrue="{!and(v.isShowSpinner, !v.isModalOpen)}">
+                    <lightning:spinner aura:id="spinner" alternativeText="Loading" variant="brand" size="small" />
+                </aura:if>
+                <div class="related_list_themed_border_top forceRelatedListCardHeader"></div>
+                <div class="slds-card__header slds-grid">
+                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="slds-media__figure">
+                            <lightning:icon iconName="standard:address" size="small" />
+                        </div>
+                        <div class="slds-media__body">
+                            <h2 class="slds-card__header-title">
+                                <a href="javascript:void(0);" class="slds-card__header-link slds-truncate">
+                                    <span>{!$Label.c.KOR_Address}&nbsp;{!$Label.npsp.mtchBtnSearch}</span>
+                                </a>
+                            </h2>
+                        </div>
+                        <div class="slds-no-flex">
+                            <aura:if isTrue="{!v.isOpenEditing}">
+                                <lightning:buttonGroup>
+                                    <lightning:button label="{!$Label.npsp.commonCancel}" onclick="{!c.fnCancel}" />
+                                    <lightning:button label="{!$Label.npsp.stgBtnSave}" variant="brand" onclick="{!c.fnSave}" />
+                                </lightning:buttonGroup>
+
+                                <aura:set attribute="else">
+                                    <aura:if isTrue="{!v.isEditable}">
+                                        <lightning:button label="{!$Label.c.KOR_Address + ' ' + $Label.npo02.Delete}" onclick="{!c.fnOpenDeleteConfirm}" />
+                                    </aura:if>
+                                    <lightning:button label="{!$Label.c.KOR_Address + ' ' + $Label.npsp.mtchBtnSearch}" onclick="{!c.fnSearchModalOpen}" />
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                    </header>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-form" role="list">
+                        <div class="slds-form__row">
+                            <div class="slds-form__item" role="listitem">
+                                <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent slds-form-element_1-col">
+                                    <span class="slds-form-element__label">{!v.fieldLabelMap.zipCode}</span>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-form-element__static">{!v.addressInfo.zipCode}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form__row">
+                            <div class="slds-form__item" role="listitem">
+                                <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent slds-form-element_1-col">
+                                    <span class="slds-form-element__label">{!v.fieldLabelMap.address}</span>
+                                    <div class="slds-form-element__control">
+                                        <div class="slds-form-element__static">{!v.addressInfo.address}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-form__row">
+                            <div class="slds-form__item" role="listitem">
+                                <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent slds-form-element_1-col">
+                                    <span class="slds-form-element__label">{!v.fieldLabelMap.detailAddress}</span>
+                                        <div class="slds-form-element__control" ondblclick="{!c.fnEditDetail}">
+                                            <!-- 수정 가능한 상태가 아닌 경우 -->
+                                            <aura:if isTrue="{!!v.isEditable}">
+                                                <div class="slds-form-element__static">{!v.addressInfo.detailAddress}</div>
+                                            </aura:if>
+                                            <!-- 수정 가능한 상태인인 경우 -->
+                                            <aura:if isTrue="{!v.isEditable}">
+                                                <aura:if isTrue="{!v.isOpenEditing}">
+                                                    <lightning:input variant="label-hidden" value="{!v.addressInfo.detailAddress}" />                                    
+                                                </aura:if>
+                                                <aura:if isTrue="{!!v.isOpenEditing}">
+                                                    <div class="slds-form-element__static">{!v.addressInfo.detailAddress}</div>
+                                                    <lightning:buttonIcon iconName="utility:edit" variant="container" size="x-small" alternativeText="edit" class="slds-shrink-none inline-edit-trigger" onclick="{!c.fnEditDetail}" />
+                                                </aura:if>
+                                            </aura:if>
+                                        </div>
+                                    <!-- </aura:if> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>  
+
+        <!-- Contents -->
+        <aura:if isTrue="{!v.isModalOpen}" >
+            <div class="demo-only" >
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-id" aria-modal="true" aria-describedby="modal-content-id" 
+                    class="slds-modal slds-fade-in-open slds-modal_small custom_modal">
+                
+                    <div class="slds-modal__container" >
+                        <div class="slds-is-relative">
+                        
+                            <aura:if isTrue="{!v.isShowSpinner}">
+                                <lightning:spinner aura:id="spinner" alternativeText="Loading" variant="brand" size="small" />
+                            </aura:if>
+                            <header class="slds-modal__header">
+                                <lightning:buttonIcon iconName="utility:close" size="small" alternativeText="Close" variant="bare-inverse" class="slds-modal__close" 
+                                                    onclick="{!c.fnSearchClose}" />
+                                <h2 id="modal-heading-id" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.KOR_Address}&nbsp;{!$Label.npsp.mtchBtnSearch}</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_none " id="modal-content-id">
+                                <!-- 다음 우편번호 검색 페이지 출력 -->
+                                <aura:if isTrue="{!v.isAddressSearch}" >
+                                    <iframe src="/apex/KOR_DaumAddressSearch" class="slds-align_absolute-center" frameBorder="0" height="450" width="700" aura:id="vfIFrame" onload="{!c.handleIFrameOnload}"/> 
+                                </aura:if>
+                                <!-- 사용자 선택 주소 정보 출력 -->
+                                <aura:if isTrue="{!v.isAddressSelect}" >
+                                    <div class="slds-p-around_large">
+                                        <lightning:layout>
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input type="text" value="{!v.searchResult.zonecode}"  label="{!v.fieldLabelMap.zipCode}" placeholder="{!v.fieldLabelMap.zipCode}" variant="label-inline" disabled="true" />
+                                            </lightning:layoutItem>
+                                        </lightning:layout>
+                                        <lightning:layout>
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input type="text" value="{!v.searchResult.address}"  label="{!v.fieldLabelMap.address}" placeholder="{!v.fieldLabelMap.address}" variant="label-inline" disabled="true" />
+                                            </lightning:layoutItem>
+                                        </lightning:layout>
+                                        <lightning:layout>
+                                            <lightning:layoutItem size="12">
+                                                <lightning:input type="text" value="{!v.searchResult.detailAddress}"  label="{!v.fieldLabelMap.detailAddress}"   placeholder="{!v.fieldLabelMap.detailAddress}" variant="label-inline" disabled="false" />
+                                            </lightning:layoutItem>
+                                        </lightning:layout>
+                                    </div>
+                                </aura:if>
+                            </div>
+                            <footer class="slds-modal__footer slds-modal__footer_directional">
+                                <aura:if isTrue="{!v.isAddressSelect}">
+                                    <lightning:buttonGroup>
+                                        <lightning:button variant="neutral" label="{!$Label.c.KOR_BTN_Previous}" onclick="{!c.fnSearchModalOpen}" disabled="{!!v.isAddressSelect}"/>
+                                        <lightning:button variant="brand" label="{!$Label.npsp.stgBtnSave}" onclick="{!c.fnSave}"  disabled="{!!v.isAddressSelect}"/>
+                                    </lightning:buttonGroup>
+                                    <aura:set attribute="else">
+                                        <lightning:buttonGroup>
+                                            <lightning:button variant="brand" label="{!$Label.npsp.stgBtnSave}" onclick="{!c.fnSave}"  disabled="{!!v.isAddressSelect}"/>
+                                        </lightning:buttonGroup>
+                                    </aura:set>
+                                </aura:if>
+                            </footer>
+                        </div>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open custom_backdrop"></div>
+            </div>
+        </aura:if>
+    </div>
+    
+</aura:component>

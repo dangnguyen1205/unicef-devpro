@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Cause__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Cause of the inbound case | 78677</description>
+    <inlineHelpText>Cause of the inbound case</inlineHelpText>
+    <label>Cause</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Reason__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>UNICEF Action/Policy</fullName>
+                <default>false</default>
+                <label>UNICEF Action/Policy</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Fundraising/Marketing Campaign</fullName>
+                <default>false</default>
+                <label>Fundraising/Marketing Campaign</label>
+            </value>
+            <value>
+                <fullName>Frequency of Comms</fullName>
+                <default>false</default>
+                <label>Frequency of Comms</label>
+            </value>
+            <value>
+                <fullName>Too Many Asks</fullName>
+                <default>false</default>
+                <label>Too Many Asks</label>
+            </value>
+            <value>
+                <fullName>Not Relevant</fullName>
+                <default>false</default>
+                <label>Not Relevant</label>
+            </value>
+            <value>
+                <fullName>Lost Interest</fullName>
+                <default>false</default>
+                <label>Lost Interest</label>
+            </value>
+            <value>
+                <fullName>Didn&apos;t opt in at sign up</fullName>
+                <default>false</default>
+                <label>Didn&apos;t opt in at sign up</label>
+            </value>
+            <value>
+                <fullName>Didn&apos;t have chance to opt out at sign up</fullName>
+                <default>false</default>
+                <label>Didn&apos;t have chance to opt out at sign up</label>
+            </value>
+            <value>
+                <fullName>Vulnerable Person</fullName>
+                <default>false</default>
+                <label>Vulnerable Person</label>
+            </value>
+            <value>
+                <fullName>Fundraising Materials</fullName>
+                <default>false</default>
+                <label>Fundraising Materials</label>
+            </value>
+            <value>
+                <fullName>Thank You Materials</fullName>
+                <default>false</default>
+                <label>Thank You Materials</label>
+            </value>
+            <value>
+                <fullName>Merchandise</fullName>
+                <default>false</default>
+                <label>Merchandise</label>
+            </value>
+            <value>
+                <fullName>Financial difficulty</fullName>
+                <default>false</default>
+                <label>Financial difficulty</label>
+            </value>
+            <value>
+                <fullName>Telemarketing / TFR</fullName>
+                <default>false</default>
+                <label>Telemarketing / TFR</label>
+            </value>
+            <value>
+                <fullName>Prefer other charity</fullName>
+                <default>false</default>
+                <label>Prefer other charity</label>
+            </value>
+            <value>
+                <fullName>Move abroad</fullName>
+                <default>false</default>
+                <label>Move abroad</label>
+            </value>
+            <value>
+                <fullName>Change to one-off</fullName>
+                <default>false</default>
+                <label>Change to one-off</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>Understood Pledge was single donation</fullName>
+                <default>false</default>
+                <label>Understood Pledge was single donation</label>
+            </value>
+            <value>
+                <fullName>Double Charged in same month</fullName>
+                <default>false</default>
+                <label>Double Charged in same month</label>
+            </value>
+            <value>
+                <fullName>Other Overcharging mistakes</fullName>
+                <default>false</default>
+                <label>Other Overcharging mistakes</label>
+            </value>
+            <value>
+                <fullName>Student</fullName>
+                <default>false</default>
+                <label>Student</label>
+            </value>
+            <value>
+                <fullName>Unemployment</fullName>
+                <default>false</default>
+                <label>Unemployment</label>
+            </value>
+            <value>
+                <fullName>Unwilling to disclose</fullName>
+                <default>false</default>
+                <label>Unwilling to disclose</label>
+            </value>
+            <value>
+                <fullName>Retired</fullName>
+                <default>false</default>
+                <label>Retired</label>
+            </value>
+            <value>
+                <fullName>Personal reason</fullName>
+                <default>false</default>
+                <label>Personal reason</label>
+            </value>
+            <value>
+                <fullName>Family disapproval</fullName>
+                <default>false</default>
+                <label>Family disapproval</label>
+            </value>
+            <value>
+                <fullName>F2F</fullName>
+                <default>false</default>
+                <label>F2F</label>
+            </value>
+            <value>
+                <fullName>Email Comms</fullName>
+                <default>false</default>
+                <label>Email Comms</label>
+            </value>
+            <value>
+                <fullName>Vacation</fullName>
+                <default>false</default>
+                <label>Vacation</label>
+            </value>
+            <value>
+                <fullName>Campaign Specific</fullName>
+                <default>false</default>
+                <label>Campaign Specific</label>
+            </value>
+            <value>
+                <fullName>General Donation</fullName>
+                <default>false</default>
+                <label>General Donation</label>
+            </value>
+            <value>
+                <fullName>Fraud</fullName>
+                <default>false</default>
+                <label>Fraud</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>Fundraiser Specific</fullName>
+                <default>false</default>
+                <label>Fundraiser Specific</label>
+            </value>
+            <value>
+                <fullName>Domestic</fullName>
+                <default>false</default>
+                <label>Domestic</label>
+            </value>
+            <value>
+                <fullName>International</fullName>
+                <default>false</default>
+                <label>International</label>
+            </value>
+            <value>
+                <fullName>UNICEF</fullName>
+                <default>false</default>
+                <label>UNICEF</label>
+            </value>
+            <value>
+                <fullName>Supplier</fullName>
+                <default>false</default>
+                <label>Supplier</label>
+            </value>
+            <value>
+                <fullName>Financial</fullName>
+                <default>false</default>
+                <label>Financial</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Pledge New</controllingFieldValue>
+            <controllingFieldValue>One Off Donation</controllingFieldValue>
+            <controllingFieldValue>Convert One Off to Pledge</controllingFieldValue>
+            <valueName>Campaign Specific</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge New</controllingFieldValue>
+            <controllingFieldValue>One Off Donation</controllingFieldValue>
+            <controllingFieldValue>Convert One Off to Pledge</controllingFieldValue>
+            <valueName>General Donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>UNICEF Action/Policy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Too Many Asks</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Lost Interest</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Vulnerable Person</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Financial difficulty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Telemarketing / TFR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Prefer other charity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Move abroad</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Change to one-off</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Deceased</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Understood Pledge was single donation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Double Charged in same month</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Other Overcharging mistakes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Student</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Unemployment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Unwilling to disclose</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Retired</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Personal reason</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Family disapproval</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>F2F</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <controllingFieldValue>Unsolicited Downgrade</controllingFieldValue>
+            <controllingFieldValue>Pledge Cancel request</controllingFieldValue>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Email Comms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Refund</controllingFieldValue>
+            <valueName>Fraud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <valueName>General</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TM</controllingFieldValue>
+            <controllingFieldValue>F2F</controllingFieldValue>
+            <valueName>Fundraiser Specific</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <valueName>Domestic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UNICEF action/ policy</controllingFieldValue>
+            <valueName>International</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <valueName>Frequency of Comms</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <valueName>Not Relevant</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <valueName>Didn&apos;t opt in at sign up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contact Preferences Change</controllingFieldValue>
+            <valueName>Didn&apos;t have chance to opt out at sign up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Whistleblower</controllingFieldValue>
+            <valueName>UNICEF</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Whistleblower</controllingFieldValue>
+            <valueName>Supplier</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <valueName>Fundraising Materials</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <valueName>Thank You Materials</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Materials Requested</controllingFieldValue>
+            <valueName>Merchandise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UNICEF Report Requested</controllingFieldValue>
+            <valueName>Financial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Praise</controllingFieldValue>
+            <valueName>Fundraising/Marketing Campaign</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pledge Holiday</controllingFieldValue>
+            <valueName>Vacation</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

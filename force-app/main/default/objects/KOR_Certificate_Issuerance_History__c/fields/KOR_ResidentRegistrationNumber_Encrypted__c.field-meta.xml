@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_ResidentRegistrationNumber_Encrypted__c</fullName>
+    <description>Manage the resident registration number of the sponsor for the certificate. | US072
+증명서 대상 후원자의 주민등록번호를 관리합니다. | US072</description>
+    <label>Resident Registration Number Encrypted</label>
+    <length>13</length>
+    <maskChar>asterisk</maskChar>
+    <maskType>all</maskType>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>EncryptedText</type>
+</CustomField>

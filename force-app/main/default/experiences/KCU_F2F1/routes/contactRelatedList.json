@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "48b4a05b-b886-4204-ae5b-866e0620775d",
+  "appPageId" : "1a029da6-3929-4df0-98be-534e634229b9",
+  "configurationTags" : [ ],
+  "devName" : "Contact_Related_List__c",
+  "id" : "26238822-2bc2-4f61-912a-c741f2a57451",
+  "label" : "Contact Related List",
+  "routeType" : "relatedlist-003",
+  "type" : "route",
+  "urlPrefix" : "contact"
+}

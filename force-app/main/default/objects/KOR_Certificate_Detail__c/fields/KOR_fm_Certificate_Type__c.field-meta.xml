@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_fm_Certificate_Type__c</fullName>
+    <description>Displays the &apos;Certificate Type&apos; of the requested certificate. | US072
+요청한 증명서의 &apos;문서타입&apos;을 표시합니다. | US072</description>
+    <externalId>false</externalId>
+    <formula>CASE(TEXT( KOR_Certificate_Issuerance_History__r.KOR_Certificate_Type__c ),
+						&quot;PA&quot;, &quot;기부금영수증&quot;,
+						&quot;PB&quot;, &quot;후원확인서(개인)&quot;,
+						&quot;PC&quot;, &quot;후원확인서(기업)&quot;,
+						&quot;EA&quot;, &quot;영문영수증&quot;,
+						&quot;EB&quot;, &quot;영문증명서&quot;,
+						&quot;PF&quot;, &quot;후원금납입영수증&quot;,
+						&quot;PH&quot;, &quot;기부금납입확인서&quot;,
+						&quot;PG&quot;, &quot;감사장&quot;,
+						&quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Certificate Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

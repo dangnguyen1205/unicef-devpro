@@ -1,0 +1,29 @@
+{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005JO000001aP91YAE",
+      "createdByName": "황유빈",
+      "createdDate": "2025-07-11T16:28:32.000Z",
+      "fileName": "siteDotComSites/KCU_F2F1.site",
+      "fullName": "KCU_F2F1",
+      "id": "0DMJO0000000dfi4AA",
+      "lastModifiedById": "005JO000001aP91YAE",
+      "lastModifiedByName": "황유빈",
+      "lastModifiedDate": "2025-09-06T07:45:23.000Z",
+      "type": "SiteDotCom"
+    },
+    {
+      "createdById": "005JO000001aOL5YAM",
+      "createdByName": "허예슬",
+      "createdDate": "2025-07-01T02:06:52.000Z",
+      "fileName": "siteDotComSites/KCU_DRTV_Management_Portal1.site",
+      "fullName": "KCU_DRTV_Management_Portal1",
+      "id": "0DMJO0000000c3i4AA",
+      "lastModifiedById": "005JO000001aOL5YAM",
+      "lastModifiedByName": "허예슬",
+      "lastModifiedDate": "2025-09-10T04:23:48.000Z",
+      "type": "SiteDotCom"
+    }
+  ]
+}

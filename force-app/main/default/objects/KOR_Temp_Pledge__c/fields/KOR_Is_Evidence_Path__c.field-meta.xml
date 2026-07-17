@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Is_Evidence_Path__c</fullName>
+    <description>Refer to the &apos;Evidence Path&apos; field to determine whether a proof file exists.
+&apos;증빙파일 Path&apos; 필드를 참고하여 증빙파일 존재 여부를 파악합니다.</description>
+    <formula>NOT(ISBLANK(KOR_Evidence_Path__c ))</formula>
+    <label>Is Evidence Path?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

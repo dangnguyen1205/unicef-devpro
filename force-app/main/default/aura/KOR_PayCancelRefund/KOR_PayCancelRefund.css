@@ -1,0 +1,35 @@
+/************************************************************************************
+ * File Name   		: 
+ * Author	  		: sj.Kang
+ * Date				: 2025-07-04
+ * Tester	  		: 
+ * Description 		: 
+ * Modification Log
+ * ===================================================================================
+ * Ver      Date            Author          Modification
+ * ===================================================================================
+ *  1.0      2025-07-04        sj.Kang            Create
+ * **********************************************************************************/
+
+.THIS .slds-tabs_default__content {
+    padding : 0px !important;
+}
+
+.THIS .slds-tabs_default__nav {
+    padding: 1px 10px 0px 10px;
+    font-size: 16px;
+}
+
+
+/* DataTable : WrapText/ClipText drop down 제어 */
+.THIS lightning-primitive-header-actions {
+    display: none;
+}
+
+.THIS .slds-has-focus{
+    box-shadow : none !important;
+}
+
+.THIS .slds-resizable__divider:before {
+    background-color : white !important;
+}

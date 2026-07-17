@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Reason_for_suspension__c</fullName>
+    <description>TM Outbound를 통한 상담원의 확인 전화 시 고객의 중단사유 (탈퇴)
+Customer’s cancellation reason (withdrawal) during confirmation call by agent via TM Outbound</description>
+    <label>Reason For Suspension (Withdrawal)</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Military service and overseas relocation</fullName>
+                <default>false</default>
+                <label>Military service and overseas relocation</label>
+            </value>
+            <value>
+                <fullName>Donor death</fullName>
+                <default>false</default>
+                <label>Donor death</label>
+            </value>
+            <value>
+                <fullName>Financial burden</fullName>
+                <default>false</default>
+                <label>Financial burden</label>
+            </value>
+            <value>
+                <fullName>Financial hardship (job seekers, students, etc.)</fullName>
+                <default>false</default>
+                <label>Financial hardship (job seekers, students, etc.)</label>
+            </value>
+            <value>
+                <fullName>Simple change of mind</fullName>
+                <default>false</default>
+                <label>Simple change of mind</label>
+            </value>
+            <value>
+                <fullName>Family opposition</fullName>
+                <default>false</default>
+                <label>Family opposition</label>
+            </value>
+            <value>
+                <fullName>Project termination (project period expired)</fullName>
+                <default>false</default>
+                <label>Project termination (project period expired)</label>
+            </value>
+            <value>
+                <fullName>Health reasons</fullName>
+                <default>false</default>
+                <label>Health reasons</label>
+            </value>
+            <value>
+                <fullName>Never applied</fullName>
+                <default>false</default>
+                <label>Never applied</label>
+            </value>
+            <value>
+                <fullName>Name change</fullName>
+                <default>false</default>
+                <label>Name change</label>
+            </value>
+            <value>
+                <fullName>Refusal/unable to confirm reason</fullName>
+                <default>false</default>
+                <label>Refusal/unable to confirm reason</label>
+            </value>
+            <value>
+                <fullName>Other personal circumstances</fullName>
+                <default>false</default>
+                <label>Other personal circumstances</label>
+            </value>
+            <value>
+                <fullName>Duplicate/misregistration and temporary donations</fullName>
+                <default>false</default>
+                <label>Duplicate/misregistration and temporary donations</label>
+            </value>
+            <value>
+                <fullName>Donations to other organizations</fullName>
+                <default>false</default>
+                <label>Donations to other organizations</label>
+            </value>
+            <value>
+                <fullName>Loss of trust (transparency doubts)</fullName>
+                <default>false</default>
+                <label>Loss of trust (transparency doubts)</label>
+            </value>
+            <value>
+                <fullName>Other organizational-related complaints</fullName>
+                <default>false</default>
+                <label>Other organizational-related complaints</label>
+            </value>
+            <value>
+                <fullName>Donation reception complaints (F2F, DRTV, etc.)</fullName>
+                <default>false</default>
+                <label>Donation reception complaints (F2F, DRTV, etc.)</label>
+            </value>
+            <value>
+                <fullName>Reward campaign complaints</fullName>
+                <default>false</default>
+                <label>Reward campaign complaints</label>
+            </value>
+            <value>
+                <fullName>Omission of suspension</fullName>
+                <default>false</default>
+                <label>Omission of suspension</label>
+            </value>
+            <value>
+                <fullName>Donor service complaints (texts, events, etc.)</fullName>
+                <default>false</default>
+                <label>Donor service complaints (texts, events, etc.)</label>
+            </value>
+            <value>
+                <fullName>Change to another campaign</fullName>
+                <default>false</default>
+                <label>Change to another campaign</label>
+            </value>
+            <value>
+                <fullName>Upgrade (increase) campaign complaints</fullName>
+                <default>false</default>
+                <label>Upgrade (increase) campaign complaints</label>
+            </value>
+            <value>
+                <fullName>Other outbound campaign complaints</fullName>
+                <default>false</default>
+                <label>Other outbound campaign complaints</label>
+            </value>
+            <value>
+                <fullName>Termination of financial transactions (user termination)</fullName>
+                <default>false</default>
+                <label>Termination of financial transactions (user termination)</label>
+            </value>
+            <value>
+                <fullName>Other reasons (system)</fullName>
+                <default>false</default>
+                <label>Other reasons (system)</label>
+            </value>
+            <value>
+                <fullName>Rejection handling</fullName>
+                <default>false</default>
+                <label>Rejection handling</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

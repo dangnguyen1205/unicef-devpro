@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Case_Interaction_Satisfaction</fullName>
+    <active>true</active>
+    <description>캠페인 유형별로 필수 입력 항목을 반드시 입력하도록 검증합니다. | KS-514
+Validation rule to enforce mandatory fields based on Campaign type. | KS-514</description>
+    <errorConditionFormula>AND(
+OR(
+ISPICKVAL( sescore__Campaign__r.KOR_TM_Outbound_Type__c , &quot;&quot;),
+ISPICKVAL( sescore__Campaign__r.KOR_TM_Outbound_Type__c , &quot;FBA&quot;),
+ISPICKVAL( sescore__Campaign__r.KOR_TM_Outbound_Type__c , &quot;SBA&quot;),
+ISPICKVAL( sescore__Campaign__r.KOR_TM_Outbound_Type__c , &quot;On-Hold&quot;)
+),
+OR(
+ISPICKVAL(KOR_Contact_Status__c, &quot;Connection Successful&quot;),
+ISPICKVAL(KOR_Contact_Result__c, &quot;Donation Successful&quot;),
+ISPICKVAL(KOR_Contact_Result__c, &quot;Donation Successful - Web Signup&quot;),
+ISPICKVAL(KOR_Contact_Result__c, &quot;Donation Refused - Cancellation&quot;),
+ISPICKVAL(KOR_Contact_Result__c, &quot;Donation Refused - Rejected&quot;)
+),
+ISBLANK(TEXT(sescore__Case_Interaction_Satisfaction__c))
+)</errorConditionFormula>
+    <errorDisplayField>sescore__Case_Interaction_Satisfaction__c</errorDisplayField>
+    <errorMessage>해당 정보를 입력해 주세요.</errorMessage>
+</ValidationRule>

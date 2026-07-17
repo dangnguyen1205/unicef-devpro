@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KOR_Pledge_Oneoff__c</fullName>
+    <description>Distinguish between Pledge and One-off in Donation. | US023
+후원금의 정기와 일시를 구분한다. | US023</description>
+    <label>Pledge/One-off</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>KOR_Pledge_Oneoff</valueSetName>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>sescore__Fund_Target__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This Field Specifics The Type Of Donor Which The Campaign Is Aimed At, E.g., Individuals Or Corporations | 86483</description>
+    <label>Fund Target</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>sescore__Aim__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetName>sescore__Fund_Target_List</valueSetName>
+        <valueSettings>
+            <controllingFieldValue>ACQ</controllingFieldValue>
+            <controllingFieldValue>CON</controllingFieldValue>
+            <valueName>PR</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ACQ</controllingFieldValue>
+            <controllingFieldValue>RET</controllingFieldValue>
+            <controllingFieldValue>REA</controllingFieldValue>
+            <controllingFieldValue>VMAX</controllingFieldValue>
+            <valueName>PL</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ACQ</controllingFieldValue>
+            <controllingFieldValue>RET</controllingFieldValue>
+            <controllingFieldValue>REA</controllingFieldValue>
+            <controllingFieldValue>VMAX</controllingFieldValue>
+            <valueName>CA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ACQ</controllingFieldValue>
+            <controllingFieldValue>RET</controllingFieldValue>
+            <valueName>LG</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ACQ</controllingFieldValue>
+            <controllingFieldValue>RET</controllingFieldValue>
+            <valueName>MD</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

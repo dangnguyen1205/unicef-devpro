@@ -1,0 +1,391 @@
+<aura:component implements="force:hasRecordId,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:lightningQuickActionWithoutHeader" controller="KOR_AssignObToAgentController">
+
+    <aura:html tag="style">
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content {
+        overflow-y: hidden !important;
+        height: unset !important;
+        max-height: unset !important;
+        padding: 0px  !important;
+        }
+
+        .slds-modal__container {
+        width: 80% !important;
+        max-width: 80% !important;
+        padding: 0px  !important;
+        }
+
+        <!-- .slds-form-element__help {
+            display: none !important;
+        } -->
+    </aura:html>
+
+    <lightning:workspaceAPI aura:id="caseCampain"/>
+
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="allAgents" type="List" />
+    <aura:attribute name="selectedAgents" type="List" />
+    <aura:attribute name="currentUserOptions" type="List" />
+    <aura:attribute name="finalAgents" type="List" default="[]"/>
+    <aura:attribute name="selectedType" type="String" />
+    <aura:attribute name="selectedGroup" type="String" />
+    <aura:attribute name="attemptCount" type="String" />
+    <aura:attribute name="selectedOwnerId" type="String" />
+    <aura:attribute name="contactStatus" type="String" />
+    <aura:attribute name="contactResult" type="String" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="searchText" type="String" />
+    <aura:attribute name="attemptCountLabel" type="String" />
+    <aura:attribute name="contactStatusLabel" type="String" />
+    <aura:attribute name="contactResultLabel" type="String" />
+    <aura:attribute name="completedDateLabel" type="String" />
+
+
+    <aura:attribute name="allCaseFields" type="List" />
+    <aura:attribute name="attemptCountOptions" type="List" />
+    <aura:attribute name="contactStatusOptions" type="List" />
+    <aura:attribute name="contactResultOptions" type="List" />
+    <aura:attribute name="caseColumns" type="List" />
+    <aura:attribute name="caseData" type="List" default="[]"/>
+    <aura:attribute name="selectedCaseFields" type="List" default="['CaseNumber', 'ContactId', 'KOR_fm_Age__c', 'KOR_fm_Pledge_Amount__c','KOR_Attempt_Count__c','KOR_Contact_Status__c', 'KOR_Contact_Result__c', 'ContactPhone','OwnerId','Subject','KOR_Complete_Date__c','CreatedDate']"/>
+    <aura:attribute name="selectedTempCaseFields" type="List" default=""/>
+    <aura:attribute name="isSettingsOpen" type="Boolean" default="false"/>
+    <aura:attribute name="isCheckAll" type="Boolean" default="false"/>
+    <aura:attribute name="isCallBack" type="Boolean" default="false"/>
+
+
+    <aura:attribute name="sortedBy" type="String" default="CreatedDate"/>
+    <aura:attribute name="sortDirection" type="String" default="DESC"/>
+    <aura:attribute name="startDate" type="String"/>
+    <aura:attribute name="endDate" type="String"/>
+
+    <aura:attribute name="isLoadingMore" type="Boolean" default="false" />
+    <aura:attribute name="rowLimit" type="Integer" default="500" />
+    <aura:attribute name="rowOffset" type="Integer" default="0" />
+    <aura:attribute name="hasMoreData" type="Boolean" default="true" />
+    <aura:attribute name="selectedRecs" type="Integer" default="0" />
+
+    <aura:attribute name="isShowConfirm" type="Boolean" default="false"/>
+    <!-- thanhdang.nguyen Add Start 2026/01/08 [pagination] -->
+    <aura:attribute name="currentPage" type="Integer" default="1"/>
+    <aura:attribute name="totalRecords" type="Integer" default="0"/>
+    <aura:attribute name="cursor" type="Object" />
+    <!-- thanhdang.nguyen Add End 2026/01/08 [pagination] -->
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.fnInit}" />
+    <div class="slds-col modal-header slds-modal__header">
+        <h2 class="title slds-text-heading--medium">{!$Label.c.KOR_TITLE_ASSIGN_AGENT}</h2>
+    </div>
+    <div class="slds-col modal-body scrollable slds-p-around--medium" style="height: 70vh; max-height: 70vh; overflow-y: auto !important">
+        <div style="margin: 5px;">
+            <aura:if isTrue="{!v.showSpinner}">
+                <div class="slds-align_absolute-center">
+                    <lightning:spinner size="small" />
+                </div>
+            </aura:if>
+
+            <aura:if isTrue="{!v.isShowConfirm}">
+                <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+                    <div class="slds-modal__container" style="width:50% !important;max-width: 50% !important;">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-text-heading_medium">{!$Label.c.KOR_LBL_CONFIRM}</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium" >
+                            <div style="text-align: center;padding: 10px">
+                                <lightning:formattedText value="{!$Label.c.KOR_MSG_CONFIRM}" />
+                            </div>
+                        </div>
+                        <footer class="slds-modal__footer" style="text-align: center;padding: 10px">
+                            <lightning:button label="{!$Label.c.KOR_BTN_CANCEL}" onclick="{!c.closeConfirm}" />
+                            <lightning:button variant="{!$Label.c.KOR_BTN_SAVE}" label="저장" onclick="{!c.handleSave}" />
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"></div>
+            </aura:if>
+
+            <div class="slds-grid" style="max-width: 1200px;margin: auto">
+                <div class="slds-grid slds-gutters slds-m-bottom_small" style="display: grid;grid-template-columns: 13% 13% 13% 13% 13% 13% 13% 8%;">
+
+                    <div class="slds-col">
+                        <lightning:select name="contactStatus"
+                                        value="{!v.contactStatus}"
+                                        label="{!v.contactStatusLabel}">
+                            <option value="">--</option>
+                            <aura:iteration items="{!v.contactStatusOptions}" var="opt">
+                                <option value="{!opt.value}">{!opt.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:select name="contactResult"
+                                        value="{!v.contactResult}"
+                                        label="{!v.contactResultLabel}">
+                            <option value="">--</option>
+                            <aura:iteration items="{!v.contactResultOptions}" var="opt">
+                                <option value="{!opt.value}">{!opt.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:select name="attemptCount"
+                                        value="{!v.attemptCount}"
+                                        label="{!v.attemptCountLabel}">
+                            <option value="">--</option>
+                            <aura:iteration items="{!v.attemptCountOptions}" var="opt">
+                                <option value="{!opt.value}">{!opt.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:select label="{!$Label.c.KOR_LBL_GROUP}" name="selectedGroup" value="{!v.selectedGroup}">
+                            <option value="">--</option>
+                            <option value="Group 1">Group 1</option>
+                            <option value="Group 2">Group 2</option>
+                            <option value="Group 3">Group 3</option>
+
+                        </lightning:select>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:input type="date" name="startDate" label="{!v.completedDateLabel}" value="{!v.startDate}" max="{!v.endDate}" />
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:input type="date" name="endDate" label="(from ~ to)" value="{!v.endDate}" min="{!v.startDate}"/>
+                    </div>
+
+                    <div class="slds-col">
+                        <lightning:select name="ownerSelect"
+                                        label="{!$Label.c.KOR_LBL_AGENT}"
+                                        value="{!v.selectedOwnerId}">
+                            <aura:iteration items="{!v.currentUserOptions}" var="opt">
+                                <option value="{!opt.value}">{!opt.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+
+                    <div class="slds-col slds-p-top_large">
+                        <lightning:button
+                            label="Search"
+                            title="search"
+                            variant="brand"
+                            onclick="{!c.handleSearch}" />
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Horizontal Layout Row -->
+            <div class="slds-grid" style="max-width: 1200px;margin: auto">
+
+                <!-- Section 2: 상담자 선택 -->
+                <div class="slds-col slds-size_6-of-12">
+                    <!-- Additional Dropdown Filters -->
+                    <lightning:dualListbox name="agentSelect"
+                                           label=""
+                                           sourceLabel="{!$Label.c.KOR_LBL_AGENT_NAME}"
+                                           selectedLabel="{!$Label.c.KOR_LBL_SELECTED_AGENT_NAME}"
+                                           options="{!v.allAgents}"
+                                           value="{!v.selectedAgents}"
+                                           class="short-dual-listbox"
+                                           onchange="{!c.handleSelectionChange}" />
+                </div>
+
+                <!-- Action Button -->
+                <div class="slds-col slds-size_1-of-12 slds-align_absolute-center slds-m-top_large" style="margin: auto">
+                    <lightning:button label="{!$Label.c.KOR_BTN_NEXT}" onclick="{!c.handleNext}" />
+                </div>
+
+                <!-- Section 4: 할당된 상담자 -->
+                <div class="slds-col slds-size_5-of-12" style="max-height: 212px;OVERFLOW-Y: auto;">
+                    <!-- Section 4: 할당된 상담자 (Agent + Count Input in one row) -->
+                    <div class="slds-m-top_medium">
+                        <h2 class="slds-text-title">{!$Label.c.KOR_LBL_ASSIGNED_AGENT}</h2>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>{!$Label.c.KOR_LBL_AGENT_NAME}</th>
+                                    <th>{!$Label.c.KOR_LBL_ASSIGNED_NUMBER}</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <aura:iteration items="{!v.finalAgents}" var="agent" indexVar="index">
+                                    <tr>
+                                        <td width="35px">{!agent.name}</td>
+                                        <td width="35px">
+                                            <lightning:input name="{!agent.userId}"
+                                                             type="number"
+                                                             min="0"
+                                                             value="{!agent.count}"
+                                                             variant="label-hidden" />
+                                        </td>
+                                        <td width="35px">
+                                            <lightning:buttonIcon
+                                                name="{!agent.userId}"
+                                                iconName="utility:delete"
+                                                variant="brand"
+                                                alternativeText="Delete"
+                                                onclick="{!c.handleDelete}" />
+                                        </td>
+                                    </tr>
+                                </aura:iteration>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <lightning:layout horizontalAlign="start" verticalAlign="center" class="search-layout">
+                <lightning:layoutItem padding="around-small">
+                    <label style="font-weight: 600; padding-right: 8px; padding-top: 6px;">{!$Label.c.KOR_LBL_CONTACT_INFO}</label>
+                </lightning:layoutItem>
+
+                <lightning:layoutItem padding="around-small" flexibility="auto">
+                    <lightning:input name="searchText" variant="label-hidden" value="{!v.searchText}" />
+                </lightning:layoutItem>
+
+                <lightning:layoutItem padding="around-small" class="left-padding">
+                    <lightning:buttonIcon
+                                          iconName="utility:search"
+                                          alternativeText="search"
+                                          title="search"
+                                          variant="brand"
+                                          onclick="{!c.handleSearch}" />
+                    <lightning:buttonIcon
+                                          iconName="utility:refresh"
+                                          alternativeText="Refresh"
+                                          title="Refresh"
+                                          onclick="{!c.handleSearch}" />
+
+                    <!-- Settings Icon Button -->
+                    <lightning:buttonIcon
+                                          iconName="utility:settings"
+                                          alternativeText="Settings"
+                                          title="Settings"
+                                          onclick="{!c.handleSettings}" />
+
+                    <aura:if isTrue="{!v.isSettingsOpen}">
+                        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+                            <div class="slds-modal__container">
+                                <header class="slds-modal__header">
+                                    <h2 class="slds-text-heading_medium">{!$Label.c.KOR_LBL_FIELD_HEADER}</h2>
+                                </header>
+                                <div class="slds-modal__content slds-p-around_medium" >
+                                    <div style="height: 70vh; max-height: 70vh; overflow-y: auto !important;padding: 20px 60px 20px 60px; ">
+                                       <div style="padding: 10px;">
+                                             <lightning:dualListbox
+                                                name="fieldSelector"
+                                                label=""
+                                                sourceLabel="{!$Label.c.KOR_LBL_AVAILABLE_FIELDS}"
+                                                selectedLabel="{!$Label.c.KOR_LBL_SELECT_FIELDS}"
+                                                options="{!v.allCaseFields}"
+                                                class="long-dual-listbox"
+                                                value="{!v.selectedTempCaseFields}"
+                                                />
+                                       </div>
+                                    </div>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    <lightning:button label="{!$Label.c.KOR_BTN_CANCEL}" onclick="{!c.closeSettings}" />
+                                    <lightning:button variant="brand" label="{!$Label.c.KOR_BTN_SAVE}" onclick="{!c.handleSettingsSave}" />
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </aura:if>
+                </lightning:layoutItem>
+            </lightning:layout>
+            <br/>
+            <!-- Section 3: Case Table -->
+            <aura:if isTrue="{!v.caseData.length}">
+                <div style="text-align: left;margin-left: 15px">{!v.selectedRecs == 0 ? $Label.c.KOR_LBL_TOTAL_ITEMS + ' ' + v.totalRecords + ' / ' + $Label.c.KOR_LBL_SHOW_ITEMS + ' ' + v.caseData.length :  $Label.c.KOR_LBL_SELECTED_ITEMS + ' ' + v.selectedRecs }</div>
+                <div style="margin-left: 15px; display: flex;">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr>
+                                <th style="border-right: 1px solid #c9c9c9; width: 10px;border-left: 1px solid #c9c9c9">
+                                </th>
+                                <th style="border-right: 1px solid #c9c9c9; width: 10px;">
+                                    <lightning:input type="checkbox" onchange="{!c.handleSelectAll}" variant="label-hidden" name="selectAll" checked="{!v.isCheckAll}" />
+                                </th>
+                                <aura:iteration items="{!v.caseColumns}" var="col">
+                                    <th  style="border-right: 1px solid #c9c9c9">
+                                        <a href="javascript:void(0);" onclick="{!c.handleSort}" data-field="{!col.value}" style="display: block;">
+                                            {!col.label}
+                                            <aura:if isTrue="{!col.value == v.sortedBy}">
+                                                <lightning:icon iconName="{!v.sortDirection == 'asc' ? 'utility:arrowup' : 'utility:arrowdown'}"
+                                                                size="xx-small" class="slds-m-left_x-small"/>
+                                            </aura:if>
+                                        </a>
+                                    </th>
+                                </aura:iteration>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <aura:iteration items="{!v.caseData}" var="row" indexVar="index">
+                                <tr>
+                                    <td  style="border-right: 1px solid #c9c9c9;border-left: 1px solid #c9c9c9;text-align:center;padding:0px">
+                                        {!index + 1}
+                                    </td>
+                                    <td  style="border-right: 1px solid #c9c9c9;">
+                                        <lightning:input type="checkbox"
+                                                        name="{!index}"
+                                                        checked="{!row.isSelected}"
+                                                        variant="label-hidden"
+                                                        onchange="{!c.handleRowSelection}"/>
+                                    </td>
+                                    <aura:iteration items="{!v.caseColumns}" var="col">
+                                        <td  style="border-right: 1px solid #c9c9c9"><c:KOR_Cell rec="{!row}" fieldName="{!col}"></c:KOR_Cell></td>
+                                    </aura:iteration>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                    <div>&nbsp;&nbsp;</div>
+                    <!-- <aura:if isTrue="{!v.hasMoreData}">
+                        <div class="slds-m-top_medium slds-align_absolute-center">
+                            <lightning:button
+                                variant="neutral"
+                                label="Load More"
+                                onclick="{!c.loadMoreCases}"
+                                disabled="{!v.isLoadingMore}" />
+                        </div>
+                    </aura:if> -->
+                </div>
+            </aura:if>
+            <!-- no records illustration -->
+            <aura:if isTrue="{!not(v.caseData.length)}">
+                 <c:kor_assignAgentPagination
+                    showNoData="true"
+                ></c:kor_assignAgentPagination>
+            </aura:if>
+
+            <!-- thanhdang.nguyen Add Start 2026/01/08 [pagination] -->
+            <div class="slds-align_absolute-center">
+                <c:kor_assignAgentPagination
+                    class="slds-m-vertical_small"
+                    totalRows="{!v.totalRecords}"
+                    numOfRowsPerPage="{!v.rowLimit}"
+                    currentPage="{!v.currentPage}"
+                    onpagechange="{!c.handlePageChange}"
+                ></c:kor_assignAgentPagination>
+            </div>
+            <!-- thanhdang.nguyen Add End 2026/01/08 [pagination] -->
+        </div>
+    </div>
+    <div class="slds-col modal-footer slds-modal__footer" style="text-align: center">
+        <lightning:button variant="neutral" label="{!$Label.c.KOR_BTN_CANCEL}" onclick="{! c.fnCancel }" />
+        <lightning:button variant="brand" label="{!$Label.c.KOR_BTN_SAVE}" onclick="{! c.handleSave }" />
+    </div>
+</aura:component>
